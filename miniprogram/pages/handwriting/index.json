@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "app-header": "../../components/app-header/index"
+  },
+  "navigationStyle": "custom",
+  "disableScroll": true
+}

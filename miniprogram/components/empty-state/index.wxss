@@ -1,0 +1,65 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx 40rpx 44rpx;
+  text-align: center;
+}
+
+.empty-art {
+  width: 320rpx;
+  height: 240rpx;
+  margin-bottom: 8rpx;
+  opacity: 0.94;
+}
+
+.empty-title {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", "Yu Mincho", serif;
+  font-size: 37rpx;
+  font-weight: 600;
+  color: #374034;
+  letter-spacing: -0.01em;
+}
+
+.empty-body {
+  max-width: 520rpx;
+  margin-top: 12rpx;
+  color: #8a8d80;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.empty-action {
+  margin-top: 30rpx;
+  min-height: 84rpx;
+  padding: 0 30rpx 0 38rpx;
+  display: inline-flex;
+  align-items: center;
+  gap: 14rpx;
+  border-radius: 999rpx;
+  background: #5f7447;
+  color: #fffdf6;
+  font-size: 26rpx;
+  font-weight: 600;
+  box-shadow: 0 12rpx 30rpx rgba(95, 116, 71, 0.22);
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.empty-action--hover {
+  opacity: 0.88;
+  transform: scale(0.985);
+}
+
+.empty-arrow {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.empty-state--compact {
+  padding-top: 12rpx;
+}
+
+.empty-state--compact .empty-art {
+  width: 220rpx;
+  height: 170rpx;
+}

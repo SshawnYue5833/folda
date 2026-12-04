@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "app-header": "../../components/app-header/index",
+    "mood-icon": "../../components/mood-icon/index",
+    "audio-player": "../../components/audio-player/index"
+  },
+  "navigationStyle": "custom"
+}

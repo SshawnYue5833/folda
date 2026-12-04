@@ -1,0 +1,260 @@
+<view class="page diary-page">
+  <app-header brand>
+    <view
+      class="header-action"
+      bindtap="onSearch"
+      hover-class="header-action--hover"
+      aria-role="button"
+      aria-label="{{ui.searchA11y}}"
+    >
+      <image class="header-action-icon" src="/assets/icons/search-dark.png" mode="aspectFit" />
+    </view>
+  </app-header>
+
+  <view class="page-body page-body--tab">
+    <view class="hero rise-in">
+      <text class="hero-greeting display">{{ui.greeting}}</text>
+      <text class="hero-intro">{{ui.intro}}</text>
+    </view>
+
+    <view class="calendar-card rise-in">
+      <view class="cal-top">
+        <view class="cal-nav">
+          <view
+            class="cal-arrow"
+            bindtap="onPrevious"
+            hover-class="cal-arrow--hover"
+            aria-role="button"
+            aria-label="{{ui.previous}}"
+          >
+            <image class="cal-arrow-icon" src="/assets/icons/chevron-left-muted.png" mode="aspectFit" />
+          </view>
+          <view
+            class="cal-month-wrap"
+            bindtap="onToggleMonth"
+            aria-role="button"
+            aria-label="{{viewMode === 'month' ? ui.collapseMonth : ui.expandMonth}}"
+          >
+            <text class="cal-month display">{{monthLabel}}</text>
+            <image
+              class="cal-month-caret"
+              src="/assets/icons/{{viewMode === 'month' ? 'chevron-up' : 'chevron-down'}}-muted.png"
+              mode="aspectFit"
+            />
+          </view>
+          <view
+            class="cal-arrow"
+            bindtap="onNext"
+            hover-class="cal-arrow--hover"
+            aria-role="button"
+            aria-label="{{ui.next}}"
+          >
+            <image class="cal-arrow-icon" src="/assets/icons/chevron-right-muted.png" mode="aspectFit" />
+          </view>
+        </view>
+        <view
+          class="today-chip {{isToday ? 'today-chip--active' : ''}}"
+          bindtap="onToday"
+          hover-class="today-chip--hover"
+          aria-role="button"
+          aria-label="{{ui.today}}"
+        >
+          <text>{{ui.today}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{viewMode === 'week'}}" class="week-block fade-in">
+        <view class="weekday-row">
+          <text wx:for="{{weekDays}}" wx:key="dateKey" class="weekday">{{item.weekday}}</text>
+        </view>
+        <view
+          class="week-strip"
+          bindtouchstart="onTouchStart"
+          bindtouchend="onTouchEnd"
+        >
+          <view
+            wx:for="{{weekDays}}"
+            wx:key="dateKey"
+            class="day-cell {{item.selected ? 'day-cell--selected' : ''}} {{item.isToday ? 'day-cell--today' : ''}}"
+            data-date="{{item.dateKey}}"
+            bindtap="onSelectDate"
+            hover-class="day-cell--hover"
+            aria-role="button"
+            aria-label="{{item.a11y}}"
+            aria-selected="{{item.selected}}"
+          >
+            <text class="day-number">{{item.day}}</text>
+            <view class="day-marker {{item.hasEntry ? 'day-marker--visible' : ''}}"></view>
+          </view>
+        </view>
+        <view class="week-swipe-hint">
+          <view class="hint-line"></view>
+          <text class="hint-text">{{ui.swipeHint}}</text>
+          <view class="hint-line"></view>
+        </view>
+      </view>
+
+      <view wx:else class="month-block fade-in">
+        <view class="month-weekdays">
+          <text wx:for="{{weekdayHeaders}}" wx:key="*this" class="month-weekday">{{item}}</text>
+        </view>
+        <view class="month-grid">
+          <view
+            wx:for="{{monthDays}}"
+            wx:key="dateKey"
+            class="month-cell {{item.inCurrentMonth ? '' : 'month-cell--outside'}} {{item.selected ? 'month-cell--selected' : ''}} {{item.isToday ? 'month-cell--today' : ''}}"
+            data-date="{{item.dateKey}}"
+            bindtap="onSelectDate"
+            hover-class="month-cell--hover"
+            aria-role="button"
+            aria-label="{{item.a11y}}"
+            aria-selected="{{item.selected}}"
+          >
+            <text class="month-day">{{item.day}}</text>
+            <view class="month-dot {{item.hasEntry ? 'month-dot--visible' : ''}}"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="cal-foot">
+        <text wx:if="{{viewMode === 'month'}}" class="cal-foot-hint">{{ui.monthCalendar}}</text>
+        <view
+          class="mode-toggle"
+          bindtap="onToggleMonth"
+          hover-class="mode-toggle--hover"
+          aria-role="button"
+          aria-label="{{monthToggleLabel}}"
+        >
+          <image
+            class="mode-toggle-icon"
+            src="/assets/icons/{{viewMode === 'month' ? 'calendar-check' : 'calendar'}}-sage.png"
+            mode="aspectFit"
+          />
+          <text class="mode-toggle-text">{{monthToggleLabel}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="day-heading rise-in">
+      <view class="day-heading-main">
+        <view class="day-label-row">
+          <text class="day-label display">{{selectedDateLabel}}</text>
+          <view wx:if="{{isToday}}" class="today-badge">{{ui.todayBadge}}</view>
+        </view>
+        <text class="day-count">{{entryCountText}}</text>
+      </view>
+      <view class="day-heading-mark">
+        <view class="day-heading-dot"></view>
+        <view class="day-heading-line"></view>
+      </view>
+    </view>
+
+    <view wx:if="{{hasEntries}}" class="timeline">
+      <view
+        wx:for="{{entries}}"
+        wx:key="id"
+        class="timeline-row rise-in"
+        style="animation-delay: {{index * 45}}ms;"
+      >
+        <view class="time-column">
+          <text class="entry-time">{{item.timeLabel}}</text>
+          <view class="timeline-dot"></view>
+        </view>
+
+        <view
+          class="entry-card pressable"
+          data-id="{{item.id}}"
+          bindtap="onEntryTap"
+          hover-class="entry-card--hover"
+          aria-role="button"
+          aria-label="{{item.title}}"
+        >
+          <view class="entry-card-top">
+            <view class="entry-mood-row">
+              <view wx:if="{{item.mood}}" class="mood-chip">
+                <mood-icon mood="{{item.mood}}" size="29rpx" />
+                <text class="mood-chip-label">{{item.moodLabel}}</text>
+              </view>
+            </view>
+            <view
+              class="favorite-btn"
+              data-id="{{item.id}}"
+              catchtap="onToggleFavorite"
+              hover-class="favorite-btn--hover"
+              aria-role="button"
+              aria-label="{{item.favorite ? ui.unfavoriteA11y : ui.favoriteA11y}}"
+            >
+              <image
+                class="favorite-icon"
+                src="/assets/icons/{{item.favorite ? 'star-filled-sage' : 'star-muted'}}.png"
+                mode="aspectFit"
+              />
+            </view>
+          </view>
+
+          <view class="entry-title display">{{item.title}}</view>
+          <text class="entry-preview">{{item.preview}}</text>
+
+          <view wx:if="{{item.previews.length}}" class="preview-strip preview-strip--{{item.previews.length}}">
+            <view
+              wx:for="{{item.previews}}"
+              wx:for-item="preview"
+              wx:for-index="previewIndex"
+              wx:key="id"
+              class="preview-tile {{preview.audio ? 'preview-tile--audio' : ''}}"
+            >
+              <image
+                wx:if="{{!preview.audio}}"
+                class="preview-image"
+                src="{{preview.path}}"
+                mode="aspectFill"
+                lazy-load
+              />
+              <view wx:else class="audio-preview">
+                <image class="audio-preview-icon" src="/assets/icons/mic-sage.png" mode="aspectFit" />
+                <text class="audio-preview-duration">{{preview.durationLabel}}</text>
+              </view>
+              <view wx:if="{{preview.overlay === 'play'}}" class="preview-overlay">
+                <image class="preview-play" src="/assets/icons/play-cream.png" mode="aspectFit" />
+              </view>
+              <view wx:if="{{preview.overlay === 'mic'}}" class="preview-overlay preview-overlay--soft">
+                <image class="preview-play" src="/assets/icons/mic-cream.png" mode="aspectFit" />
+              </view>
+              <text wx:if="{{preview.durationLabel && preview.type === 'video'}}" class="preview-duration">{{preview.durationLabel}}</text>
+              <view
+                wx:if="{{previewIndex === 2 && item.moreCount > 0}}"
+                class="preview-more"
+              >+{{item.moreCount}}</view>
+            </view>
+          </view>
+
+          <view wx:if="{{item.mediaChips.length}}" class="entry-media-meta">
+            <view wx:for="{{item.mediaChips}}" wx:key="type" class="media-chip">
+              <image class="media-chip-icon" src="/assets/icons/{{item.icon}}.png" mode="aspectFit" />
+              <text class="media-chip-count">{{item.label}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-wrap rise-in">
+      <empty-state
+        title="{{ui.noEntriesTitle || ''}}"
+        body="{{ui.noEntriesBody || ''}}"
+        action-label="{{ui.createEntry || ''}}"
+        bind:action="onEmptyAction"
+      />
+    </view>
+  </view>
+
+  <view
+    class="new-entry-fab"
+    bindtap="onNewEntry"
+    hover-class="new-entry-fab--hover"
+    aria-role="button"
+    aria-label="{{ui.newEntryA11y}}"
+  >
+    <image class="new-entry-icon" src="/assets/icons/plus-cream.png" mode="aspectFit" />
+  </view>
+</view>

@@ -1,0 +1,21 @@
+import automator from 'miniprogram-automator';
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const mp = await automator.connect({ wsEndpoint: 'ws://127.0.0.1:9420' });
+await mp.switchTab('/pages/diary/index');
+await sleep(700);
+await mp.navigateTo('/pages/settings/index');
+await sleep(700);
+let page = await mp.currentPage();
+let rows = await page.$$('.language-row');
+await rows[0].tap();
+await sleep(1500);
+console.log('after select storage', await mp.evaluate(function () { return wx.getStorageSync('folda.locale.v1'); }));
+await mp.reLaunch('/pages/diary/index');
+await sleep(1200);
+page = await mp.currentPage();
+console.log('after reLaunch page', page.path, 'locale', (await page.data()).locale);
+console.log('after reLaunch storage', await mp.evaluate(function () { return wx.getStorageSync('folda.locale.v1'); }));
+await sleep(2500);
+console.log('later storage', await mp.evaluate(function () { return wx.getStorageSync('folda.locale.v1'); }));
+mp.disconnect();

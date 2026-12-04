@@ -1,0 +1,160 @@
+<view class="page profile-page">
+  <app-header brand>
+    <view
+      class="settings-button"
+      bindtap="onOpenSettings"
+      hover-class="settings-button--hover"
+      aria-role="button"
+      aria-label="{{ui.openSettings}}"
+    >
+      <image class="settings-icon" src="/assets/icons/settings-sage.png" mode="aspectFit" />
+    </view>
+  </app-header>
+
+  <view class="page-body page-body--tab">
+    <view class="profile-hero rise-in">
+      <view class="avatar-wrap">
+        <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+        <view class="avatar-ring"></view>
+      </view>
+      <view class="profile-copy">
+        <view class="name-row">
+          <text class="profile-name display">{{userName}}</text>
+          <view class="demo-chip">{{ui.localFirst}}</view>
+        </view>
+        <text class="profile-handle">{{userHandle}}</text>
+        <text class="profile-joined">{{joinedLabel}}</text>
+      </view>
+    </view>
+
+    <view class="demo-note rise-in">
+      <image class="demo-note-icon" src="/assets/icons/shield-sage.png" mode="aspectFit" />
+      <view class="demo-note-copy">
+        <text class="demo-note-title">{{ui.demoAccount}}</text>
+        <text class="demo-note-body">{{ui.demoAccountHint}}</text>
+      </view>
+    </view>
+
+    <view class="stats-row rise-in">
+      <view class="stat-block">
+        <text class="stat-value display">{{stats.entries}}</text>
+        <text class="stat-label">{{ui.statsEntries}}</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-block">
+        <text class="stat-value display">{{stats.days}}</text>
+        <text class="stat-label">{{ui.statsDays}}</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-block">
+        <text class="stat-value display">{{stats.favorites}}</text>
+        <text class="stat-label">{{ui.statsFavorites}}</text>
+      </view>
+    </view>
+
+    <view class="menu-section rise-in">
+      <text class="menu-section-label">{{ui.spaceSection}}</text>
+      <view class="menu-card">
+        <view
+          wx:for="{{spaceItems}}"
+          wx:key="key"
+          class="menu-row"
+          data-key="{{item.key}}"
+          bindtap="onMenuTap"
+          hover-class="menu-row--hover"
+          aria-role="button"
+          aria-label="{{item.label}}"
+        >
+          <view class="menu-icon-wrap">
+            <image class="menu-icon" src="/assets/icons/{{item.icon}}.png" mode="aspectFit" />
+          </view>
+          <view class="menu-copy">
+            <text class="menu-label">{{item.label}}</text>
+            <text wx:if="{{item.subtitle}}" class="menu-subtitle">{{item.subtitle}}</text>
+          </view>
+          <image class="menu-chevron" src="/assets/icons/chevron-right-muted.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-section rise-in">
+      <text class="menu-section-label">{{ui.preferencesSection}}</text>
+      <view class="menu-card">
+        <view
+          wx:for="{{preferenceItems}}"
+          wx:key="key"
+          class="menu-row"
+          data-key="{{item.key}}"
+          bindtap="onMenuTap"
+          hover-class="menu-row--hover"
+          aria-role="button"
+          aria-label="{{item.label}}"
+        >
+          <view class="menu-icon-wrap">
+            <image class="menu-icon" src="/assets/icons/{{item.icon}}.png" mode="aspectFit" />
+          </view>
+          <view class="menu-copy">
+            <text class="menu-label">{{item.label}}</text>
+            <text wx:if="{{item.subtitle}}" class="menu-subtitle">{{item.subtitle}}</text>
+          </view>
+          <image class="menu-chevron" src="/assets/icons/chevron-right-muted.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-section rise-in">
+      <text class="menu-section-label">{{ui.moreSection}}</text>
+      <view class="menu-card">
+        <view
+          wx:for="{{moreItems}}"
+          wx:key="key"
+          class="menu-row {{item.locked ? 'menu-row--locked' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onMenuTap"
+          hover-class="menu-row--hover"
+          aria-role="button"
+          aria-label="{{item.label}}"
+        >
+          <view class="menu-icon-wrap {{item.locked ? 'menu-icon-wrap--soft' : ''}}">
+            <image class="menu-icon" src="/assets/icons/{{item.icon}}.png" mode="aspectFit" />
+          </view>
+          <view class="menu-copy">
+            <view class="menu-label-row">
+              <text class="menu-label">{{item.label}}</text>
+              <view wx:if="{{item.locked}}" class="locked-chip">
+                <image class="locked-icon" src="/assets/icons/lock-muted.png" mode="aspectFit" />
+                <text>{{ui.comingSoon}}</text>
+              </view>
+            </view>
+            <text wx:if="{{item.subtitle}}" class="menu-subtitle">{{item.subtitle}}</text>
+          </view>
+          <image class="menu-chevron" src="/assets/icons/chevron-right-muted.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+
+    <view class="about-row rise-in" bindtap="onAbout" hover-class="about-row--hover" aria-role="button" aria-label="{{ui.about}}">
+      <image class="about-logo" src="/assets/images/logo-mark-small.png" mode="aspectFit" />
+      <view class="about-copy">
+        <text class="about-title">{{ui.about}}</text>
+        <text class="about-subtitle">{{ui.aboutBody}}</text>
+      </view>
+      <text class="about-version">{{ui.version}}</text>
+    </view>
+
+    <view class="footer-actions rise-in">
+      <view class="footer-action" bindtap="onLogout" hover-class="footer-action--hover" aria-role="button">
+        <text>{{ui.logout}}</text>
+      </view>
+      <view class="footer-dot"></view>
+      <view class="footer-action footer-action--danger" bindtap="onResetDemo" hover-class="footer-action--hover" aria-role="button">
+        <text>{{ui.resetDemo}}</text>
+      </view>
+    </view>
+
+    <view class="local-footer">
+      <text>Folda · 1.0.0</text>
+      <text>{{ui.tagline}}</text>
+    </view>
+  </view>
+</view>

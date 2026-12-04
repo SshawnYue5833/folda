@@ -1,0 +1,323 @@
+<view class="page detail-page">
+  <app-header title="{{ui.navTitle || ''}}" back="{{true}}" border="{{true}}">
+    <view
+      class="more-button"
+      bindtap="onMore"
+      hover-class="more-button--hover"
+      aria-role="button"
+      aria-label="{{ui.more}}"
+    >
+      <image class="more-icon" src="/assets/icons/more-sage.png" mode="aspectFit" />
+    </view>
+  </app-header>
+
+  <view class="page-body page-body--stack">
+    <view class="article rise-in">
+      <view class="article-meta">
+        <text class="article-date">{{dateLabel}}</text>
+        <view class="meta-dot"></view>
+        <view class="meta-time">
+          <image class="meta-clock" src="/assets/icons/clock-muted.png" mode="aspectFit" />
+          <text>{{timeLabel}}</text>
+        </view>
+      </view>
+
+      <view class="title-row">
+        <text class="article-title display">{{displayTitle}}</text>
+        <view
+          class="favorite-button {{favorite ? 'favorite-button--active' : ''}}"
+          bindtap="onToggleFavorite"
+          hover-class="favorite-button--hover"
+          aria-role="button"
+          aria-label="{{favorite ? ui.unfavorite : ui.favorite}}"
+        >
+          <image
+            class="favorite-icon"
+            src="/assets/icons/{{favorite ? 'star-filled-sage' : 'star-muted'}}.png"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
+
+      <view wx:if="{{mood}}" class="article-mood">
+        <view class="mood-badge">
+          <mood-icon mood="{{mood}}" active="{{true}}" size="40rpx" />
+          <text>{{moodLabel}}</text>
+        </view>
+      </view>
+
+      <text wx:if="{{hasContent}}" class="article-content" user-select>{{content}}</text>
+      <text wx:else class="article-empty">{{ui.emptyContent}}</text>
+
+      <view wx:if="{{hasTags}}" class="tag-row">
+        <text wx:for="{{tags}}" wx:key="*this" class="tag">#{{item}}</text>
+      </view>
+
+      <view wx:if="{{hasLocation}}" class="location-row">
+        <image class="location-icon" src="/assets/icons/pin-muted.png" mode="aspectFit" />
+        <text>{{location}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{media.length}}" class="media-section rise-in">
+      <view class="section-header">
+        <text class="section-title display">{{ui.mediaTitle}}</text>
+        <view class="section-mark"></view>
+      </view>
+
+      <view class="detail-media-list">
+        <block wx:for="{{media}}" wx:key="id">
+          <view
+            wx:if="{{item.isAudio && !item.missing}}"
+            class="detail-audio"
+          >
+            <audio-player
+              src="{{item.localPath}}"
+              duration="{{item.durationSeconds}}"
+              label="{{item.typeLabel}}"
+            />
+          </view>
+
+          <view wx:elif="{{item.missing}}" class="missing-media-card">
+            <image class="missing-icon" src="/assets/icons/warning-muted.png" mode="aspectFit" />
+            <view class="missing-copy">
+              <text class="missing-title">{{ui.fileUnavailable}}</text>
+              <text class="missing-type">{{item.typeLabel}}</text>
+            </view>
+          </view>
+
+          <view wx:elif="{{item.isVideo}}" class="video-frame">
+            <video
+              class="detail-video"
+              src="{{item.localPath}}"
+              poster="{{item.poster}}"
+              controls
+              object-fit="cover"
+              show-center-play-btn
+              enable-progress-gesture
+              title="{{item.typeLabel}}"
+            ></video>
+          </view>
+
+          <view
+            wx:else
+            class="image-frame {{item.isHandwriting ? 'image-frame--handwriting' : ''}}"
+            data-path="{{item.localPath}}"
+            bindtap="onPreviewImage"
+            hover-class="image-frame--hover"
+            aria-role="button"
+            aria-label="{{item.typeLabel}}"
+          >
+            <image
+              class="detail-image"
+              src="{{item.localPath}}"
+              mode="{{item.isHandwriting ? 'widthFix' : 'aspectFill'}}"
+              lazy-load
+            />
+            <view wx:if="{{item.isHandwriting}}" class="image-type-label">{{item.typeLabel}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:if="{{missingCount > 0}}" class="missing-banner">
+      <image class="banner-icon" src="/assets/icons/warning-warm.png" mode="aspectFit" />
+      <view class="banner-copy">
+        <text class="banner-title">{{ui.missingMedia}}</text>
+        <text class="banner-body">{{ui.missingMediaBody}}</text>
+      </view>
+    </view>
+
+    <view class="ai-card rise-in">
+      <view class="ai-head">
+        <view class="ai-icon-wrap">
+          <image class="ai-icon" src="/assets/icons/sparkles-sage.png" mode="aspectFit" />
+        </view>
+        <view class="ai-head-copy">
+          <text class="ai-title display">{{ui.aiTitle}}</text>
+          <text class="ai-subtitle">{{ui.aiSubtitle}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{aiStatus === 'none'}}" class="ai-idle">
+        <text class="ai-placeholder">{{ui.aiNotAnalyzed}}</text>
+        <view class="ai-primary-button" bindtap="onGenerateAI" hover-class="ai-primary-button--hover" aria-role="button">
+          <image class="ai-button-icon" src="/assets/icons/sparkles-cream.png" mode="aspectFit" />
+          <text>{{ui.aiGenerate}}</text>
+        </view>
+      </view>
+
+      <view wx:elif="{{aiStatus === 'processing'}}" class="ai-processing">
+        <view class="ai-thinking-icon">
+          <image class="ai-sparkle-spin" src="/assets/icons/sparkles-sage.png" mode="aspectFit" />
+        </view>
+        <text class="ai-processing-title">{{ui.aiProcessing}}</text>
+        <text class="ai-processing-hint">{{ui.aiProcessingHint}}</text>
+        <view class="ai-skeleton">
+          <view class="skeleton-line skeleton-line--long"></view>
+          <view class="skeleton-line skeleton-line--medium"></view>
+          <view class="skeleton-line skeleton-line--short"></view>
+        </view>
+      </view>
+
+      <view wx:elif="{{aiStatus === 'failed'}}" class="ai-failed">
+        <text class="ai-failed-title">{{ui.aiFailed}}</text>
+        <text class="ai-failed-body">{{ui.aiFailedBody}}</text>
+        <view class="ai-secondary-button" bindtap="onGenerateAI" hover-class="ai-secondary-button--hover" aria-role="button">
+          <image class="ai-button-icon" src="/assets/icons/refresh-sage.png" mode="aspectFit" />
+          <text>{{ui.aiGenerate}}</text>
+        </view>
+      </view>
+
+      <view wx:else class="ai-result">
+        <view wx:if="{{aiOutdated}}" class="ai-stale-banner">
+          <image class="stale-icon" src="/assets/icons/warning-warm.png" mode="aspectFit" />
+          <view class="stale-copy">
+            <text class="stale-text">{{ui.aiOutdated}}</text>
+            <text class="stale-hint">{{ui.aiRegenerateHint}}</text>
+          </view>
+        </view>
+
+        <view class="ai-block">
+          <text class="ai-block-label">{{ui.aiSummary}}</text>
+          <text class="ai-summary">{{aiSummary}}</text>
+        </view>
+
+        <view wx:if="{{aiSuggestedMood}}" class="ai-mood-block">
+          <view class="ai-mood-main">
+            <mood-icon mood="{{aiSuggestedMood}}" size="44rpx" />
+            <view class="ai-mood-copy">
+              <text class="ai-mood-label">{{ui.aiSuggestedMood}}</text>
+              <text class="ai-mood-value">{{aiSuggestedMoodLabel}}</text>
+            </view>
+          </view>
+          <view
+            wx:if="{{aiCanUseMood}}"
+            class="ai-mood-action"
+            bindtap="onUseSuggestedMood"
+            hover-class="ai-mood-action--hover"
+            aria-role="button"
+          >
+            <text>{{ui.aiUseMood}}</text>
+          </view>
+          <text wx:elif="{{aiManualMoodPreserved}}" class="ai-mood-note">{{ui.aiManualMoodPreserved}}</text>
+        </view>
+
+        <view wx:if="{{aiTopics.length}}" class="ai-block">
+          <text class="ai-block-label">{{ui.aiTopics}}</text>
+          <view class="topic-row">
+            <text wx:for="{{aiTopics}}" wx:key="*this" class="topic-pill">{{item}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{aiKeyEvents.length}}" class="ai-block">
+          <text class="ai-block-label">{{ui.aiKeyEvents}}</text>
+          <view class="ai-list">
+            <view wx:for="{{aiKeyEvents}}" wx:key="*this" class="ai-list-item">
+              <view class="ai-list-dot"></view>
+              <text class="ai-list-text">{{item}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{aiQuestions.length}}" class="ai-block ai-block--questions">
+          <text class="ai-block-label">{{ui.aiQuestions}}</text>
+          <view class="question-list">
+            <text wx:for="{{aiQuestions}}" wx:key="*this" class="question-item">{{item}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{aiSuggestions.length}}" class="ai-block ai-block--suggestion">
+          <text class="ai-block-label">{{ui.aiSuggestions}}</text>
+          <text wx:for="{{aiSuggestions}}" wx:key="*this" class="suggestion-text">{{item}}</text>
+        </view>
+
+        <view class="ai-tail-actions">
+          <view
+            wx:if="{{aiHasRefined}}"
+            class="ai-secondary-button"
+            bindtap="openCompare"
+            hover-class="ai-secondary-button--hover"
+            aria-role="button"
+          >
+            <image class="ai-button-icon" src="/assets/icons/edit-sage.png" mode="aspectFit" />
+            <text>{{ui.aiCompare}}</text>
+          </view>
+          <view
+            wx:if="{{aiCanRevert}}"
+            class="ai-text-button"
+            bindtap="onRevertRefined"
+            hover-class="ai-text-button--hover"
+            aria-role="button"
+          >
+            <text>{{ui.aiRevert}}</text>
+          </view>
+        </view>
+
+        <view class="ai-result-foot">
+          <text class="ai-language-note">{{aiLanguageLabel}}</text>
+          <view
+            class="ai-regenerate"
+            bindtap="onGenerateAI"
+            hover-class="ai-regenerate--hover"
+            aria-role="button"
+          >
+            <image class="ai-regenerate-icon" src="/assets/icons/refresh-sage.png" mode="aspectFit" />
+            <text>{{ui.aiRegenerate}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="ai-disclaimer">
+        <image class="disclaimer-icon" src="/assets/icons/lock-muted.png" mode="aspectFit" />
+        <text>{{ui.aiDisclaimer}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{compareVisible}}" class="compare-mask" bindtap="closeCompare" catchtouchmove="noop">
+    <view class="compare-panel rise-in" catchtap="noop">
+      <view class="compare-head">
+        <view class="compare-handle"></view>
+        <view class="compare-title-row">
+          <text class="compare-title display">{{ui.aiCompare}}</text>
+          <view
+            class="compare-close"
+            bindtap="closeCompare"
+            hover-class="compare-close--hover"
+            aria-role="button"
+            aria-label="{{ui.close}}"
+          >
+            <image class="compare-close-icon" src="/assets/icons/close-muted.png" mode="aspectFit" />
+          </view>
+        </view>
+      </view>
+
+      <scroll-view class="compare-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="compare-section">
+          <view class="compare-label-row">
+            <view class="compare-dot compare-dot--original"></view>
+            <text class="compare-label">{{ui.aiOriginal}}</text>
+          </view>
+          <text class="compare-text" user-select>{{compareOriginal}}</text>
+        </view>
+        <view class="compare-section compare-section--improved">
+          <view class="compare-label-row">
+            <view class="compare-dot compare-dot--improved"></view>
+            <text class="compare-label">{{ui.aiImproved}}</text>
+          </view>
+          <text class="compare-text" user-select>{{compareImproved}}</text>
+        </view>
+      </scroll-view>
+
+      <view class="compare-actions">
+        <view class="compare-cancel" bindtap="closeCompare" hover-class="compare-cancel--hover" aria-role="button">
+          <text>{{ui.close}}</text>
+        </view>
+        <view class="compare-apply" bindtap="onApplyRefined" hover-class="compare-apply--hover" aria-role="button">
+          <text>{{ui.aiApply}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

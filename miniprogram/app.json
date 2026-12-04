@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/diary/index",
+    "pages/wellbeing/index",
+    "pages/insights/index",
+    "pages/profile/index",
+    "pages/editor/index",
+    "pages/detail/index",
+    "pages/search/index",
+    "pages/trash/index",
+    "pages/settings/index",
+    "pages/storage/index",
+    "pages/privacy/index",
+    "pages/companion/index",
+    "pages/handwriting/index",
+    "pages/welcome/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#F7F3EC",
+    "backgroundColorTop": "#F7F3EC",
+    "backgroundColorBottom": "#F7F3EC"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#85887B",
+    "selectedColor": "#5F7447",
+    "backgroundColor": "#FBF8F2",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/diary/index",
+        "text": "Diary"
+      },
+      {
+        "pagePath": "pages/wellbeing/index",
+        "text": "Wellbeing"
+      },
+      {
+        "pagePath": "pages/insights/index",
+        "text": "Insights"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "Profile"
+      }
+    ]
+  },
+  "permission": {
+    "scope.record": {
+      "desc": "Folda uses your microphone only while you choose to record a local voice memo. Recordings never leave your device."
+    },
+    "scope.camera": {
+      "desc": "Folda uses the camera only when you choose to capture a photo or video. Captures are saved locally and never uploaded."
+    }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,198 @@
+<view class="page search-page">
+  <app-header title="{{ui.title || ''}}" back="{{true}}" border="{{true}}" />
+
+  <view class="page-body page-body--stack">
+    <view class="search-top rise-in">
+      <view class="search-field">
+        <image class="search-icon" src="/assets/icons/search-muted.png" mode="aspectFit" />
+        <input
+          class="search-input"
+          value="{{query}}"
+          placeholder="{{ui.placeholder}}"
+          placeholder-class="search-ph"
+          confirm-type="search"
+          bindinput="onQueryInput"
+          aria-label="{{ui.placeholder}}"
+        />
+        <view
+          wx:if="{{query}}"
+          class="clear-query"
+          bindtap="onClearQuery"
+          hover-class="clear-query--hover"
+          aria-role="button"
+          aria-label="{{ui.clearQuery}}"
+        >
+          <image class="clear-query-icon" src="/assets/icons/close-muted.png" mode="aspectFit" />
+        </view>
+      </view>
+      <view
+        class="filter-button {{filterVisible ? 'filter-button--active' : ''}}"
+        bindtap="onToggleFilters"
+        hover-class="filter-button--hover"
+        aria-role="button"
+        aria-label="{{ui.filters}}"
+        aria-expanded="{{filterVisible}}"
+      >
+        <image class="filter-icon" src="/assets/icons/filter-{{activeFilterCount ? 'sage' : 'dark'}}.png" mode="aspectFit" />
+        <view wx:if="{{activeFilterCount}}" class="filter-badge">{{activeFilterCount}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{filterVisible}}" class="filter-panel rise-in">
+      <view class="filter-head">
+        <text class="filter-title display">{{ui.filterTitle}}</text>
+        <view class="filter-reset" bindtap="onResetFilters" hover-class="filter-reset--hover" aria-role="button">
+          <text>{{ui.clearAll}}</text>
+        </view>
+      </view>
+
+      <view class="filter-group">
+        <text class="filter-label">{{ui.dateRange}}</text>
+        <view class="date-row">
+          <view class="date-picker-wrap">
+            <picker mode="date" value="{{pendingDateFrom || todayDate}}" bindchange="onFilterDateFrom">
+              <view class="date-picker">
+                <image class="date-icon" src="/assets/icons/calendar-muted.png" mode="aspectFit" />
+                <text class="{{pendingDateFrom ? 'date-value' : 'date-placeholder'}}">{{pendingDateFrom || ui.fromDate}}</text>
+              </view>
+            </picker>
+            <view wx:if="{{pendingDateFrom}}" class="date-clear" data-which="from" catchtap="onClearDate">
+              <image class="date-clear-icon" src="/assets/icons/close-muted.png" mode="aspectFit" />
+            </view>
+          </view>
+          <text class="date-arrow">—</text>
+          <view class="date-picker-wrap">
+            <picker mode="date" value="{{pendingDateTo || todayDate}}" bindchange="onFilterDateTo">
+              <view class="date-picker">
+                <image class="date-icon" src="/assets/icons/calendar-muted.png" mode="aspectFit" />
+                <text class="{{pendingDateTo ? 'date-value' : 'date-placeholder'}}">{{pendingDateTo || ui.toDate}}</text>
+              </view>
+            </picker>
+            <view wx:if="{{pendingDateTo}}" class="date-clear" data-which="to" catchtap="onClearDate">
+              <image class="date-clear-icon" src="/assets/icons/close-muted.png" mode="aspectFit" />
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="filter-group">
+        <text class="filter-label">{{ui.moodLabel}}</text>
+        <view class="mood-chip-list">
+          <view
+            wx:for="{{moodChips}}"
+            wx:key="id"
+            class="mood-filter-chip {{item.selected ? 'mood-filter-chip--selected' : ''}}"
+            data-mood="{{item.id}}"
+            bindtap="onSelectMood"
+            hover-class="mood-filter-chip--hover"
+            aria-role="button"
+            aria-checked="{{item.selected}}"
+          >
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="filter-group filter-group--row">
+        <text class="filter-label">{{ui.favoritesOnly}}</text>
+        <switch
+          checked="{{pendingFavorites}}"
+          color="#5F7447"
+          bindchange="onToggleFavorites"
+          aria-label="{{ui.favoritesOnly}}"
+        />
+      </view>
+
+      <view class="filter-group">
+        <text class="filter-label">{{ui.mediaType}}</text>
+        <view class="media-filter-row">
+          <view
+            wx:for="{{mediaOptions}}"
+            wx:key="type"
+            class="media-filter {{item.checked ? 'media-filter--selected' : ''}}"
+            data-type="{{item.type}}"
+            bindtap="onToggleMedia"
+            hover-class="media-filter--hover"
+            aria-role="button"
+            aria-checked="{{item.checked}}"
+          >
+            <image class="media-filter-icon" src="/assets/icons/{{item.icon}}.png" mode="aspectFit" />
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="filter-actions">
+        <view class="filter-cancel" bindtap="onToggleFilters" hover-class="filter-cancel--hover" aria-role="button">
+          <text>{{ui.close}}</text>
+        </view>
+        <view class="filter-apply" bindtap="onApplyFilters" hover-class="filter-apply--hover" aria-role="button">
+          <text>{{ui.applyFilters}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!hasSearched}}" class="search-start rise-in">
+      <view class="start-orb">
+        <image class="start-icon" src="/assets/icons/search-sage.png" mode="aspectFit" />
+      </view>
+      <text class="start-title display">{{ui.startTitle}}</text>
+      <text class="start-body">{{ui.startBody}}</text>
+      <view class="start-hint">
+        <image class="start-hint-icon" src="/assets/icons/shield-sage.png" mode="aspectFit" />
+        <text>{{ui.hint}}</text>
+      </view>
+    </view>
+
+    <view wx:elif="{{!hasResults}}" class="search-empty rise-in">
+      <empty-state
+        title="{{ui.noResultsTitle || ''}}"
+        body="{{ui.noResultsBody || ''}}"
+        action-label="{{ui.clearAll || ''}}"
+        bind:action="onClearAll"
+      />
+    </view>
+
+    <view wx:else class="results-block">
+      <view class="results-head">
+        <text class="results-count">{{resultCountText}}</text>
+        <view wx:if="{{activeFilterCount}}" class="results-filter-chip">
+          <image class="results-filter-icon" src="/assets/icons/filter-sage.png" mode="aspectFit" />
+          <text>{{ui.filtersActive}}</text>
+        </view>
+      </view>
+
+      <view
+        wx:for="{{results}}"
+        wx:key="id"
+        class="result-card rise-in"
+        style="animation-delay: {{index * 35}}ms;"
+        data-id="{{item.id}}"
+        bindtap="onOpenResult"
+        hover-class="result-card--hover"
+        aria-role="button"
+        aria-label="{{item.title}}"
+      >
+        <view class="result-main">
+          <view class="result-date-row">
+            <text class="result-date">{{item.dateLabel}}</text>
+            <text class="result-time">{{item.timeLabel}}</text>
+            <image wx:if="{{item.favorite}}" class="result-star" src="/assets/icons/star-filled-sage.png" mode="aspectFit" />
+          </view>
+          <text class="result-title display">{{item.title}}</text>
+          <text class="result-excerpt">{{item.excerpt}}</text>
+          <view class="result-meta">
+            <view wx:if="{{item.mood}}" class="result-mood">
+              <mood-icon mood="{{item.mood}}" size="27rpx" />
+              <text>{{item.moodLabel}}</text>
+            </view>
+            <view class="result-media-icons">
+              <image wx:for="{{item.mediaIcons}}" wx:key="*this" class="result-media-icon" src="/assets/icons/{{item}}.png" mode="aspectFit" />
+            </view>
+          </view>
+        </view>
+        <image wx:if="{{item.hasThumb}}" class="result-thumb" src="{{item.thumb}}" mode="aspectFill" lazy-load />
+      </view>
+    </view>
+  </view>
+</view>

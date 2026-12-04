@@ -1,0 +1,63 @@
+<view class="page handwriting-page">
+  <app-header title="{{ui.title || ''}}" back="{{true}}" border="{{true}}">
+    <view
+      class="header-save {{saving ? 'header-save--busy' : ''}}"
+      bindtap="onSave"
+      hover-class="header-save--hover"
+      aria-role="button"
+      aria-label="{{ui.save}}"
+    >
+      <text>{{ui.save}}</text>
+    </view>
+  </app-header>
+
+  <view class="page-body page-body--stack handwriting-body">
+    <view class="handwriting-head rise-in">
+      <text class="handwriting-subtitle">{{ui.subtitle}}</text>
+    </view>
+
+    <view class="canvas-card rise-in">
+      <view class="canvas-wrap">
+        <canvas
+          canvas-id="foldaHandwriting"
+          class="handwriting-canvas"
+          style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+          disable-scroll="{{true}}"
+          bindtouchstart="onTouchStart"
+          bindtouchmove="onTouchMove"
+          bindtouchend="onTouchEnd"
+          bindtouchcancel="onTouchEnd"
+          aria-label="{{ui.pageLabel}}"
+        ></canvas>
+        <view wx:if="{{!hasStrokes}}" class="canvas-placeholder">
+          <image class="canvas-placeholder-icon" src="/assets/icons/pen-muted.png" mode="aspectFit" />
+          <text>{{ui.hint}}</text>
+        </view>
+      </view>
+
+      <view class="canvas-toolbar">
+        <view
+          class="canvas-tool {{canUndo ? '' : 'canvas-tool--disabled'}}"
+          bindtap="onUndo"
+          hover-class="canvas-tool--hover"
+          aria-role="button"
+          aria-label="{{ui.undo}}"
+        >
+          <image class="canvas-tool-icon" src="/assets/icons/restore-muted.png" mode="aspectFit" />
+          <text>{{ui.undo}}</text>
+        </view>
+        <view class="toolbar-divider"></view>
+        <view
+          class="canvas-tool {{hasStrokes ? 'canvas-tool--danger' : 'canvas-tool--disabled'}}"
+          bindtap="onClear"
+          hover-class="canvas-tool--hover"
+          aria-role="button"
+          aria-label="{{ui.clear}}"
+        >
+          <image class="canvas-tool-icon" src="/assets/icons/trash-muted.png" mode="aspectFit" />
+          <text>{{ui.clear}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

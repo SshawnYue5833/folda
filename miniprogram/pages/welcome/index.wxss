@@ -1,0 +1,241 @@
+.welcome-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 90% -10%, rgba(155, 175, 114, 0.26), transparent 58%),
+    radial-gradient(100% 65% at -10% 110%, rgba(193, 138, 104, 0.14), transparent 62%),
+    linear-gradient(165deg, #f9f5ed, #f4efe4);
+}
+
+.welcome-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.welcome-bg-orb--one {
+  width: 460rpx;
+  height: 460rpx;
+  right: -160rpx;
+  top: 110rpx;
+  background: radial-gradient(circle, rgba(155, 175, 114, 0.19), transparent 70%);
+}
+
+.welcome-bg-orb--two {
+  width: 300rpx;
+  height: 300rpx;
+  left: -140rpx;
+  bottom: 80rpx;
+  background: radial-gradient(circle, rgba(193, 138, 104, 0.12), transparent 70%);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding-left: 52rpx;
+  padding-right: 52rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo-stack {
+  position: relative;
+  width: 145rpx;
+  height: 145rpx;
+}
+
+.logo-halo {
+  position: absolute;
+  top: -18rpx;
+  right: -18rpx;
+  bottom: -18rpx;
+  left: -18rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 226, 0.75), transparent 65%);
+}
+
+.logo {
+  position: relative;
+  width: 145rpx;
+  height: 145rpx;
+  border-radius: 38rpx;
+  box-shadow: 0 18rpx 38rpx rgba(68, 78, 55, 0.16);
+}
+
+.brand-name {
+  margin-top: 24rpx;
+  color: #30382d;
+  font-size: 80rpx;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.brand-slogan {
+  margin-top: 7rpx;
+  color: #75806a;
+  font-size: 26rpx;
+  letter-spacing: 0.02em;
+}
+
+.welcome-language {
+  margin-top: 22rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: #8d9487;
+  font-size: 19rpx;
+}
+
+.language-dot {
+  width: 7rpx;
+  height: 7rpx;
+  border-radius: 50%;
+  background: #9baf72;
+}
+
+.local-badge {
+  margin-left: 4rpx;
+  min-height: 32rpx;
+  padding: 0 9rpx;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 7rpx;
+  background: rgba(237, 242, 228, 0.84);
+  color: #768a60;
+  font-size: 14rpx;
+  font-weight: 600;
+}
+
+.welcome-intro {
+  margin-top: 30rpx;
+  max-width: 590rpx;
+  color: #66705f;
+  font-size: 28rpx;
+  line-height: 1.72;
+}
+
+.feature-list {
+  margin-top: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.feature-item {
+  padding: 15rpx 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 13rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 253, 248, 0.56);
+  border: 1rpx solid rgba(255, 255, 255, 0.7);
+}
+
+.feature-icon-wrap {
+  width: 55rpx;
+  height: 55rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  background: #edf1e4;
+}
+
+.feature-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.feature-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.feature-title {
+  display: block;
+  color: #4c5744;
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.feature-body {
+  display: block;
+  margin-top: 1rpx;
+  color: #93998d;
+  font-size: 17rpx;
+  line-height: 1.5;
+}
+
+.welcome-actions {
+  margin-top: auto;
+  padding-top: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.start-button {
+  width: 100%;
+  min-height: 100rpx;
+  padding: 0 32rpx 0 38rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 999rpx;
+  background: linear-gradient(145deg, #6b8053, #52663f);
+  color: #fffdf6;
+  font-size: 26rpx;
+  font-weight: 600;
+  box-shadow: 0 18rpx 38rpx rgba(70, 86, 53, 0.25);
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.start-button--hover {
+  transform: scale(0.987);
+  opacity: 0.9;
+}
+
+.start-arrow {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.privacy-note {
+  margin-top: 16rpx;
+  color: #9b9f93;
+  font-size: 17rpx;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.welcome-back {
+  margin-top: 7rpx;
+  color: #8d9682;
+  font-size: 18rpx;
+}
+
+.demo-note {
+  margin-top: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5rpx;
+  color: #a3a69a;
+  font-size: 15rpx;
+}
+
+.demo-note-icon {
+  width: 19rpx;
+  height: 19rpx;
+}

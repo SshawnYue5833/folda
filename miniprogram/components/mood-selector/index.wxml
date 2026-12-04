@@ -1,0 +1,18 @@
+<view class="mood-grid {{compact ? 'mood-grid--compact' : ''}}">
+  <view
+    wx:for="{{moods}}"
+    wx:key="id"
+    class="mood-card {{item.selected ? 'mood-card--selected' : ''}} {{compact ? 'mood-card--compact' : ''}}"
+    data-mood="{{item.id}}"
+    bindtap="selectMood"
+    hover-class="mood-card--hover"
+    hover-stay-time="80"
+    aria-role="button"
+    aria-label="{{item.a11y}}"
+    aria-checked="{{item.selected}}"
+  >
+    <mood-icon mood="{{item.id}}" active="{{item.selected}}" size="{{compact ? '44rpx' : '58rpx'}}" />
+    <text class="mood-label">{{item.label}}</text>
+    <view wx:if="{{item.selected}}" class="selected-dot"></view>
+  </view>
+</view>

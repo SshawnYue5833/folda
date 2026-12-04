@@ -1,0 +1,73 @@
+<view class="page trash-page">
+  <app-header title="{{ui.title || ''}}" back="{{true}}" border="{{true}}" />
+
+  <view class="page-body page-body--stack">
+    <view class="trash-intro rise-in">
+      <view class="trash-orb">
+        <image class="trash-orb-icon" src="/assets/icons/trash-sage.png" mode="aspectFit" />
+      </view>
+      <view class="trash-intro-copy">
+        <text class="intro-title display">{{ui.title}}</text>
+        <text class="intro-body">{{ui.intro}}</text>
+        <view class="retention-chip">
+          <image class="retention-icon" src="/assets/icons/clock-muted.png" mode="aspectFit" />
+          <text>{{ui.retentionNotice}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{hasItems}}" class="item-count-row rise-in">
+      <text class="item-count">{{countText}}</text>
+    </view>
+
+    <view wx:if="{{hasItems}}" class="trash-list">
+      <view wx:for="{{items}}" wx:key="id" class="trash-card rise-in" style="animation-delay: {{index * 40}}ms;">
+        <view class="trash-card-head">
+          <text class="trash-date">{{item.dateLabel}}</text>
+          <text class="trash-days {{item.isLastDay ? 'trash-days--urgent' : ''}}">{{item.daysLeftLabel}}</text>
+        </view>
+        <text class="trash-title display">{{item.title}}</text>
+        <text class="trash-excerpt">{{item.excerpt}}</text>
+        <view class="trash-foot">
+          <text class="trash-deleted">{{item.deletedLabel}}</text>
+          <view class="trash-actions">
+            <view
+              class="trash-restore"
+              data-id="{{item.id}}"
+              bindtap="onRestore"
+              hover-class="trash-restore--hover"
+              aria-role="button"
+            >
+              <image class="trash-action-icon" src="/assets/icons/restore-sage.png" mode="aspectFit" />
+              <text>{{ui.restore}}</text>
+            </view>
+            <view
+              class="trash-remove"
+              data-id="{{item.id}}"
+              bindtap="onDeleteForever"
+              hover-class="trash-remove--hover"
+              aria-role="button"
+            >
+              <image class="trash-action-icon" src="/assets/icons/trash-danger.png" mode="aspectFit" />
+              <text>{{ui.deleteForever}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="trash-empty rise-in">
+      <empty-state
+        title="{{ui.emptyTitle || ''}}"
+        body="{{ui.emptyBody || ''}}"
+        action-label="{{ui.backToDiary || ''}}"
+        bind:action="onBackToDiary"
+      />
+    </view>
+
+    <view class="trash-footnote">
+      <image class="footnote-icon" src="/assets/icons/warning-muted.png" mode="aspectFit" />
+      <text>{{ui.autoCleanHint}}</text>
+    </view>
+  </view>
+</view>

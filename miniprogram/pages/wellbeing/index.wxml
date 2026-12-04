@@ -1,0 +1,264 @@
+<view class="page wellbeing-page">
+  <app-header brand />
+
+  <view class="page-body page-body--tab">
+    <view class="hero rise-in">
+      <text class="hero-overline eyebrow">Folda</text>
+      <text class="hero-title display">{{ui.title}}</text>
+      <text class="hero-intro">{{ui.intro}}</text>
+    </view>
+
+    <view class="checkin-card rise-in">
+      <view class="card-head">
+        <text class="card-title display">{{ui.checkInTitle}}</text>
+        <text class="card-subtitle">{{ui.checkInSubtitle}}</text>
+      </view>
+
+      <mood-selector value="{{checkinMood}}" bind:change="onCheckinMood" />
+
+      <view class="intensity-row">
+        <view class="intensity-head">
+          <text class="field-label">{{ui.intensity}}</text>
+          <text class="intensity-value">{{checkinIntensityLabel}}</text>
+        </view>
+        <slider
+          class="intensity-slider"
+          min="1"
+          max="5"
+          step="1"
+          value="{{checkinIntensity}}"
+          activeColor="#5F7447"
+          backgroundColor="#E4E8D9"
+          block-color="#5F7447"
+          block-size="20"
+          bindchange="onIntensityChange"
+          aria-label="{{ui.intensity}}"
+        />
+        <view class="intensity-ticks">
+          <view wx:for="{{waveDots}}" wx:key="*this" class="intensity-tick"></view>
+        </view>
+      </view>
+
+      <input
+        class="mood-note"
+        value="{{checkinNote}}"
+        placeholder="{{ui.notePlaceholder}}"
+        placeholder-class="input-ph"
+        maxlength="120"
+        bindinput="onCheckinNote"
+        cursor-spacing="24"
+        aria-label="{{ui.notePlaceholder}}"
+      />
+
+      <view class="checkin-save" bindtap="onSaveMood" hover-class="checkin-save--hover" aria-role="button">
+        <image class="checkin-save-icon" src="/assets/icons/heart-cream.png" mode="aspectFit" />
+        <text>{{ui.saveMood}}</text>
+      </view>
+    </view>
+
+    <view class="overview-card rise-in">
+      <view class="card-head card-head--row">
+        <view>
+          <text class="card-title display">{{ui.overviewTitle}}</text>
+          <text class="card-subtitle">{{ui.overviewSubtitle}}</text>
+        </view>
+        <text class="week-count">{{weekRecordText}}</text>
+      </view>
+
+      <view class="distribution-head">
+        <text class="distribution-label">{{ui.distribution}}</text>
+        <text class="distribution-period">{{ui.last7}}</text>
+      </view>
+
+      <view wx:if="{{hasDistribution}}" class="distribution-list">
+        <view wx:for="{{distribution}}" wx:key="mood" class="distribution-row">
+          <view class="distribution-mood">
+            <mood-icon mood="{{item.mood}}" size="32rpx" />
+            <text class="distribution-name">{{item.label}}</text>
+          </view>
+          <view class="distribution-track">
+            <view class="distribution-bar" style="width: {{item.width}}%;"></view>
+          </view>
+          <text class="distribution-count">{{item.count}}</text>
+        </view>
+      </view>
+      <view wx:else class="distribution-empty">
+        <image class="distribution-empty-icon" src="/assets/icons/chart-muted.png" mode="aspectFit" />
+        <text>{{ui.noData}}</text>
+      </view>
+    </view>
+
+    <view class="reflection-card rise-in">
+      <view class="reflection-top">
+        <view class="reflection-label-row">
+          <view class="reflection-dot"></view>
+          <text class="reflection-label">{{reflectionTitle}}</text>
+        </view>
+        <view class="refresh-mini" bindtap="onRefreshReflection" hover-class="refresh-mini--hover" aria-role="button" aria-label="{{ui.refreshPrompt}}">
+          <image class="refresh-mini-icon" src="/assets/icons/refresh-sage.png" mode="aspectFit" />
+        </view>
+      </view>
+      <text class="reflection-prompt display">{{reflectionPrompt}}</text>
+      <view class="reflection-action" bindtap="onWriteReflection" hover-class="reflection-action--hover" aria-role="button">
+        <text>{{ui.writePrompt}}</text>
+        <image class="reflection-action-icon" src="/assets/icons/arrow-right-sage.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <view class="gratitude-card rise-in">
+      <view class="reflection-top">
+        <view class="reflection-label-row">
+          <image class="gratitude-icon" src="/assets/icons/sun-warm.png" mode="aspectFit" />
+          <text class="reflection-label">{{ui.gratitudeTitle}}</text>
+        </view>
+        <view class="refresh-mini" bindtap="onRefreshGratitude" hover-class="refresh-mini--hover" aria-role="button" aria-label="{{ui.refreshGratitude}}">
+          <image class="refresh-mini-icon" src="/assets/icons/refresh-warm.png" mode="aspectFit" />
+        </view>
+      </view>
+      <text class="gratitude-subtitle">{{ui.gratitudeSubtitle}}</text>
+      <text class="gratitude-prompt display">{{gratitudePrompt}}</text>
+      <view class="gratitude-action" bindtap="onWriteGratitude" hover-class="gratitude-action--hover" aria-role="button">
+        <text>{{ui.writePrompt}}</text>
+        <image class="reflection-action-icon" src="/assets/icons/arrow-right-warm.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <view class="breathing-card rise-in">
+      <view class="breathing-copy">
+        <text class="card-title display">{{ui.breathingTitle}}</text>
+        <text class="card-subtitle">{{ui.breathingSubtitle}}</text>
+      </view>
+      <view class="breathing-stage">
+        <view class="breathing-halo"></view>
+        <view class="breathing-circle {{breathingActive ? 'breathing-circle--' + breathingPhase : 'breathing-circle--idle'}}">
+          <view class="breathing-inner">
+            <text class="breathing-phase">{{breathingPhaseLabel}}</text>
+            <text wx:if="{{breathingActive}}" class="breathing-countdown">{{breathingCountdown}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="breathing-meta">
+        <text wx:if="{{breathingActive}}" class="breathing-cycles">{{breathingCyclesLabel}}</text>
+        <text class="breathing-hint">{{ui.breathingHint}}</text>
+      </view>
+      <view
+        class="breathing-button {{breathingActive ? 'breathing-button--stop' : ''}}"
+        bindtap="onToggleBreathing"
+        hover-class="breathing-button--hover"
+        aria-role="button"
+        aria-label="{{breathingActive ? ui.breathingStop : ui.breathingStart}}"
+      >
+        <text>{{breathingActive ? ui.breathingStop : ui.breathingStart}}</text>
+      </view>
+    </view>
+
+    <view class="companion-card rise-in">
+      <view class="companion-orb">
+        <image class="companion-icon" src="/assets/icons/chat-sage.png" mode="aspectFit" />
+      </view>
+      <view class="companion-copy">
+        <text class="companion-title display">{{ui.companionTitle}}</text>
+        <text class="companion-subtitle">{{ui.companionSubtitle}}</text>
+      </view>
+      <view class="companion-action" bindtap="onOpenCompanion" hover-class="companion-action--hover" aria-role="button">
+        <text>{{ui.openCompanion}}</text>
+        <image class="companion-arrow" src="/assets/icons/arrow-right-cream.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <view class="history-section rise-in">
+      <view class="card-head card-head--row">
+        <view>
+          <text class="card-title display">{{ui.historyTitle}}</text>
+          <text class="card-subtitle">{{ui.historySubtitle}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{hasHistory}}" class="history-list">
+        <view
+          wx:for="{{history}}"
+          wx:key="id"
+          class="history-item"
+          data-id="{{item.id}}"
+          bindtap="onOpenMoodEditor"
+          hover-class="history-item--hover"
+          aria-role="button"
+          aria-label="{{item.moodLabel}}"
+        >
+          <view class="history-icon-wrap">
+            <mood-icon mood="{{item.mood}}" size="48rpx" />
+          </view>
+          <view class="history-main">
+            <view class="history-top">
+              <text class="history-mood">{{item.moodLabel}}</text>
+              <text class="history-date">{{item.dateLabel}} · {{item.timeLabel}}</text>
+            </view>
+            <view class="history-intensity">
+              <view wx:for="{{item.dots}}" wx:for-item="dot" wx:for-index="dotIndex" wx:key="dotIndex" class="history-dot {{dot ? 'history-dot--on' : ''}}"></view>
+              <text wx:if="{{item.isAi}}" class="history-source">{{item.sourceLabel}}</text>
+            </view>
+            <text wx:if="{{item.note}}" class="history-note">{{item.note}}</text>
+          </view>
+          <image class="history-chevron" src="/assets/icons/chevron-right-muted.png" mode="aspectFit" />
+        </view>
+      </view>
+      <view wx:else class="history-empty">
+        <text>{{ui.noHistory}}</text>
+      </view>
+    </view>
+
+    <view class="wellbeing-disclaimer">
+      <image class="disclaimer-icon" src="/assets/icons/shield-muted.png" mode="aspectFit" />
+      <text>{{ui.disclaimer}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{editMoodVisible}}" class="mood-edit-mask" bindtap="onCloseMoodEditor" catchtouchmove="noop">
+    <view class="mood-edit-panel rise-in" catchtap="noop">
+      <view class="mood-edit-handle"></view>
+      <view class="mood-edit-head">
+        <text class="mood-edit-title display">{{ui.editTitle}}</text>
+        <view class="mood-edit-close" bindtap="onCloseMoodEditor" hover-class="mood-edit-close--hover" aria-role="button" aria-label="{{ui.close}}">
+          <image class="mood-edit-close-icon" src="/assets/icons/close-muted.png" mode="aspectFit" />
+        </view>
+      </view>
+      <mood-selector value="{{editMood}}" compact="{{true}}" bind:change="onEditMoodChange" />
+      <view class="intensity-row mood-edit-intensity">
+        <view class="intensity-head">
+          <text class="field-label">{{ui.intensity}}</text>
+          <text class="intensity-value">{{editIntensityLabel}}</text>
+        </view>
+        <slider
+          class="intensity-slider"
+          min="1"
+          max="5"
+          step="1"
+          value="{{editIntensity}}"
+          activeColor="#5F7447"
+          backgroundColor="#E4E8D9"
+          block-color="#5F7447"
+          block-size="20"
+          bindchange="onEditIntensityChange"
+        />
+      </view>
+      <input
+        class="mood-note mood-edit-note"
+        value="{{editNote}}"
+        placeholder="{{ui.notePlaceholder}}"
+        placeholder-class="input-ph"
+        maxlength="120"
+        bindinput="onEditNote"
+        cursor-spacing="24"
+      />
+      <view class="mood-edit-actions">
+        <view class="mood-delete" bindtap="onDeleteMoodEdit" hover-class="mood-delete--hover" aria-role="button">
+          <image class="mood-delete-icon" src="/assets/icons/trash-muted.png" mode="aspectFit" />
+          <text>{{ui.delete}}</text>
+        </view>
+        <view class="mood-save" bindtap="onSaveMoodEdit" hover-class="mood-save--hover" aria-role="button">
+          <text>{{ui.update}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

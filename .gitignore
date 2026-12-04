@@ -1,0 +1,25 @@
+node_modules/
+miniprogram_npm/
+.project/
+.DS_Store
+*.log
+.miniprogram/
+dist/
+
+# Local DevTools and visual QA artifacts
+.desktop.png
+.devtools*.png
+.gui*.png
+.current*.png
+.click*.png
+.shot*.png
+.icons.png
+.moods.png
+.tabs.png
+shot-initial.png
+
+# These are useful evidence, but can be excluded from a source-only commit if desired.
+# e2e-shots/
+
+# Local WeChat DevTools test records
+project.private.config.json

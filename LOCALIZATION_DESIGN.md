@@ -108,7 +108,7 @@ The month title uses a locale-specific month name array (Chinese “十一月”
 
 Validated in the simulator: an English entry remained English while the interface was switched to Chinese and Japanese.
 
-Theme names and the new-entry celebration copy are fully translated in all three catalogs. Theme labels use the order Sky, Clay, Tide, Lilac, Honey in the active interface language; theme choices never alter diary content.
+Theme names and the new-entry celebration copy are fully translated in all three catalogs. Theme labels use the order Marker, Clay, Tide, Lilac, Honey in the active interface language; theme choices never alter diary content.
 
 ## 8. AI response language policy
 
@@ -146,7 +146,7 @@ Settings shows native names, never translated names:
 2. English
 3. 日本語
 
-The selected row uses a sky-tinted background and a check icon. Selecting a row applies immediately and shows a localized “Language changed” toast. No restart is needed.
+The selected row uses a highlighter-yellow background and a check icon. Selecting a row applies immediately and shows a localized “Language changed” toast. No restart is needed.
 
 ## 11. Testing
 

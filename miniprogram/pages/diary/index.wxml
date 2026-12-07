@@ -255,6 +255,6 @@
     aria-role="button"
     aria-label="{{ui.newEntryA11y}}"
   >
-    <image class="new-entry-icon" src="/assets/icons/plus-cream.png" mode="aspectFit" />
+    <image class="new-entry-icon" src="/assets/icons/plus-dark.png" mode="aspectFit" />
   </view>
 </view>

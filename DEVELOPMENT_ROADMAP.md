@@ -39,7 +39,7 @@ Status reflects the implementation and verification completed in this workspace 
 - Daily timeline with entry cards, media previews, mood and favourites.
 - Create/edit/detail flows for multiple entries per day.
 - Draft autosave with restore.
-- Nine custom line-art mood icons, 3 × 3 selector, blue selected treatment.
+- Nine custom line-art mood icons, 3 × 3 selector, highlighter selected treatment.
 - Autosave and local persistence verified.
 
 ## Phase 3 — Multimedia
@@ -102,7 +102,7 @@ Status reflects the implementation and verification completed in this workspace 
 
 **Status: complete and DevTools-verified**
 
-- Added five persisted palettes selectable from Profile: Sky, Clay, Tide, Lilac and Honey.
+- Added five persisted palettes selectable from Profile: Marker, Clay, Tide, Lilac and Honey.
 - Generated theme-specific icon, mood and tab-bar assets; applied theme classes and CSS variables across pages, surfaces, controls and the custom tab bar.
 - Added native control colour theming for sliders and switches.
 - Added an optimized local new-entry celebration clip derived from the supplied recording, with poster/confetti fallback, skip and auto-dismiss.

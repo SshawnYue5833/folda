@@ -121,7 +121,7 @@
 }
 
 .stat-tile:nth-child(3) .stat-value {
-  color: var(--sun-deep);
+  color: var(--warm-deep);
 }
 
 .stat-label {
@@ -199,21 +199,22 @@
 
 .activity-bar {
   width: 100%;
-  border-radius: 999rpx;
+  border: 2rpx solid var(--ink);
+  border-radius: 6rpx;
   background: var(--surface);
   transition: height 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .activity-col:nth-child(3n + 1) .activity-bar--filled {
-  background: linear-gradient(180deg, #7facd6, var(--sage-deep));
+  background: linear-gradient(180deg, #ffe47a, #ffd93d);
 }
 
 .activity-col:nth-child(3n + 2) .activity-bar--filled {
-  background: linear-gradient(180deg, #8ecbf2, var(--sky-deep));
+  background: linear-gradient(180deg, #c9f2e3, #7ed0b5);
 }
 
 .activity-col:nth-child(3n + 3) .activity-bar--filled {
-  background: linear-gradient(180deg, #f7d06e, #c8951f);
+  background: linear-gradient(180deg, #ffc2d2, #ff8fa8);
 }
 
 .activity-chart--week .activity-bar-track {
@@ -266,21 +267,22 @@
 
 .mood-bar {
   width: 100%;
-  border-radius: 999rpx;
+  border: 2rpx solid var(--ink);
+  border-radius: 6rpx;
   background: var(--surface);
   transition: height 400ms ease;
 }
 
 .mood-bar--up {
-  background: linear-gradient(180deg, var(--sage-mid), var(--sage-deep));
+  background: linear-gradient(180deg, #c9f2e3, #7ed0b5);
 }
 
 .mood-bar--neutral {
-  background: linear-gradient(180deg, #f7d06e, #c8951f);
+  background: linear-gradient(180deg, #ffe47a, #ffd93d);
 }
 
 .mood-bar--down {
-  background: linear-gradient(180deg, #f3a79c, #cf5f50);
+  background: linear-gradient(180deg, #ffc2d2, #ff8fa8);
 }
 
 .mood-label {

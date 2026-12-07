@@ -7,7 +7,7 @@
   bottom: 0;
   z-index: 300;
   background: var(--tab-bg);
-  border-top: 1rpx solid var(--line);
+  border-top: 2rpx solid var(--ink);
   padding-bottom: env(safe-area-inset-bottom);
   box-shadow: 0 -10rpx 36rpx rgba(var(--shadow-rgb), 0.05);
   transition: transform 220ms ease, opacity 180ms ease;
@@ -53,7 +53,8 @@
 }
 
 .tab--active .tab-icon-wrap {
-  background: var(--sage-wash);
+  background: var(--sun);
+  border: 2rpx solid var(--ink);
   transform: translateY(-1rpx);
 }
 
@@ -75,8 +76,8 @@
 }
 
 .tab--active .tab-label {
-  color: var(--sage-deep);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 800;
 }
 
 .tab-dot {
@@ -87,5 +88,5 @@
 }
 
 .tab--active .tab-dot {
-  background: var(--sage);
+  background: var(--ink);
 }

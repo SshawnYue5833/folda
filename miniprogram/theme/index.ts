@@ -18,15 +18,15 @@ export interface ThemeDefinition {
  */
 export const THEME_DEFINITIONS: ThemeDefinition[] = [
   {
-    // `sage` is the stable storage id for the default theme; it now renders Sky blue.
+    // `sage` is the stable storage id for the default Highlighter theme.
     id: 'sage',
     labelKey: 'profile.themeSage',
-    background: '#F7FBFE',
-    accent: '#3E92D8',
-    deep: '#2368A8',
-    warm: '#D98963',
-    wash: '#E7F2FB',
-    swatches: ['#F7FBFE', '#3E92D8', '#2368A8', '#D98963'],
+    background: '#FFFDF4',
+    accent: '#FFD93D',
+    deep: '#171717',
+    warm: '#FF8FA8',
+    wash: '#FFF3B0',
+    swatches: ['#FFFDF4', '#FFD93D', '#171717', '#FF8FA8'],
   },
   {
     id: 'clay',

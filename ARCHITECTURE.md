@@ -201,7 +201,7 @@ The concrete local/mock implementations are composed in `services/container.ts`.
 
 - `models.ThemeId` and `AppSettings.theme` persist one of five palettes in the existing local settings record.
 - `theme/index.ts` defines palette metadata, reads the active theme without a service-container dependency, synchronizes live pages, and updates the WeChat window background.
-- `styles/themes.wxss` defines `.theme-sage` (the default Sky palette, kept under the legacy storage id), `.theme-clay`, `.theme-tide`, `.theme-lilac`, and `.theme-honey` CSS-variable sets. Page roots receive `theme-{{theme}}`; the custom tab bar receives its own theme class.
+- `styles/themes.wxss` defines `.theme-sage` (the default Highlighter palette, kept under the legacy storage id), `.theme-clay`, `.theme-tide`, `.theme-lilac`, and `.theme-honey` CSS-variable sets. Page roots receive `theme-{{theme}}`; the custom tab bar receives its own theme class.
 - Theme-specific icon, mood and tab-bar assets are generated at build time. Page/component icon URLs use the active theme suffix so imagery follows the palette.
 - `startCelebration` after a new-entry save renders a full-screen CSS confetti shower (56 pieces driven by themed colors and staggered animations) with a large headline and a muted supporting sentence laid directly over the viewport. There is no card, panel, button or video; the layer dismisses on tap and automatically after 3.8 seconds. Existing-entry edits do not celebrate.
 

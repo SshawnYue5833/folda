@@ -1,41 +1,41 @@
 @import "styles/themes.wxss";
 
 page {
-  --bg: #f7fbfe;
-  --bg-deep: #eaf3fb;
+  --bg: #fffdf4;
+  --bg-deep: #fff7d1;
   --card: #ffffff;
-  --card-soft: #fbfdff;
-  --ink: #16202a;
-  --ink-soft: #45525e;
-  --muted: #66727e;
-  --faint: #94a0ac;
-  --sage: #3e92d8;
-  --sage-deep: #2368a8;
-  --sage-deeper: #184f80;
-  --sage-wash: #e7f2fb;
-  --sage-line: #c3ddf2;
-  --sage-wash-soft: #f1f8fd;
-  --sage-soft: #2f7fbf;
-  --sage-mid: #8cc3e8;
-  --warm: #d98963;
-  --warm-wash: #fdf0e7;
-  --warm-deep: #a96845;
-  --warm-tint: #e3b296;
-  --danger: #c25548;
-  --danger-deep: #a6453a;
-  --danger-wash: #fdeeea;
-  --sky: #4e9fdd;
-  --sky-deep: #2f78b5;
-  --sky-wash: #e8f3fc;
-  --sun: #f2b630;
+  --card-soft: #fffdf7;
+  --ink: #171717;
+  --ink-soft: #3d3d3d;
+  --muted: #6a6a6a;
+  --faint: #9a9a9a;
+  --sage: #ffd93d;
+  --sage-deep: #171717;
+  --sage-deeper: #000000;
+  --sage-wash: #fff3b0;
+  --sage-line: #171717;
+  --sage-wash-soft: #fff9d9;
+  --sage-soft: #262626;
+  --sage-mid: #ffe47a;
+  --warm: #ff8fa8;
+  --warm-wash: #ffe3ec;
+  --warm-deep: #b3305b;
+  --warm-tint: #ffc2d2;
+  --danger: #d93a3f;
+  --danger-deep: #b0252a;
+  --danger-wash: #ffe1e2;
+  --sky: #7ed0b5;
+  --sky-deep: #1e7a5a;
+  --sky-wash: #e3f7ef;
+  --sun: #ffd93d;
   --sun-deep: #8a6410;
-  --sun-wash: #fdf3d8;
-  --coral: #e8776a;
-  --coral-wash: #fdecea;
-  --violet: #9b7bc4;
-  --violet-wash: #f1ebfa;
-  --line: rgba(30, 50, 68, 0.1);
-  --line-strong: rgba(30, 50, 68, 0.18);
+  --sun-wash: #fff3b0;
+  --coral: #ff8fa8;
+  --coral-wash: #ffe3ec;
+  --violet: #b99cff;
+  --violet-wash: #efe7ff;
+  --line: rgba(23, 23, 23, 0.14);
+  --line-strong: rgba(23, 23, 23, 0.28);
   --shadow-soft: 0 12rpx 40rpx rgba(var(--shadow-rgb), 0.07);
   --shadow-card: 0 8rpx 26rpx rgba(var(--shadow-rgb), 0.055);
   --radius-lg: 32rpx;
@@ -43,18 +43,18 @@ page {
   --radius-sm: 16rpx;
   --on-accent: #ffffff;
   --card-rgb: 255, 255, 255;
-  --ink-rgb: 30, 50, 68;
-  --sage-rgb: 62, 146, 216;
-  --sage-deep-rgb: 35, 104, 168;
-  --warm-rgb: 217, 137, 99;
-  --shadow-rgb: 30, 60, 90;
-  --surface: #f2f8fd;
-  --surface-hover: #e8f2fb;
-  --header-bg: rgba(247, 251, 254, 0.94);
+  --ink-rgb: 35, 35, 35;
+  --sage-rgb: 255, 217, 61;
+  --sage-deep-rgb: 23, 23, 23;
+  --warm-rgb: 255, 143, 168;
+  --shadow-rgb: 30, 30, 30;
+  --surface: #fff9e6;
+  --surface-hover: #fff3c2;
+  --header-bg: rgba(255, 253, 244, 0.94);
   --tab-bg: rgba(255, 255, 255, 0.97);
   --page-background:
-    radial-gradient(120% 60% at 100% 0%, rgba(62, 146, 216, 0.08), transparent 58%),
-    #f7fbfe;
+    radial-gradient(120% 60% at 100% 0%, rgba(255, 217, 61, 0.18), transparent 58%),
+    #fffdf4;
 
   min-height: 100%;
   background: var(--bg);
@@ -118,20 +118,27 @@ textarea {
 }
 
 .display {
-  font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", "Yu Mincho", serif;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .eyebrow {
-  color: var(--sage-deep);
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0 8rpx;
+  color: var(--ink);
+  background: linear-gradient(180deg, transparent 42%, var(--sun) 42%, var(--sun) 92%, transparent 92%);
   font-size: 21rpx;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .section-title {
-  font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", "Yu Mincho", serif;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-weight: 800;
   font-size: 38rpx;
   line-height: 1.25;
   color: var(--ink);
@@ -147,9 +154,44 @@ textarea {
 
 .card {
   background: var(--card);
-  border: 1rpx solid rgba(255, 255, 255, 0.8);
+  border: 2rpx solid var(--ink);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
+  box-shadow: 6rpx 6rpx 0 rgba(var(--ink-rgb), 0.14);
+}
+
+/* Sticker-style surfaces: black ink outline plus an offset marker shadow. */
+.page .calendar-card,
+.page .entry-card,
+.page .empty-wrap,
+.page .checkin-card,
+.page .overview-card,
+.page .reflection-card,
+.page .gratitude-card,
+.page .breathing-card,
+.page .companion-card,
+.page .history-section,
+.page .stats-card,
+.page .chart-card,
+.page .list-card,
+.page .recap-card,
+.page .year-card,
+.page .empty-card,
+.page .theme-card,
+.page .menu-card,
+.page .ai-card,
+.page .section-card,
+.page .notes-card,
+.page .writing-card,
+.page .time-card,
+.page .usage-card,
+.page .privacy-card,
+.page .trash-card,
+.page .language-card,
+.page .local-note-card,
+.page .media-notice-card,
+.page .settings-card {
+  border: 2rpx solid var(--ink);
+  box-shadow: 6rpx 6rpx 0 rgba(var(--ink-rgb), 0.14);
 }
 
 .muted {

@@ -449,7 +449,7 @@ const zhCN: TranslationCatalog = {
   'profile.exportCanceled': '已取消分享，备份仍保存在本机。',
   'profile.themeTitle': '配色主题',
   'profile.themeSubtitle': '选一组更像你的颜色。',
-  'profile.themeSage': '天空',
+  'profile.themeSage': '高光',
   'profile.themeClay': '陶土',
   'profile.themeTide': '潮汐',
   'profile.themeLilac': '丁香',

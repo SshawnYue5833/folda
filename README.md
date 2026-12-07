@@ -31,7 +31,7 @@ Folda is a native WeChat Mini Program built with TypeScript, WXML, and WXSS. It 
 
 ## Color themes
 
-Profile → **Color theme** offers five complete palettes: **Sky**, **Clay**, **Tide**, **Lilac**, and **Honey**. A selection is stored locally, is applied immediately to the current page, tab bar, page backgrounds, cards, icons, active mood artwork and native sliders/switches, and is restored on later launches. Diary content and language are unaffected.
+Profile → **Color theme** offers five complete palettes: **Marker**, **Clay**, **Tide**, **Lilac**, and **Honey**. A selection is stored locally, is applied immediately to the current page, tab bar, page backgrounds, cards, icons, active mood artwork and native sliders/switches, and is restored on later launches. Diary content and language are unaffected.
 
 Saving a new entry triggers a full-screen confetti shower with a large headline and a quiet supporting message laid directly over the background. It has no card, panel, button or video; it covers the viewport, dismisses on tap, and closes automatically. The supplied reference recordings are preserved in [source-assets/](source-assets/) outside the Mini Program package.
 

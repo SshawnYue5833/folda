@@ -2,11 +2,11 @@
 
 ## 1. Brand direction
 
-Folda should feel like a personal memory object: bright paper, clear daylight, sky blue, generous margins, and a quiet editorial voice. It is not a corporate dashboard, a social feed, or a clinical wellness product.
+Folda should feel like a personal memory object: bright paper, black marker ink, highlighter colour, generous margins, and a warm editorial voice. It is not a corporate dashboard, a social feed, or a clinical wellness product.
 
 ### Visual pillars
 
-- **White and cool neutrals** with sky blue as a confident accent.
+- **Warm paper white and near-black ink** with highlighter yellow as the confident accent.
 - **Editorial typography** mixing a humanist serif display voice with a clean system sans for UI.
 - **Rounded surfaces** and low-contrast borders rather than heavy drop shadows.
 - **Photography-led moments** with calm supporting chrome.
@@ -20,34 +20,34 @@ Defined in `miniprogram/styles/themes.wxss` (default values mirrored in `app.wxs
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--bg` | `#F7FBFE` | app background |
-| `--bg-deep` | `#EAF3FB` | secondary background |
+| `--bg` | `#FFFDF4` | app background |
+| `--bg-deep` | `#FFF7D1` | secondary background |
 | `--card` | `#FFFFFF` | cards and sheets |
-| `--card-soft` | `#FBFDFF` | inputs and quiet surfaces |
-| `--ink` | `#16202A` | primary text |
-| `--ink-soft` | `#45525E` | secondary text |
-| `--muted` | `#66727E` | captions, metadata |
-| `--faint` | `#94A0AC` | placeholders, low emphasis |
-| `--sage` | `#3E92D8` | accent, indicators, mood selection |
-| `--sage-deep` | `#2368A8` | primary buttons, selected labels |
-| `--sage-deeper` | `#184F80` | deep contrast |
-| `--sage-wash` | `#E7F2FB` | selected mood/soft action background |
-| `--sage-line` | `#C3DDF2` | accent borders |
-| `--warm` | `#D98963` | small warm accents and highlights |
-| `--warm-wash` | `#FDF0E7` | gratitude/gentle warning surfaces |
-| `--danger` | `#C25548` | destructive actions |
-| `--danger-wash` | `#FDEEEA` | destructive soft background |
-| `--sky` / `--sky-deep` | `#4E9FDD` / `#2F78B5` | calm data accent, breathing circle |
-| `--sun` / `--sun-deep` | `#F2B630` / `#A4760C` | “today” chip, neutral mood, energy data |
-| `--coral` | `#E8776A` | difficult-mood data, warm highlights |
-| `--violet` | `#9B7BC4` | occasional illustration accent |
+| `--card-soft` | `#FFFDF7` | inputs and quiet surfaces |
+| `--ink` | `#171717` | primary text and ink outlines |
+| `--ink-soft` | `#3D3D3D` | secondary text |
+| `--muted` | `#6A6A6A` | captions, metadata |
+| `--faint` | `#9A9A9A` | placeholders, low emphasis |
+| `--sage` | `#FFD93D` | highlighter fill, indicators, selected day |
+| `--sage-deep` | `#171717` | primary buttons, selected labels, card outlines |
+| `--sage-deeper` | `#000000` | maximum contrast |
+| `--sage-wash` | `#FFF3B0` | selected mood/soft action background |
+| `--sage-line` | `#171717` | ink borders |
+| `--warm` | `#FF8FA8` | pink highlights and gentle accents |
+| `--warm-wash` | `#FFE3EC` | gratitude/gentle accent surfaces |
+| `--danger` | `#D93A3F` | destructive actions |
+| `--danger-wash` | `#FFE1E2` | destructive soft background |
+| `--sky` / `--sky-deep` | `#7ED0B5` / `#1E7A5A` | mint data accent, breathing circle |
+| `--sun` / `--sun-deep` | `#FFD93D` / `#8A6410` | highlighter fill, selected dates, energy data |
+| `--coral` | `#FF8FA8` | difficult-mood data, pink highlights |
+| `--violet` | `#B99CFF` | occasional lavender illustration accent |
 
 Rules:
 
-- White surfaces and near-black text carry the page; colour lives in data, icons and small moments of care.
-- The five secondary accents (sky, sun, coral, violet and warm) may rotate across chart bars and stat values, but a single mood icon never changes colour.
-- Backgrounds stay white with a faint sky tint; avoid beige washes and muddy mid-greys.
-- Cards are pure white with a fine border or soft shadow, never flat grey.
+- White surfaces, near-black text and thick ink outlines carry the page; highlighter fills supply the colour.
+- Yellow, pink, mint and lavender rotate across chart bars and stat values; a single mood icon never changes colour.
+- Backgrounds are warm paper white with a soft highlighter glow; avoid muddy mid-greys.
+- Cards are pure white with a 2 rpx ink border and a hard offset marker shadow, never flat grey.
 - Selection is indicated by tint + border + icon/text weight, not colour alone.
 
 ## 3. Typography
@@ -55,8 +55,10 @@ Rules:
 ### Display
 
 ```css
-font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC",
-             "Noto Serif CJK SC", "Yu Mincho", serif;
+font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+             "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei",
+             sans-serif;
+font-weight: 800;
 ```
 
 Use for:
@@ -115,7 +117,7 @@ Use for controls, metadata, body support text, labels and settings.
 
 - Custom PNG derivatives of authored SVG line icons.
 - 24 × 24 source viewBox, rounded caps/joins, approximately 1.85 px stroke.
-- Muted dark, sky, warm, cream and danger variants are generated in `scripts/generate-assets.mjs`.
+- Muted dark, highlighter, warm, cream and danger variants are generated in `scripts/generate-assets.mjs`.
 - Icons sit in soft tinted containers or quiet circular buttons.
 - Do not mix unrelated icon families.
 
@@ -131,8 +133,8 @@ Rules:
 - Round line caps and joins.
 - One coherent family.
 - Expressions must remain distinguishable at small size.
-- Selected state uses a deeper blue line colour; unselected is a muted blue-grey.
-- Selected card: pale sky wash, soft blue border, slightly stronger label.
+- Selected state uses a black ink outline and highlighter fill; unselected is muted grey.
+- Selected card: highlighter-yellow wash, black border, stronger label.
 - Do not assign a unique bright colour to each mood.
 
 Current set:
@@ -164,7 +166,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 ### 6.2 Calendar
 
 - Week strip is default to preserve vertical writing space.
-- Selected date: solid blue rounded card, white number.
+- Selected date: highlighter-yellow square, black outline, black number.
 - Today: pale blue background/ring when not selected.
 - Entry dot only; no counts or content in cells.
 - Month view: six-row Monday-first grid, adjacent-month days muted.
@@ -183,7 +185,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 
 ### 6.4 Floating new entry
 
-- Large circular blue FAB above the tab bar.
+- Large circular yellow FAB with a black outline above the tab bar.
 - Cream plus icon.
 - Sits above safe-area and never covers the active tab labels.
 - Additional bottom padding on tab pages.
@@ -204,7 +206,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 
 - Editorial article: date/time, large serif title, mood, body, tags, place.
 - Media frames: full-width photos, native video with poster, audio player, handwriting with width-following image.
-- AI card is visually distinct with sparkle mark and soft sky wash.
+- AI card is visually distinct with sparkle mark and soft highlighter wash.
 - AI “compare writing” opens a bottom sheet with original vs revision and explicit apply.
 - More actions via a single overflow menu.
 
@@ -224,7 +226,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 - Four-stat strip.
 - Activity bar chart with quiet green bars.
 - Mood “weather” bars: blue for uplift, sun for steady, coral for difficult.
-- Recap in a pale sky quote card.
+- Recap in a pale highlighter quote card.
 - On this day, themes, favourites, year card.
 - No judgemental language or diagnoses.
 
@@ -238,7 +240,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 
 ## 6.10 Color themes
 
-Profile includes a five-swatch Color Theme card. Each swatch previews the theme background, primary accent and secondary warm accent; selected state uses a deep accent border, tinted row and check icon. The five palettes are Sky (default), Clay, Tide, Lilac and Honey, all set on white surfaces with bright, health-forward accents. Theme changes update page canvas, cards, accent icons, active mood art, tab-bar active icon, and native slider/switch colours. Brand illustrations and the fold mark remain fixed brand elements.
+Profile includes a five-swatch Color Theme card. Each swatch previews the theme background, primary accent and secondary warm accent; selected state uses a deep accent border, tinted row and check icon. The five palettes are Marker (default), Clay, Tide, Lilac and Honey, all set on white surfaces with bright highlighter accents. Theme changes update page canvas, cards, accent icons, active mood art, tab-bar active icon, and native slider/switch colours. Brand illustrations and the fold mark remain fixed brand elements.
 
 Keep the theme selector in Profile; do not add a second settings source. Selection applies immediately with a light haptic and localized confirmation toast.
 

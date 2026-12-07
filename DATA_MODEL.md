@@ -187,7 +187,7 @@ interface AppSettings {
 }
 ```
 
-Language is canonical in the i18n module (`folda.locale.v1`), not duplicated in settings. Theme defaults to `sage` (the Sky palette) and is sanitized on read; it participates in the normal settings record and export.
+Language is canonical in the i18n module (`folda.locale.v1`), not duplicated in settings. Theme defaults to `sage` (the Highlighter palette) and is sanitized on read; it participates in the normal settings record and export.
 
 ### 2.9 CompanionMessage
 

@@ -449,7 +449,7 @@ const ja: TranslationCatalog = {
   'profile.exportCanceled': '共有をキャンセルしました。バックアップは端末に保存されています。',
   'profile.themeTitle': 'カラーテーマ',
   'profile.themeSubtitle': '自分らしい色を選びましょう。',
-  'profile.themeSage': 'スカイ',
+  'profile.themeSage': 'マーカー',
   'profile.themeClay': 'テラコッタ',
   'profile.themeTide': '潮',
   'profile.themeLilac': 'ライラック',

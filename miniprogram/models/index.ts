@@ -14,6 +14,8 @@ export type MoodId = (typeof MOOD_IDS)[number];
 export type Locale = 'zh-CN' | 'en' | 'ja';
 export type MediaType = 'photo' | 'video' | 'audio' | 'handwriting';
 export type MoodSource = 'manual' | 'ai';
+export const THEME_IDS = ['sage', 'clay', 'tide', 'lilac', 'honey'] as const;
+export type ThemeId = (typeof THEME_IDS)[number];
 export type AIStatus = 'idle' | 'processing' | 'completed' | 'failed';
 
 export interface MediaAttachment {
@@ -104,6 +106,7 @@ export interface DemoUser {
 }
 
 export interface AppSettings {
+  theme: ThemeId;
   aiLanguage: 'auto' | Locale;
   notificationsEnabled: boolean;
   morningReminder: boolean;

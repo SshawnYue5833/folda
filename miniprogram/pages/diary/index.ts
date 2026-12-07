@@ -18,6 +18,7 @@ import {
 } from '../../utils/dates';
 import { excerpt } from '../../utils/text';
 import { openEditor, openEntry, openSearch } from '../../services/navigation';
+import { getPageThemeData, syncPageTheme } from '../../theme/index';
 
 interface DayCell {
   dateKey: string;
@@ -78,6 +79,7 @@ interface DiaryUi {
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as DiaryUi,
     selectedDate: '',
@@ -111,6 +113,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     const user = container.auth.getCurrentUser() || (!container.auth.isLoggedOut() ? container.auth.ensureSession() : null);
     if (!user) {
       wx.reLaunch({ url: '/pages/welcome/index' });

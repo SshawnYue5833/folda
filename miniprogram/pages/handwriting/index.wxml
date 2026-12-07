@@ -1,4 +1,4 @@
-<view class="page handwriting-page">
+<view class="page handwriting-page theme-{{theme}}">
   <app-header title="{{ui.title || ''}}" back="{{true}}" border="{{true}}">
     <view
       class="header-save {{saving ? 'header-save--busy' : ''}}"

@@ -1,4 +1,4 @@
-<view class="page insights-page">
+<view class="page insights-page theme-{{theme}}">
   <app-header brand />
 
   <view class="page-body page-body--tab">
@@ -87,7 +87,7 @@
       <text class="recap-text display">{{recapText}}</text>
       <view class="recap-foot">
         <view class="recap-line"></view>
-        <image class="recap-leaf" src="/assets/icons/leaf-sage.png" mode="aspectFit" />
+        <image class="recap-leaf" src="/assets/icons/leaf-{{themeAccent}}.png" mode="aspectFit" />
       </view>
     </view>
 
@@ -156,7 +156,7 @@
           aria-role="button"
         >
           <view class="favorite-icon-wrap">
-            <image class="favorite-icon" src="/assets/icons/star-filled-sage.png" mode="aspectFit" />
+            <image class="favorite-icon" src="/assets/icons/star-filled-{{themeAccent}}.png" mode="aspectFit" />
           </view>
           <view class="favorite-copy">
             <view class="favorite-top">

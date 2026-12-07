@@ -1,4 +1,5 @@
 import { getCurrentLocale, t } from '../i18n/index';
+import { getActiveTheme } from '../theme/index';
 
 const TABS = [
   { key: 'diary', route: '/pages/diary/index', icon: 'book' },
@@ -14,6 +15,7 @@ Component({
   data: {
     selected: 0,
     hidden: false,
+    theme: 'sage',
     tabs: [] as Array<{ key: string; route: string; label: string; icon: string }>,
   },
   lifetimes: {
@@ -45,6 +47,7 @@ Component({
       getCurrentLocale();
       this.setData({
         selected,
+        theme: getActiveTheme(),
         tabs: TABS.map((tab) => ({
           ...tab,
           label: t(`tabs.${tab.key}`),

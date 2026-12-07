@@ -7,6 +7,7 @@ import {
   formatDeletedDate,
 } from '../../utils/dates';
 import { excerpt } from '../../utils/text';
+import { getPageThemeData, syncPageTheme } from '../../theme/index';
 
 interface TrashUi {
   title: string;
@@ -34,6 +35,7 @@ const RETENTION_DAYS = 30;
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as TrashUi,
     items: [] as TrashItem[],
@@ -47,6 +49,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     const locale = getCurrentLocale();
     if (locale !== this.data.locale) this.setupUi(locale);
     this.purgeExpired(false);

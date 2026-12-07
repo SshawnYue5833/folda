@@ -11,6 +11,8 @@ Folda is a native WeChat Mini Program built with TypeScript, WXML, and WXSS. It 
 - A compact week calendar that expands into a six-week month calendar.
 - Multiple diary entries per day with title, text, mood, tags, place, photos, video, voice, and handwriting.
 - Persistent local media copied out of temporary paths into `wx.env.USER_DATA_PATH`.
+- Five persisted color themes selectable from Profile, with themed navigation, icons, moods and native controls.
+- A celebratory video moment when a new diary entry is saved.
 - A custom, bold line-art mood icon family — no emoji.
 - Fully translated interface in **简体中文 → English → 日本語** order.
 - Manual-only mock AI insights, with the original text preserved and edits marked as outdated.
@@ -22,6 +24,16 @@ Folda is a native WeChat Mini Program built with TypeScript, WXML, and WXSS. It 
 | Wellbeing | Insights | Profile |
 | --- | --- | --- |
 | ![Wellbeing](e2e-shots/182-final-wellbeing-en.png) | ![Insights](e2e-shots/183-final-insights-en.png) | ![Profile](e2e-shots/180-profile-after-reset.png) |
+
+| Theme picker | Celebration |
+| --- | --- |
+| ![Color themes](e2e-shots/theme-selected-clay.png) | ![Saved-entry celebration](e2e-shots/celebration-fullscreen.png) |
+
+## Color themes
+
+Profile → **Color theme** offers five complete palettes: **Sage**, **Clay**, **Tide**, **Lilac**, and **Honey**. A selection is stored locally, is applied immediately to the current page, tab bar, page backgrounds, cards, icons, active mood artwork and native sliders/switches, and is restored on later launches. Diary content and language are unaffected.
+
+Saving a new entry triggers a full-screen confetti shower with a large headline and a quiet supporting message laid directly over the background. It has no card, panel, button or video; it covers the viewport, dismisses on tap, and closes automatically. The supplied reference recordings are preserved in [source-assets/](source-assets/) outside the Mini Program package.
 
 ## Privacy in one paragraph
 
@@ -63,7 +75,7 @@ This requires `ffmpeg` on `PATH` for the demo video and rain audio.
 
 ```bash
 npm run typecheck   # tsc --noEmit
-npm test            # 28 unit tests (i18n, dates, mock AI, repositories)
+npm test            # 31 unit tests (i18n, dates, mock AI, repositories, themes)
 npm run assets      # regenerate local custom assets
 ```
 
@@ -80,6 +92,8 @@ folda/
 │  ├─ custom-tab-bar/       four-tab localized navigation
 │  ├─ services/             auth, repositories, media, AI, export, settings
 │  ├─ i18n/                 zh-CN, en, ja dictionaries and locale API
+│  ├─ theme/                five palette definitions and page/window helpers
+│  ├─ styles/               shared theme CSS variables
 │  ├─ models/               journal, mood, media, AI, settings types
 │  ├─ data/demo.ts          deterministic 18-entry demo space
 │  ├─ utils/                dates, text, IDs
@@ -122,12 +136,15 @@ See [LOCAL_STORAGE_DESIGN.md](LOCAL_STORAGE_DESIGN.md).
 ## Verification status
 
 - TypeScript and component compile: **passed**
-- Unit tests: **28 / 28 passed**
+- Unit tests: **31 / 31 passed**
+- DevTools preview packaging: **passed — 1,481,731 bytes (1.4 MB), under the 2 MB limit**
 - WeChat Developer Tools launch: **passed** (test account)
 - Main end-to-end simulator workflows: **passed**, with no runtime exceptions
 - Three-language UI and restart persistence: **passed**
+- Five-theme switching, native controls and restart persistence: **passed**
+- Full-screen confetti-only new-entry celebration: **passed**
 - Local photo/video/audio/handwriting persistence and cleanup: **passed** via programmatic media injection
-- Camera capture, native media picker, microphone recording, and video playback on hardware: **not yet verified on a physical device**; see [TESTING.md](TESTING.md) for exact limitations.
+- Camera capture, native media picker, microphone recording, and video playback on hardware are **not yet verified on a physical device**; see [TESTING.md](TESTING.md) for exact limitations. The celebration clip is studio-local and does not use the network.
 
 ## Documentation
 

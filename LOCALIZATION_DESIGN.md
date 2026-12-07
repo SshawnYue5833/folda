@@ -108,6 +108,8 @@ The month title uses a locale-specific month name array (Chinese “十一月”
 
 Validated in the simulator: an English entry remained English while the interface was switched to Chinese and Japanese.
 
+Theme names and the new-entry celebration copy are fully translated in all three catalogs. Theme labels use the order Sage, Clay, Tide, Lilac, Honey in the active interface language; theme choices never alter diary content.
+
 ## 8. AI response language policy
 
 Settings offers:

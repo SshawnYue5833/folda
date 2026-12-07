@@ -3,6 +3,7 @@ import { getCurrentLocale, getLocaleNativeName, moodLabel, t } from '../../i18n/
 import { AIAnalysis, AIAnalysisResult, JournalEntry, Locale, MediaAttachment, MoodId } from '../../models/index';
 import { formatDateHeader, formatDuration, formatTime } from '../../utils/dates';
 import { openEditorForEntry, safeBack } from '../../services/navigation';
+import { getPageThemeData, syncPageTheme } from '../../theme/index';
 
 interface DetailUi {
   navTitle: string;
@@ -65,6 +66,7 @@ interface DetailMedia {
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     loaded: false,
     entryId: '',
@@ -125,6 +127,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     if (!this.data.entryId) return;
     const locale = getCurrentLocale();
     if (locale !== this.data.locale) {

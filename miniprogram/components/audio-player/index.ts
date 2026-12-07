@@ -1,4 +1,5 @@
 import { t } from '../../i18n/index';
+import { getActiveTheme, getThemeDefinition } from '../../theme/index';
 import { formatDuration } from '../../utils/dates';
 
 Component({
@@ -17,6 +18,9 @@ Component({
     currentLabel: '0:00',
     totalLabel: '0:00',
     error: false,
+    themeAccent: 'sage',
+    accentColor: '#5F7447',
+    washColor: '#E3E7D9',
     playLabel: 'Play',
     pauseLabel: 'Pause',
     unavailableLabel: 'File unavailable',
@@ -27,6 +31,9 @@ Component({
         playLabel: t('common.open'),
         pauseLabel: t('editor.recordingPause'),
         unavailableLabel: t('common.fileUnavailable'),
+        themeAccent: getActiveTheme(),
+        accentColor: getThemeDefinition(getActiveTheme()).deep,
+        washColor: getThemeDefinition(getActiveTheme()).wash,
       });
       this.initialise();
     },
@@ -43,6 +50,9 @@ Component({
         playLabel: t('common.open'),
         pauseLabel: t('editor.recordingPause'),
         unavailableLabel: t('common.fileUnavailable'),
+        themeAccent: getActiveTheme(),
+        accentColor: getThemeDefinition(getActiveTheme()).deep,
+        washColor: getThemeDefinition(getActiveTheme()).wash,
       });
     },
   },

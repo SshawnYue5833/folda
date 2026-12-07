@@ -232,6 +232,25 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 - Dangerous actions (logout/reset) are separated and confirmed.
 - Local data/privacy visible without hunting.
 
+## 6.10 Color themes
+
+Profile includes a five-swatch Color Theme card. Each swatch previews the theme background, primary accent and secondary warm accent; selected state uses a deep accent border, tinted row and check icon. The five palettes are Sage (default), Clay, Tide, Lilac and Honey. Theme changes update page canvas, cards, accent icons, active mood art, tab-bar active icon, and native slider/switch colours. Brand illustrations and the fold mark remain fixed brand elements.
+
+Keep the theme selector in Profile; do not add a second settings source. Selection applies immediately with a light haptic and localized confirmation toast.
+
+## 6.11 New-entry celebration
+
+When a new diary is saved, show a full-viewport confetti shower:
+
+- no card, panel, button or video surface;
+- 56 falling confetti pieces across the whole screen, using the active theme accent plus warm festive colors;
+- a very large, heavy, centered headline set directly on the background, followed by a quieter muted supporting sentence — the same typographic contrast as the reference design;
+- copy sits in the lower third of the screen with generous side margins, rising gently into place;
+- subtle full-screen wash and initial light flash;
+- tap anywhere to dismiss, or automatic dismissal after about 3.8 seconds.
+
+Default copy: “Congrats on finishing another diary entry!” with “Every entry is a gift you leave for your future self.” beneath it, localized for Chinese and Japanese. The celebration should feel like a light, celebratory layer over the app, not a modal dialog.
+
 ## 7. Motion
 
 - Page/card entry: 300–420 ms fade/translate.

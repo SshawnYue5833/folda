@@ -11,7 +11,7 @@
   <view class="audio-main">
     <view class="audio-top">
       <view class="audio-label-wrap">
-        <image class="audio-wave-icon" src="/assets/icons/music-sage.png" mode="aspectFit" />
+        <image class="audio-wave-icon" src="/assets/icons/music-{{themeAccent}}.png" mode="aspectFit" />
         <text class="audio-label">{{error ? unavailableLabel : label}}</text>
       </view>
       <text class="audio-time">{{currentLabel}} / {{totalLabel}}</text>
@@ -22,9 +22,9 @@
       min="0"
       max="{{total || 1}}"
       step="0.1"
-      activeColor="#5F7447"
-      backgroundColor="#E3E7D9"
-      block-color="#5F7447"
+      activeColor="{{accentColor}}"
+      backgroundColor="{{washColor}}"
+      block-color="{{accentColor}}"
       block-size="12"
       disabled="{{error}}"
       bindchange="onSeek"

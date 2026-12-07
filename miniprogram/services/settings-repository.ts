@@ -1,9 +1,10 @@
-import { AppSettings, Locale } from '../models/index';
+import { AppSettings, Locale, THEME_IDS, ThemeId } from '../models/index';
 import { getCurrentLocale, setLocale } from '../i18n/index';
 import { LocalSettingsRepository as LocalSettingsRepositoryContract } from './interfaces';
 import { STORAGE_KEYS, readStorage, writeStorage } from './storage';
 
 const DEFAULT_SETTINGS: AppSettings = {
+  theme: 'sage',
   aiLanguage: 'auto',
   notificationsEnabled: false,
   morningReminder: false,
@@ -12,7 +13,9 @@ const DEFAULT_SETTINGS: AppSettings = {
 };
 
 function sanitize(settings: Partial<AppSettings>): AppSettings {
+  const theme: ThemeId = THEME_IDS.indexOf(settings.theme as ThemeId) >= 0 ? (settings.theme as ThemeId) : 'sage';
   return {
+    theme,
     aiLanguage:
       settings.aiLanguage === 'zh-CN' || settings.aiLanguage === 'en' || settings.aiLanguage === 'ja'
         ? settings.aiLanguage

@@ -1,5 +1,6 @@
 import { initI18n } from './i18n/index';
 import { container } from './services/container';
+import { applyWindowTheme } from './theme/index';
 
 App<IAppOption>({
   globalData: {
@@ -16,6 +17,7 @@ App<IAppOption>({
     this.readNavMetrics();
     initI18n();
     container.bootstrap();
+    applyWindowTheme();
   },
 
   onShow() {

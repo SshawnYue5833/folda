@@ -4,12 +4,12 @@
   left: 0;
   right: 0;
   z-index: 200;
-  background: rgba(247, 243, 236, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(14px);
 }
 
 .app-header--border {
-  border-bottom: 1rpx solid rgba(80, 89, 69, 0.08);
+  border-bottom: 1rpx solid rgba(var(--ink-rgb), 0.08);
 }
 
 .bar {
@@ -48,7 +48,7 @@
 }
 
 .back--hover {
-  background: rgba(155, 175, 114, 0.14);
+  background: rgba(var(--sage-rgb), 0.14);
 }
 
 .back-icon {
@@ -72,7 +72,7 @@
 .brand-word {
   font-size: 38rpx;
   font-weight: 600;
-  color: #30372d;
+  color: var(--ink);
   letter-spacing: -0.02em;
 }
 
@@ -94,12 +94,12 @@
   font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", serif;
   font-size: 32rpx;
   font-weight: 600;
-  color: #30372d;
+  color: var(--ink);
   letter-spacing: -0.01em;
 }
 
 .subtitle {
-  color: #8a8d80;
+  color: var(--muted);
   font-size: 19rpx;
   margin-top: 2rpx;
   max-width: 100%;

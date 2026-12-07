@@ -14,8 +14,8 @@
   justify-content: center;
   gap: 10rpx;
   border-radius: 20rpx;
-  border: 1.5rpx solid rgba(80, 89, 69, 0.08);
-  background: #fbf8f2;
+  border: 1.5rpx solid rgba(var(--ink-rgb), 0.08);
+  background: var(--card-soft);
   transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
@@ -31,9 +31,9 @@
 }
 
 .mood-card--selected {
-  background: #edf2e3;
-  border-color: #bccb9f;
-  box-shadow: 0 6rpx 18rpx rgba(95, 116, 71, 0.09);
+  background: var(--sage-wash);
+  border-color: var(--sage-line);
+  box-shadow: 0 6rpx 18rpx rgba(var(--sage-deep-rgb), 0.09);
 }
 
 .mood-label {
@@ -52,7 +52,7 @@
 }
 
 .mood-card--selected .mood-label {
-  color: #4e6638;
+  color: var(--sage-deeper);
   font-weight: 600;
 }
 
@@ -63,7 +63,7 @@
   width: 9rpx;
   height: 9rpx;
   border-radius: 50%;
-  background: #5f7447;
+  background: var(--sage-deep);
 }
 
 .mood-card--compact .selected-dot {

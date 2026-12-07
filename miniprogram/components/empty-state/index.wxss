@@ -24,7 +24,7 @@
 .empty-body {
   max-width: 520rpx;
   margin-top: 12rpx;
-  color: #8a8d80;
+  color: var(--muted);
   font-size: 24rpx;
   line-height: 1.7;
 }
@@ -37,11 +37,11 @@
   align-items: center;
   gap: 14rpx;
   border-radius: 999rpx;
-  background: #5f7447;
-  color: #fffdf6;
+  background: var(--sage-deep);
+  color: var(--on-accent);
   font-size: 26rpx;
   font-weight: 600;
-  box-shadow: 0 12rpx 30rpx rgba(95, 116, 71, 0.22);
+  box-shadow: 0 12rpx 30rpx rgba(var(--sage-deep-rgb), 0.22);
   transition: transform 140ms ease, opacity 140ms ease;
 }
 

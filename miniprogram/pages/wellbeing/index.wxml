@@ -1,4 +1,4 @@
-<view class="page wellbeing-page">
+<view class="page wellbeing-page theme-{{theme}}">
   <app-header brand />
 
   <view class="page-body page-body--tab">
@@ -27,9 +27,9 @@
           max="5"
           step="1"
           value="{{checkinIntensity}}"
-          activeColor="#5F7447"
-          backgroundColor="#E4E8D9"
-          block-color="#5F7447"
+          activeColor="{{themeDeepColor}}"
+          backgroundColor="{{themeWashColor}}"
+          block-color="{{themeDeepColor}}"
           block-size="20"
           bindchange="onIntensityChange"
           aria-label="{{ui.intensity}}"
@@ -95,13 +95,13 @@
           <text class="reflection-label">{{reflectionTitle}}</text>
         </view>
         <view class="refresh-mini" bindtap="onRefreshReflection" hover-class="refresh-mini--hover" aria-role="button" aria-label="{{ui.refreshPrompt}}">
-          <image class="refresh-mini-icon" src="/assets/icons/refresh-sage.png" mode="aspectFit" />
+          <image class="refresh-mini-icon" src="/assets/icons/refresh-{{themeAccent}}.png" mode="aspectFit" />
         </view>
       </view>
       <text class="reflection-prompt display">{{reflectionPrompt}}</text>
       <view class="reflection-action" bindtap="onWriteReflection" hover-class="reflection-action--hover" aria-role="button">
         <text>{{ui.writePrompt}}</text>
-        <image class="reflection-action-icon" src="/assets/icons/arrow-right-sage.png" mode="aspectFit" />
+        <image class="reflection-action-icon" src="/assets/icons/arrow-right-{{themeAccent}}.png" mode="aspectFit" />
       </view>
     </view>
 
@@ -154,7 +154,7 @@
 
     <view class="companion-card rise-in">
       <view class="companion-orb">
-        <image class="companion-icon" src="/assets/icons/chat-sage.png" mode="aspectFit" />
+        <image class="companion-icon" src="/assets/icons/chat-{{themeAccent}}.png" mode="aspectFit" />
       </view>
       <view class="companion-copy">
         <text class="companion-title display">{{ui.companionTitle}}</text>
@@ -234,9 +234,9 @@
           max="5"
           step="1"
           value="{{editIntensity}}"
-          activeColor="#5F7447"
-          backgroundColor="#E4E8D9"
-          block-color="#5F7447"
+          activeColor="{{themeDeepColor}}"
+          backgroundColor="{{themeWashColor}}"
+          block-color="{{themeDeepColor}}"
           block-size="20"
           bindchange="onEditIntensityChange"
         />

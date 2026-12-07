@@ -1,4 +1,4 @@
-<view class="page settings-page">
+<view class="page settings-page theme-{{theme}}">
   <app-header title="{{ui.title || ''}}" back="{{true}}" border="{{true}}" />
 
   <view class="page-body page-body--stack">
@@ -13,7 +13,7 @@
           <text class="section-label">{{ui.languageTitle}}</text>
           <text class="section-note">{{ui.languageSubtitle}}</text>
         </view>
-        <image class="section-icon" src="/assets/icons/globe-sage.png" mode="aspectFit" />
+        <image class="section-icon" src="/assets/icons/globe-{{themeAccent}}.png" mode="aspectFit" />
       </view>
 
       <view class="language-card">
@@ -32,7 +32,7 @@
             <view wx:if="{{item.selected}}" class="language-radio-dot"></view>
           </view>
           <text class="language-name">{{item.nativeName}}</text>
-          <image wx:if="{{item.selected}}" class="language-check" src="/assets/icons/check-sage.png" mode="aspectFit" />
+          <image wx:if="{{item.selected}}" class="language-check" src="/assets/icons/check-{{themeAccent}}.png" mode="aspectFit" />
         </view>
       </view>
       <text class="section-hint">{{ui.languageHint}}</text>
@@ -44,13 +44,13 @@
           <text class="section-label">{{ui.aiTitle}}</text>
           <text class="section-note">{{ui.aiLanguageSubtitle}}</text>
         </view>
-        <image class="section-icon" src="/assets/icons/sparkles-sage.png" mode="aspectFit" />
+        <image class="section-icon" src="/assets/icons/sparkles-{{themeAccent}}.png" mode="aspectFit" />
       </view>
 
       <view class="settings-card">
         <view class="settings-row" bindtap="onSelectAiLanguage" hover-class="settings-row--hover" aria-role="button">
           <view class="row-icon-wrap row-icon-wrap--sage">
-            <image class="row-icon" src="/assets/icons/chat-sage.png" mode="aspectFit" />
+            <image class="row-icon" src="/assets/icons/chat-{{themeAccent}}.png" mode="aspectFit" />
           </view>
           <view class="row-copy">
             <text class="row-label">{{ui.aiLanguage}}</text>
@@ -68,7 +68,7 @@
           <text class="section-label">{{ui.notificationsTitle}}</text>
           <text class="section-note">{{ui.notificationsSubtitle}}</text>
         </view>
-        <image class="section-icon" src="/assets/icons/bell-sage.png" mode="aspectFit" />
+        <image class="section-icon" src="/assets/icons/bell-{{themeAccent}}.png" mode="aspectFit" />
       </view>
 
       <view class="settings-card">
@@ -81,7 +81,7 @@
           </view>
           <switch
             checked="{{settings.notificationsEnabled}}"
-            color="#5F7447"
+            color="{{themeDeepColor}}"
             bindchange="onToggleNotifications"
             aria-label="{{ui.notificationsEnabled}}"
           />
@@ -93,7 +93,7 @@
           <switch
             checked="{{settings.morningReminder}}"
             disabled="{{!settings.notificationsEnabled}}"
-            color="#5F7447"
+            color="{{themeDeepColor}}"
             bindchange="onToggleMorning"
             aria-label="{{ui.morningReminder}}"
           />
@@ -105,7 +105,7 @@
           <switch
             checked="{{settings.eveningReminder}}"
             disabled="{{!settings.notificationsEnabled}}"
-            color="#5F7447"
+            color="{{themeDeepColor}}"
             bindchange="onToggleEvening"
             aria-label="{{ui.eveningReminder}}"
           />
@@ -123,13 +123,13 @@
           <text class="section-label">{{ui.localDataTitle}}</text>
           <text class="section-note">{{ui.localDataSubtitle}}</text>
         </view>
-        <image class="section-icon" src="/assets/icons/shield-sage.png" mode="aspectFit" />
+        <image class="section-icon" src="/assets/icons/shield-{{themeAccent}}.png" mode="aspectFit" />
       </view>
 
       <view class="settings-card">
         <view class="settings-row" bindtap="onOpenStorage" hover-class="settings-row--hover" aria-role="button">
           <view class="row-icon-wrap">
-            <image class="row-icon" src="/assets/icons/storage-sage.png" mode="aspectFit" />
+            <image class="row-icon" src="/assets/icons/storage-{{themeAccent}}.png" mode="aspectFit" />
           </view>
           <view class="row-copy">
             <text class="row-label">{{ui.storage}}</text>
@@ -138,7 +138,7 @@
         </view>
         <view class="settings-row" bindtap="onOpenPrivacy" hover-class="settings-row--hover" aria-role="button">
           <view class="row-icon-wrap">
-            <image class="row-icon" src="/assets/icons/lock-sage.png" mode="aspectFit" />
+            <image class="row-icon" src="/assets/icons/lock-{{themeAccent}}.png" mode="aspectFit" />
           </view>
           <view class="row-copy">
             <text class="row-label">{{ui.privacy}}</text>
@@ -149,7 +149,7 @@
     </view>
 
     <view class="local-note-card rise-in">
-      <image class="local-note-icon" src="/assets/icons/cloud-off-sage.png" mode="aspectFit" />
+      <image class="local-note-icon" src="/assets/icons/cloud-off-{{themeAccent}}.png" mode="aspectFit" />
       <text>{{ui.localOnlyNote}}</text>
     </view>
 

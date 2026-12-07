@@ -131,7 +131,15 @@ A prominent floating **New Entry** action is available on Diary. Stack screens i
 - No speculative psychological conclusions.
 - Empty states for insufficient data.
 
-### 7.7 AI insights and companion
+### 7.7 New-entry celebration
+
+- When a **new** diary entry is saved successfully, show a short, full-screen confetti animation.
+- Do not use a card, panel, title, copy, button or video window.
+- The animation covers the whole viewport using themed festive colors.
+- Editing an existing entry does not show the celebration.
+- The animation dismisses on tap and automatically; saving and navigation must never be blocked.
+
+### 7.8 AI insights and companion
 
 - Insights run only on explicit user action.
 - Mock, deterministic local outputs: summary, revision, suggested mood, key events, topics, questions, gentle suggestions.
@@ -166,6 +174,7 @@ A prominent floating **New Entry** action is available on Diary. Stack screens i
 - Links to search, favourites, recycle bin, settings, storage, privacy, export, companion.
 - Future sync and subscription placeholders clearly marked unavailable.
 - Logout and local data reset.
+- Five local color themes (Sage, Clay, Tide, Lilac, Honey) selectable from Profile; theme selection is persisted and changes page surfaces, accent icons, active mood artwork, tab bar and native slider/switch colors immediately.
 - Language selector order is exactly: 简体中文, English, 日本語.
 - AI response language preference (auto / three languages).
 - Local reminder preferences (demo only; no scheduled push).
@@ -224,6 +233,8 @@ A prominent floating **New Entry** action is available on Diary. Stack screens i
 - [x] Chinese/English/Japanese complete catalogs with required order.
 - [x] Language detection, fallback, manual selection, restart persistence.
 - [x] Manual AI insights; original text preserved; stale-state handling.
+- [x] Five persisted color themes in Profile, applied across icons, tab bar and native controls.
+- [x] Local new-entry celebration video with fallback and skip.
 - [x] Wellbeing, insights, search, recycle bin, profile, settings, storage, privacy.
 - [x] DevTools compile and launch with main E2E simulator flows.
 - [x] Unit test suite and type-check pass.

@@ -4,6 +4,7 @@ import { JournalEntry, JournalFilters, Locale, MediaType, MOOD_IDS, MoodId } fro
 import { formatDateHeader, formatTime, isValidDateKey, todayKey } from '../../utils/dates';
 import { excerpt } from '../../utils/text';
 import { openEntry } from '../../services/navigation';
+import { getActiveTheme, getPageThemeData, syncPageTheme } from '../../theme/index';
 
 interface SearchUi {
   title: string;
@@ -65,6 +66,7 @@ const MEDIA_TYPES: MediaType[] = ['photo', 'video', 'audio', 'handwriting'];
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as SearchUi,
     query: '',
@@ -105,6 +107,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     const locale = getCurrentLocale();
     if (locale !== this.data.locale) {
       this.setupUi(locale);
@@ -171,7 +174,7 @@ Page({
     const mediaOptions: MediaOption[] = MEDIA_TYPES.map((type) => ({
       type,
       label: mediaLabels[type],
-      icon: `${type === 'audio' ? 'mic' : type}-${pendingMedia.indexOf(type) >= 0 ? 'sage' : 'muted'}`,
+      icon: `${type === 'audio' ? 'mic' : type}-${pendingMedia.indexOf(type) >= 0 ? (this.data.themeAccent || getActiveTheme()) : 'muted'}`,
       checked: pendingMedia.indexOf(type) >= 0,
     }));
     this.setData({

@@ -98,6 +98,16 @@ Status reflects the implementation and verification completed in this workspace 
 - Reset demo data.
 - All required actions localised in three languages.
 
+## Follow-up — Themes and celebration
+
+**Status: complete and DevTools-verified**
+
+- Added five persisted palettes selectable from Profile: Sage, Clay, Tide, Lilac and Honey.
+- Generated theme-specific icon, mood and tab-bar assets; applied theme classes and CSS variables across pages, surfaces, controls and the custom tab bar.
+- Added native control colour theming for sliders and switches.
+- Added an optimized local new-entry celebration clip derived from the supplied recording, with poster/confetti fallback, skip and auto-dismiss.
+- Added unit coverage for theme order, defaulting and settings persistence.
+
 ## Phase 7 — Final polish and testing
 
 **Status: substantively complete; hardware QA remains**

@@ -1,4 +1,4 @@
-<view class="page search-page">
+<view class="page search-page theme-{{theme}}">
   <app-header title="{{ui.title || ''}}" back="{{true}}" border="{{true}}" />
 
   <view class="page-body page-body--stack">
@@ -33,7 +33,7 @@
         aria-label="{{ui.filters}}"
         aria-expanded="{{filterVisible}}"
       >
-        <image class="filter-icon" src="/assets/icons/filter-{{activeFilterCount ? 'sage' : 'dark'}}.png" mode="aspectFit" />
+        <image class="filter-icon" src="/assets/icons/filter-{{activeFilterCount ? themeAccent : 'dark'}}.png" mode="aspectFit" />
         <view wx:if="{{activeFilterCount}}" class="filter-badge">{{activeFilterCount}}</view>
       </view>
     </view>
@@ -97,7 +97,7 @@
         <text class="filter-label">{{ui.favoritesOnly}}</text>
         <switch
           checked="{{pendingFavorites}}"
-          color="#5F7447"
+          color="{{themeDeepColor}}"
           bindchange="onToggleFavorites"
           aria-label="{{ui.favoritesOnly}}"
         />
@@ -134,12 +134,12 @@
 
     <view wx:if="{{!hasSearched}}" class="search-start rise-in">
       <view class="start-orb">
-        <image class="start-icon" src="/assets/icons/search-sage.png" mode="aspectFit" />
+        <image class="start-icon" src="/assets/icons/search-{{themeAccent}}.png" mode="aspectFit" />
       </view>
       <text class="start-title display">{{ui.startTitle}}</text>
       <text class="start-body">{{ui.startBody}}</text>
       <view class="start-hint">
-        <image class="start-hint-icon" src="/assets/icons/shield-sage.png" mode="aspectFit" />
+        <image class="start-hint-icon" src="/assets/icons/shield-{{themeAccent}}.png" mode="aspectFit" />
         <text>{{ui.hint}}</text>
       </view>
     </view>
@@ -157,7 +157,7 @@
       <view class="results-head">
         <text class="results-count">{{resultCountText}}</text>
         <view wx:if="{{activeFilterCount}}" class="results-filter-chip">
-          <image class="results-filter-icon" src="/assets/icons/filter-sage.png" mode="aspectFit" />
+          <image class="results-filter-icon" src="/assets/icons/filter-{{themeAccent}}.png" mode="aspectFit" />
           <text>{{ui.filtersActive}}</text>
         </view>
       </view>
@@ -177,7 +177,7 @@
           <view class="result-date-row">
             <text class="result-date">{{item.dateLabel}}</text>
             <text class="result-time">{{item.timeLabel}}</text>
-            <image wx:if="{{item.favorite}}" class="result-star" src="/assets/icons/star-filled-sage.png" mode="aspectFit" />
+            <image wx:if="{{item.favorite}}" class="result-star" src="/assets/icons/star-filled-{{themeAccent}}.png" mode="aspectFit" />
           </view>
           <text class="result-title display">{{item.title}}</text>
           <text class="result-excerpt">{{item.excerpt}}</text>

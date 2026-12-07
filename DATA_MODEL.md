@@ -178,6 +178,7 @@ The MVP uses a local demo identity. There is no registration, password, phone nu
 
 ```ts
 interface AppSettings {
+  theme: 'sage' | 'clay' | 'tide' | 'lilac' | 'honey';
   aiLanguage: 'auto' | 'zh-CN' | 'en' | 'ja';
   notificationsEnabled: boolean;
   morningReminder: boolean;
@@ -186,7 +187,7 @@ interface AppSettings {
 }
 ```
 
-Language is canonical in the i18n module (`folda.locale.v1`), not duplicated in settings.
+Language is canonical in the i18n module (`folda.locale.v1`), not duplicated in settings. Theme defaults to `sage` and is sanitized on read; it participates in the normal settings record and export.
 
 ### 2.9 CompanionMessage
 

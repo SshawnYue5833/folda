@@ -1,0 +1,231 @@
+/* Shared Folda palette tokens. Imported by app.wxss and the custom tab bar. */
+
+.theme-sage {
+  --bg: #f7f3ec;
+  --bg-deep: #efe9df;
+  --card: #fffdf9;
+  --card-rgb: 255, 253, 249;
+  --card-soft: #fbf8f2;
+  --surface: #f7f4ec;
+  --surface-hover: #f1eee6;
+  --ink: #30372d;
+  --ink-rgb: 80, 89, 69;
+  --ink-soft: #565d50;
+  --muted: #8a8d80;
+  --faint: #b3b3a6;
+  --sage: #9baf72;
+  --sage-rgb: 155, 175, 114;
+  --sage-deep: #5f7447;
+  --sage-deep-rgb: 95, 116, 71;
+  --sage-deeper: #4b5e38;
+  --sage-soft: #6b8053;
+  --sage-line: #cdd8b4;
+  --sage-mid: #b5c692;
+  --sage-wash: #edf1e3;
+  --sage-wash-soft: #f1f4e9;
+  --warm: #c18a68;
+  --warm-rgb: 193, 138, 104;
+  --warm-deep: #a1765b;
+  --warm-tint: #cfa88e;
+  --warm-wash: #f7efe6;
+  --warm-wash-soft: #f8f0e6;
+  --danger: #b46455;
+  --danger-deep: #a16f60;
+  --danger-wash: #f7e9e5;
+  --on-accent: #fffdf6;
+  --shadow-rgb: 68, 75, 56;
+  --line: rgba(80, 89, 69, 0.1);
+  --line-strong: rgba(80, 89, 69, 0.18);
+  --header-bg: rgba(247, 243, 236, 0.94);
+  --tab-bg: rgba(251, 248, 242, 0.97);
+  --page-background:
+    radial-gradient(120% 60% at 100% 0%, rgba(155, 175, 114, 0.14), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(193, 138, 104, 0.06), transparent 62%),
+    #f7f3ec;
+}
+
+.theme-clay {
+  --bg: #f6f0e9;
+  --bg-deep: #ede3d8;
+  --card: #fffcf7;
+  --card-rgb: 255, 252, 247;
+  --card-soft: #fbf6f0;
+  --surface: #f7f0e9;
+  --surface-hover: #f1e8de;
+  --ink: #3a312b;
+  --ink-rgb: 89, 71, 59;
+  --ink-soft: #5f5249;
+  --muted: #8c8178;
+  --faint: #b7aaa0;
+  --sage: #c08061;
+  --sage-rgb: 192, 128, 97;
+  --sage-deep: #965c42;
+  --sage-deep-rgb: 150, 92, 66;
+  --sage-deeper: #764631;
+  --sage-soft: #a66b4f;
+  --sage-line: #e0c6b7;
+  --sage-mid: #d4a88e;
+  --sage-wash: #f4e8df;
+  --sage-wash-soft: #f8f1eb;
+  --warm: #8f9a68;
+  --warm-rgb: 143, 154, 104;
+  --warm-deep: #6f7a4f;
+  --warm-tint: #c9ad95;
+  --warm-wash: #efede1;
+  --warm-wash-soft: #f4f2e9;
+  --danger: #b06050;
+  --danger-deep: #986052;
+  --danger-wash: #f7e7e3;
+  --on-accent: #fffdf6;
+  --shadow-rgb: 88, 66, 52;
+  --line: rgba(89, 71, 59, 0.1);
+  --line-strong: rgba(89, 71, 59, 0.18);
+  --header-bg: rgba(246, 240, 233, 0.94);
+  --tab-bg: rgba(251, 246, 240, 0.97);
+  --page-background:
+    radial-gradient(120% 60% at 100% 0%, rgba(192, 128, 97, 0.15), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(143, 154, 104, 0.07), transparent 62%),
+    #f6f0e9;
+}
+
+.theme-tide {
+  --bg: #f2f5f3;
+  --bg-deep: #e6eeeb;
+  --card: #fcfefc;
+  --card-rgb: 252, 254, 252;
+  --card-soft: #f6f9f7;
+  --surface: #f2f6f4;
+  --surface-hover: #eaf1ee;
+  --ink: #2e3634;
+  --ink-rgb: 70, 87, 83;
+  --ink-soft: #53615e;
+  --muted: #7f8c88;
+  --faint: #aebbb6;
+  --sage: #7fa5a3;
+  --sage-rgb: 127, 165, 163;
+  --sage-deep: #4e7370;
+  --sage-deep-rgb: 78, 115, 112;
+  --sage-deeper: #3c5a58;
+  --sage-soft: #668c89;
+  --sage-line: #bfd5d1;
+  --sage-mid: #a8c4c0;
+  --sage-wash: #e8f0ee;
+  --sage-wash-soft: #f1f7f5;
+  --warm: #c49b7a;
+  --warm-rgb: 196, 155, 122;
+  --warm-deep: #9e7658;
+  --warm-tint: #d9bfa9;
+  --warm-wash: #f6efe8;
+  --warm-wash-soft: #faf5ef;
+  --danger: #ad685d;
+  --danger-deep: #96675d;
+  --danger-wash: #f3e9e6;
+  --on-accent: #fffef9;
+  --shadow-rgb: 47, 64, 60;
+  --line: rgba(70, 87, 83, 0.1);
+  --line-strong: rgba(70, 87, 83, 0.18);
+  --header-bg: rgba(242, 245, 243, 0.94);
+  --tab-bg: rgba(246, 249, 247, 0.97);
+  --page-background:
+    radial-gradient(120% 60% at 100% 0%, rgba(127, 165, 163, 0.16), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(196, 155, 122, 0.065), transparent 62%),
+    #f2f5f3;
+}
+
+.theme-lilac {
+  --bg: #f5f1f4;
+  --bg-deep: #ebe3ea;
+  --card: #fffcfd;
+  --card-rgb: 255, 252, 253;
+  --card-soft: #faf5f8;
+  --surface: #f6f1f5;
+  --surface-hover: #efe6ee;
+  --ink: #352f39;
+  --ink-rgb: 82, 70, 89;
+  --ink-soft: #5c5062;
+  --muted: #8a7f8d;
+  --faint: #b8acbb;
+  --sage: #a18bae;
+  --sage-rgb: 161, 139, 174;
+  --sage-deep: #725c82;
+  --sage-deep-rgb: 114, 92, 130;
+  --sage-deeper: #5a4866;
+  --sage-soft: #897299;
+  --sage-line: #dccfe2;
+  --sage-mid: #c9b6d3;
+  --sage-wash: #f0e9f3;
+  --sage-wash-soft: #f7f1f9;
+  --warm: #c29181;
+  --warm-rgb: 194, 145, 129;
+  --warm-deep: #9a6e5e;
+  --warm-tint: #d9b9ae;
+  --warm-wash: #f7ede9;
+  --warm-wash-soft: #fbf4f1;
+  --danger: #ad625c;
+  --danger-deep: #95645d;
+  --danger-wash: #f4e8e6;
+  --on-accent: #fffdf8;
+  --shadow-rgb: 62, 52, 68;
+  --line: rgba(82, 70, 89, 0.1);
+  --line-strong: rgba(82, 70, 89, 0.18);
+  --header-bg: rgba(245, 241, 244, 0.94);
+  --tab-bg: rgba(250, 245, 248, 0.97);
+  --page-background:
+    radial-gradient(120% 60% at 100% 0%, rgba(161, 139, 174, 0.16), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(194, 145, 129, 0.065), transparent 62%),
+    #f5f1f4;
+}
+
+.theme-honey {
+  --bg: #f8f2e6;
+  --bg-deep: #efe4d1;
+  --card: #fffdf7;
+  --card-rgb: 255, 253, 247;
+  --card-soft: #faf5ea;
+  --surface: #f8f2e4;
+  --surface-hover: #f1e8d7;
+  --ink: #3a3326;
+  --ink-rgb: 88, 76, 56;
+  --ink-soft: #5d5342;
+  --muted: #8f8574;
+  --faint: #b9ad99;
+  --sage: #c6a15f;
+  --sage-rgb: 198, 161, 95;
+  --sage-deep: #96733a;
+  --sage-deep-rgb: 150, 115, 58;
+  --sage-deeper: #775a2b;
+  --sage-soft: #a98447;
+  --sage-line: #e4d2ae;
+  --sage-mid: #d9c08b;
+  --sage-wash: #f5ebd6;
+  --sage-wash-soft: #faf3e4;
+  --warm: #8d9660;
+  --warm-rgb: 141, 150, 96;
+  --warm-deep: #6b7445;
+  --warm-tint: #cbb68b;
+  --warm-wash: #eef0e3;
+  --warm-wash-soft: #f5f6ee;
+  --danger: #ac6453;
+  --danger-deep: #945f50;
+  --danger-wash: #f6e9e3;
+  --on-accent: #fffdf4;
+  --shadow-rgb: 84, 70, 48;
+  --line: rgba(88, 76, 56, 0.1);
+  --line-strong: rgba(88, 76, 56, 0.18);
+  --header-bg: rgba(248, 242, 230, 0.94);
+  --tab-bg: rgba(250, 245, 234, 0.97);
+  --page-background:
+    radial-gradient(120% 60% at 100% 0%, rgba(198, 161, 95, 0.17), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(141, 150, 96, 0.075), transparent 62%),
+    #f8f2e6;
+}
+
+/* This higher-specificity rule lets every page use one themed canvas while
+   retaining its own layout-specific styles. */
+.page.theme-sage,
+.page.theme-clay,
+.page.theme-tide,
+.page.theme-lilac,
+.page.theme-honey {
+  background: var(--page-background);
+}

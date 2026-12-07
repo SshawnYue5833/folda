@@ -86,6 +86,8 @@ folda/
 │  │  ├─ export-service.ts        explicit local JSON backup
 │  │  ├─ localization-service.ts  adapter over i18n
 │  │  └─ navigation.ts            route helpers
+│  ├─ theme/index.ts               five palettes, active-theme storage, page sync
+│  ├─ styles/themes.wxss           shared CSS-variable palettes
 │  ├─ i18n/
 │  │  ├─ index.ts                 init, persistence, t(), interpolation
 │  │  ├─ language.ts              supported locale order and detection
@@ -195,7 +197,15 @@ The concrete local/mock implementations are composed in `services/container.ts`.
 - Companion responses are local deterministic templates. Crisis-language detection produces a safety response that does not diagnose.
 - Speech-to-text is explicitly a mock and is labelled as such in the UI.
 
-### 6.6 Settings and auth
+### 6.6 Theme and celebration presentation
+
+- `models.ThemeId` and `AppSettings.theme` persist one of five palettes in the existing local settings record.
+- `theme/index.ts` defines palette metadata, reads the active theme without a service-container dependency, synchronizes live pages, and updates the WeChat window background.
+- `styles/themes.wxss` defines `.theme-sage`, `.theme-clay`, `.theme-tide`, `.theme-lilac`, and `.theme-honey` CSS-variable sets. Page roots receive `theme-{{theme}}`; the custom tab bar receives its own theme class.
+- Theme-specific icon, mood and tab-bar assets are generated at build time. Page/component icon URLs use the active theme suffix so imagery follows the palette.
+- `startCelebration` after a new-entry save renders a full-screen CSS confetti shower (56 pieces driven by themed colors and staggered animations) with a large headline and a muted supporting sentence laid directly over the viewport. There is no card, panel, button or video; the layer dismisses on tap and automatically after 3.8 seconds. Existing-entry edits do not celebrate.
+
+### 6.7 Settings and auth
 
 - Preferences are stored under `folda.settings.v1`; language is owned by the i18n module and persisted under `folda.locale.v1`.
 - The demo user is stored under `folda.session.v1`; logout sets `folda.loggedout.v1`.

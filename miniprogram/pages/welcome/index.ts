@@ -1,9 +1,11 @@
 import { container } from '../../services/container';
 import { getCurrentLocale, getLocaleNativeName, t } from '../../i18n/index';
 import { Locale } from '../../models/index';
+import { getActiveTheme, getPageThemeData, syncPageTheme } from '../../theme/index';
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     statusBarHeight: 20,
     topPadding: 60,
@@ -29,6 +31,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     const locale = getCurrentLocale();
     if (locale !== this.data.locale) this.setupUi(locale);
   },
@@ -49,17 +52,17 @@ Page({
         {
           title: t('welcome.feature1Title'),
           body: t('welcome.feature1Body'),
-          icon: 'book-sage',
+          icon: `book-${getActiveTheme()}`,
         },
         {
           title: t('welcome.feature2Title'),
           body: t('welcome.feature2Body'),
-          icon: 'shield-sage',
+          icon: `shield-${getActiveTheme()}`,
         },
         {
           title: t('welcome.feature3Title'),
           body: t('welcome.feature3Body'),
-          icon: 'sparkles-sage',
+          icon: `sparkles-${getActiveTheme()}`,
         },
       ],
     });

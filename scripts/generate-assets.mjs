@@ -13,6 +13,10 @@ const demoDir = join(mini, 'assets', 'demo');
 
 [iconsDir, moodsDir, imagesDir, demoDir].forEach((dir) => mkdirSync(dir, { recursive: true }));
 
+const PNG_ICON = { compressionLevel: 9, palette: true, quality: 88, colours: 64, effort: 10 };
+const PNG_MOOD = { compressionLevel: 9, palette: true, quality: 90, colours: 64, effort: 10 };
+const PNG_IMAGE = { compressionLevel: 9, palette: true, quality: 90, colours: 128, effort: 10 };
+
 const COLORS = {
   dark: '#445044',
   sage: '#5F7447',
@@ -21,6 +25,10 @@ const COLORS = {
   muted: '#8E9384',
   danger: '#B46455',
   warm: '#C18A68',
+  clay: '#965C42',
+  tide: '#4E7370',
+  lilac: '#725C82',
+  honey: '#96733A',
 };
 
 const iconPaths = {
@@ -80,21 +88,31 @@ const iconPaths = {
 };
 
 function iconSvg(paths, color) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24"><g fill="none" stroke="${color}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths.replaceAll('__C__', color)}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 24 24"><g fill="none" stroke="${color}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths.replaceAll('__C__', color)}</g></svg>`;
 }
 
 async function generateIcons() {
   for (const [name, paths] of Object.entries(iconPaths)) {
     for (const [colorName, color] of Object.entries(COLORS)) {
       if (colorName === 'deep') continue;
-      await sharp(Buffer.from(iconSvg(paths, color))).png().toFile(join(iconsDir, `${name}-${colorName}.png`));
+      await sharp(Buffer.from(iconSvg(paths, color))).png(PNG_ICON).toFile(join(iconsDir, `${name}-${colorName}.png`));
     }
   }
-  // Tab icons are intentionally a single family, in two states.
+  // Tab icons are intentionally one family. The active state follows the
+  // selected palette so the navigation feels coherent in every theme.
   const tabs = ['book', 'heart', 'chart', 'user'];
+  const themeIcons = {
+    sage: COLORS.sage,
+    clay: COLORS.clay,
+    tide: COLORS.tide,
+    lilac: COLORS.lilac,
+    honey: COLORS.honey,
+  };
   for (const name of tabs) {
-    await sharp(Buffer.from(iconSvg(iconPaths[name], COLORS.muted))).png().toFile(join(iconsDir, `tab-${name}-normal.png`));
-    await sharp(Buffer.from(iconSvg(iconPaths[name], COLORS.sage))).png().toFile(join(iconsDir, `tab-${name}-active.png`));
+    await sharp(Buffer.from(iconSvg(iconPaths[name], COLORS.muted))).png(PNG_ICON).toFile(join(iconsDir, `tab-${name}-normal.png`));
+    for (const [theme, color] of Object.entries(themeIcons)) {
+      await sharp(Buffer.from(iconSvg(iconPaths[name], color))).png(PNG_ICON).toFile(join(iconsDir, `tab-${name}-${theme}.png`));
+    }
   }
 }
 
@@ -111,14 +129,25 @@ const moods = {
 };
 
 async function generateMoods() {
+  const activeColors = {
+    sage: '#4E6638',
+    clay: '#84503A',
+    tide: '#3F6562',
+    lilac: '#685177',
+    honey: '#86642F',
+  };
   for (const [mood, paths] of Object.entries(moods)) {
-    for (const [state, color] of [
-      ['inactive', '#4E5A4C'],
-      ['active', '#4E6638'],
-    ]) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 36 36"><g fill="none" stroke="${color}" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">${paths.replaceAll('__C__', color)}</g></svg>`;
-      await sharp(Buffer.from(svg)).png().toFile(join(moodsDir, `${mood}-${state}.png`));
+    const inactive = '#4E5A4C';
+    const inactiveSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 36 36"><g fill="none" stroke="${inactive}" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">${paths.replaceAll('__C__', inactive)}</g></svg>`;
+    await sharp(Buffer.from(inactiveSvg)).png(PNG_MOOD).toFile(join(moodsDir, `${mood}-inactive.png`));
+    for (const [theme, color] of Object.entries(activeColors)) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 36 36"><g fill="none" stroke="${color}" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">${paths.replaceAll('__C__', color)}</g></svg>`;
+      await sharp(Buffer.from(svg)).png(PNG_MOOD).toFile(join(moodsDir, `${mood}-${theme}.png`));
     }
+  }
+  // Keep the original active names for compatibility with existing installs.
+  if (existsSync(join(moodsDir, 'happy-sage.png'))) {
+    await sharp(join(moodsDir, 'happy-sage.png')).png(PNG_MOOD).toFile(join(moodsDir, 'happy-active.png'));
   }
 }
 
@@ -328,13 +357,14 @@ function withGrain(svg) {
 async function generateDemoPhotos() {
   for (const [name, svg] of Object.entries(demoPhotos)) {
     await sharp(Buffer.from(withGrain(svg)))
-      .jpeg({ quality: 82, mozjpeg: true, progressive: true })
+      .resize({ width: 1000, withoutEnlargement: true })
+      .jpeg({ quality: 78, mozjpeg: true, progressive: true })
       .toFile(join(demoDir, `${name}.jpg`));
   }
   // Video poster is a 16:9 crop from the city scene.
   await sharp(join(demoDir, 'photo-city.jpg'))
-    .resize(960, 540, { fit: 'cover', position: 'centre' })
-    .jpeg({ quality: 82, mozjpeg: true, progressive: true })
+    .resize(720, 405, { fit: 'cover', position: 'centre' })
+    .jpeg({ quality: 80, mozjpeg: true, progressive: true })
     .toFile(join(demoDir, 'city-evening-poster.jpg'));
     // The generic video poster is used by user-selected videos when the picker
   // does not return a thumbnail. It is generated as PNG in generateIllustrations.
@@ -349,8 +379,8 @@ async function generateIllustrations() {
     <path d="M164 352c50-101 109-155 178-183" stroke="#f8f4e9" stroke-width="22" stroke-linecap="round" fill="none"/>
     <path d="M231 120c-3 64 9 117 36 157" stroke="#f8f4e9" stroke-width="13" stroke-linecap="round" fill="none" opacity=".45"/>
   </svg>`;
-  await sharp(Buffer.from(logo)).png().toFile(join(imagesDir, 'logo-mark.png'));
-  await sharp(Buffer.from(logo)).resize(256, 256).png().toFile(join(imagesDir, 'logo-mark-small.png'));
+  await sharp(Buffer.from(logo)).resize(320, 320).png(PNG_IMAGE).toFile(join(imagesDir, 'logo-mark.png'));
+  await sharp(Buffer.from(logo)).resize(160, 160).png(PNG_IMAGE).toFile(join(imagesDir, 'logo-mark-small.png'));
 
   const avatar = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
     <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7c6aa"/><stop offset=".55" stop-color="#b3bf94"/><stop offset="1" stop-color="#7e956b"/></linearGradient><radialGradient id="b"><stop stop-color="#fff6e0" stop-opacity=".8"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient></defs>
@@ -359,7 +389,7 @@ async function generateIllustrations() {
     <path d="M128 272c69-119 145-146 196-130 24 8 34 36 22 70-22 62-99 121-191 128-22 2-37-36-27-68z" fill="#f7f1e4" opacity=".78"/>
     <path d="M164 280c38-68 88-105 145-127" stroke="#6b7f53" stroke-width="12" stroke-linecap="round" fill="none"/>
   </svg>`;
-  await sharp(Buffer.from(avatar)).png().toFile(join(imagesDir, 'avatar.png'));
+  await sharp(Buffer.from(avatar)).resize(300, 300).png(PNG_IMAGE).toFile(join(imagesDir, 'avatar.png'));
 
   const empty = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="680" viewBox="0 0 900 680">
     <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbf7ef"/><stop offset="1" stop-color="#f4efe5"/></linearGradient><radialGradient id="h"><stop stop-color="#f1d8b8" stop-opacity=".7"/><stop offset="1" stop-color="#f1d8b8" stop-opacity="0"/></radialGradient></defs>
@@ -374,7 +404,7 @@ async function generateIllustrations() {
     <circle cx="183" cy="180" r="7" fill="#c18a68"/><circle cx="717" cy="184" r="6" fill="#9baf72"/><circle cx="651" cy="92" r="4" fill="#c18a68"/>
     <path d="M208 553c122 25 362 25 484 0" stroke="#d4c8b6" stroke-width="8" stroke-linecap="round" opacity=".7"/>
   </svg>`;
-  await sharp(Buffer.from(empty)).png().toFile(join(imagesDir, 'empty-diary.png'));
+  await sharp(Buffer.from(empty)).resize(640, 484).png(PNG_IMAGE).toFile(join(imagesDir, 'empty-diary.png'));
 
   const handwriting = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
     <rect width="1200" height="900" fill="#fbf7ee"/>
@@ -394,7 +424,7 @@ async function generateIllustrations() {
     <text x="135" y="760" font-family="Segoe Script, Bradley Hand, cursive" font-size="42" fill="#6d7864" transform="rotate(-2 135 760)">a quiet evening, kept.</text>
     <path d="M110 810h650" stroke="#ded3c2" stroke-width="2" opacity=".7"/>
   </svg>`;
-  await sharp(Buffer.from(handwriting)).png().toFile(join(demoDir, 'handwriting.png'));
+  await sharp(Buffer.from(handwriting)).resize(900, 675).png(PNG_IMAGE).toFile(join(demoDir, 'handwriting.png'));
 
   const placeholder = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
     <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d8061"/><stop offset="1" stop-color="#354233"/></linearGradient></defs>
@@ -403,7 +433,7 @@ async function generateIllustrations() {
     <path d="M575 285v105l91-52z" fill="#fffdf6" opacity=".9"/>
     <path d="M0 580c260-42 390 8 600-12 210-20 400 18 600-6v113H0z" fill="#243024" opacity=".3"/>
   </svg>`;
-  await sharp(Buffer.from(placeholder)).png().toFile(join(imagesDir, 'video-placeholder.png'));
+  await sharp(Buffer.from(placeholder)).resize(600, 338).png(PNG_IMAGE).toFile(join(imagesDir, 'video-placeholder.png'));
 
   const paper = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900"><rect width="900" height="900" fill="#f7f3ec"/><path d="M80 180c180-30 300 20 440-10s220-30 300 10" stroke="#ebe3d6" stroke-width="2" fill="none"/><path d="M80 300c180-30 300 20 440-10s220-30 300 10" stroke="#ebe3d6" stroke-width="2" fill="none"/></svg>`;
   await sharp(Buffer.from(paper)).jpeg({ quality: 70 }).toFile(join(imagesDir, 'paper-texture.jpg'));

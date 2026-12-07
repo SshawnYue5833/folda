@@ -1,4 +1,4 @@
-<view class="page diary-page">
+<view class="page diary-page theme-{{theme}}">
   <app-header brand>
     <view
       class="header-action"
@@ -127,7 +127,7 @@
         >
           <image
             class="mode-toggle-icon"
-            src="/assets/icons/{{viewMode === 'month' ? 'calendar-check' : 'calendar'}}-sage.png"
+            src="/assets/icons/{{viewMode === 'month' ? 'calendar-check' : 'calendar'}}-{{themeAccent}}.png"
             mode="aspectFit"
           />
           <text class="mode-toggle-text">{{monthToggleLabel}}</text>
@@ -186,7 +186,7 @@
             >
               <image
                 class="favorite-icon"
-                src="/assets/icons/{{item.favorite ? 'star-filled-sage' : 'star-muted'}}.png"
+                src="/assets/icons/{{item.favorite ? 'star-filled-' + themeAccent : 'star-muted'}}.png"
                 mode="aspectFit"
               />
             </view>
@@ -211,7 +211,7 @@
                 lazy-load
               />
               <view wx:else class="audio-preview">
-                <image class="audio-preview-icon" src="/assets/icons/mic-sage.png" mode="aspectFit" />
+                <image class="audio-preview-icon" src="/assets/icons/mic-{{themeAccent}}.png" mode="aspectFit" />
                 <text class="audio-preview-duration">{{preview.durationLabel}}</text>
               </view>
               <view wx:if="{{preview.overlay === 'play'}}" class="preview-overlay">

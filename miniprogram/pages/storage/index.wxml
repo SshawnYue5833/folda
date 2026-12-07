@@ -1,10 +1,10 @@
-<view class="page storage-page">
+<view class="page storage-page theme-{{theme}}">
   <app-header title="{{ui.title || ''}}" back="{{true}}" border="{{true}}" />
 
   <view class="page-body page-body--stack">
     <view class="storage-intro rise-in">
       <view class="storage-orb">
-        <image class="storage-orb-icon" src="/assets/icons/storage-sage.png" mode="aspectFit" />
+        <image class="storage-orb-icon" src="/assets/icons/storage-{{themeAccent}}.png" mode="aspectFit" />
       </view>
       <text class="intro-title display">{{ui.title}}</text>
       <text class="intro-body">{{ui.intro}}</text>
@@ -22,7 +22,7 @@
           <text class="usage-total display">{{totalLabel}}</text>
         </view>
         <view class="refresh-button" bindtap="onRefresh" hover-class="refresh-button--hover" aria-role="button" aria-label="{{ui.refresh}}">
-          <image class="refresh-button-icon" src="/assets/icons/refresh-sage.png" mode="aspectFit" />
+          <image class="refresh-button-icon" src="/assets/icons/refresh-{{themeAccent}}.png" mode="aspectFit" />
         </view>
       </view>
       <view class="usage-bar">
@@ -47,7 +47,7 @@
     <view class="category-grid rise-in">
       <view class="category-card">
         <view class="category-icon-wrap">
-          <image class="category-icon" src="/assets/icons/book-sage.png" mode="aspectFit" />
+          <image class="category-icon" src="/assets/icons/book-{{themeAccent}}.png" mode="aspectFit" />
         </view>
         <text class="category-title">{{ui.metadataTitle}}</text>
         <text class="category-size display">{{metadataLabel}}</text>
@@ -64,7 +64,7 @@
     </view>
 
     <view class="privacy-card rise-in">
-      <image class="privacy-icon" src="/assets/icons/shield-sage.png" mode="aspectFit" />
+      <image class="privacy-icon" src="/assets/icons/shield-{{themeAccent}}.png" mode="aspectFit" />
       <text>{{ui.localOnlyNote}}</text>
     </view>
 
@@ -87,7 +87,7 @@
         aria-role="button"
         aria-label="{{ui.cleanOrphans}}"
       >
-        <image class="cleanup-icon" src="/assets/icons/trash-sage.png" mode="aspectFit" />
+        <image class="cleanup-icon" src="/assets/icons/trash-{{themeAccent}}.png" mode="aspectFit" />
         <text>{{ui.cleanOrphans}}</text>
       </view>
       <text class="cleanup-hint">{{ui.cleanupHint}}</text>

@@ -1,6 +1,6 @@
 import { container } from '../../services/container';
 import { getCurrentLocale, getLocaleNativeName, t } from '../../i18n/index';
-import { Locale } from '../../models/index';
+import { Locale, ThemeId } from '../../models/index';
 import { formatFullDate, toDateKey } from '../../utils/dates';
 import {
   openPrivacy,
@@ -10,6 +10,8 @@ import {
   openTrash,
   TAB_ROUTES,
 } from '../../services/navigation';
+import { getPageThemeData, syncPageTheme } from '../../theme/index';
+import { THEME_DEFINITIONS, applyWindowTheme, getActiveTheme, isThemeId } from '../../theme/index';
 
 interface MenuItem {
   key: string;
@@ -17,6 +19,16 @@ interface MenuItem {
   subtitle: string;
   icon: string;
   locked: boolean;
+}
+
+interface ThemeOptionView {
+  id: ThemeId;
+  label: string;
+  background: string;
+  accent: string;
+  deep: string;
+  warm: string;
+  selected: boolean;
 }
 
 interface ProfileUi {
@@ -40,10 +52,13 @@ interface ProfileUi {
   comingSoon: string;
   version: string;
   tagline: string;
+  themeTitle: string;
+  themeSubtitle: string;
 }
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as ProfileUi,
     userName: '',
@@ -56,6 +71,7 @@ Page({
     spaceItems: [] as MenuItem[],
     preferenceItems: [] as MenuItem[],
     moreItems: [] as MenuItem[],
+    themes: [] as ThemeOptionView[],
     exporting: false,
   },
 
@@ -65,6 +81,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     if (!container.auth.getCurrentUser() && container.auth.isLoggedOut()) {
       wx.reLaunch({ url: '/pages/welcome/index' });
       return;
@@ -78,6 +95,8 @@ Page({
   },
 
   setupUi(locale: Locale) {
+    const activeTheme = getActiveTheme();
+    const palette = THEME_DEFINITIONS.find((theme) => theme.id === activeTheme) || THEME_DEFINITIONS[0];
     const ui: ProfileUi = {
       title: t('profile.title'),
       intro: t('profile.intro'),
@@ -99,35 +118,51 @@ Page({
       comingSoon: t('common.comingSoon'),
       version: t('common.version', { version: '1.0.0' }),
       tagline: t('common.brandTagline'),
+      themeTitle: t('profile.themeTitle'),
+      themeSubtitle: t('profile.themeSubtitle'),
     };
     this.setData({
       locale,
+      theme: activeTheme,
+      themeAccent: activeTheme,
+      themeAccentColor: palette.accent,
+      themeDeepColor: palette.deep,
+      themeWashColor: palette.wash,
       ui,
+      themes: THEME_DEFINITIONS.map((theme) => ({
+        id: theme.id,
+        label: t(theme.labelKey),
+        background: theme.background,
+        accent: theme.accent,
+        deep: theme.deep,
+        warm: theme.warm,
+        selected: theme.id === activeTheme,
+      })),
       spaceItems: [
-        { key: 'search', label: t('profile.search'), subtitle: '', icon: 'search-sage', locked: false },
-        { key: 'favorites', label: t('profile.favorites'), subtitle: '', icon: 'star-sage', locked: false },
-        { key: 'trash', label: t('profile.trash'), subtitle: '', icon: 'trash-sage', locked: false },
+        { key: 'search', label: t('profile.search'), subtitle: '', icon: `search-${activeTheme}`, locked: false },
+        { key: 'favorites', label: t('profile.favorites'), subtitle: '', icon: `star-${activeTheme}`, locked: false },
+        { key: 'trash', label: t('profile.trash'), subtitle: '', icon: `trash-${activeTheme}`, locked: false },
       ],
       preferenceItems: [
         {
           key: 'settings',
           label: t('profile.settings'),
           subtitle: getLocaleNativeName(locale),
-          icon: 'settings-sage',
+          icon: `settings-${activeTheme}`,
           locked: false,
         },
         {
           key: 'storage',
           label: t('profile.storage'),
           subtitle: '',
-          icon: 'storage-sage',
+          icon: `storage-${activeTheme}`,
           locked: false,
         },
         {
           key: 'privacy',
           label: t('profile.privacy'),
           subtitle: '',
-          icon: 'shield-sage',
+          icon: `shield-${activeTheme}`,
           locked: false,
         },
       ],
@@ -136,7 +171,7 @@ Page({
           key: 'export',
           label: t('profile.export'),
           subtitle: '',
-          icon: 'export-sage',
+          icon: `export-${activeTheme}`,
           locked: false,
         },
         {
@@ -210,6 +245,24 @@ Page({
       default:
         break;
     }
+  },
+
+  onSelectTheme(event: WechatMiniprogram.TouchEvent) {
+    const theme = event.currentTarget.dataset.theme as ThemeId;
+    if (!isThemeId(theme) || theme === this.data.theme) return;
+    container.settings.update({ theme });
+    applyWindowTheme(theme);
+    this.setupUi(this.data.locale as Locale);
+    this.refreshData();
+    this.refreshTabBar(3);
+    if (wx.vibrateShort) {
+      try {
+        wx.vibrateShort({ type: 'light' });
+      } catch (error) {
+        // Haptics are optional.
+      }
+    }
+    wx.showToast({ title: t('profile.themeChanged'), icon: 'none' });
   },
 
   onOpenSettings() {

@@ -1,3 +1,5 @@
+@import "styles/themes.wxss";
+
 page {
   --bg: #f7f3ec;
   --bg-deep: #efe9df;
@@ -12,17 +14,38 @@ page {
   --sage-deeper: #4b5e38;
   --sage-wash: #edf1e3;
   --sage-line: #cdd8b4;
+  --sage-wash-soft: #f1f4e9;
+  --sage-soft: #6b8053;
+  --sage-mid: #b5c692;
   --warm: #c18a68;
-  --warm-wash: #f5e9df;
+  --warm-wash: #f7efe6;
+  --warm-deep: #a1765b;
+  --warm-tint: #cfa88e;
   --danger: #b46455;
+  --danger-deep: #a16f60;
   --danger-wash: #f7e9e5;
   --line: rgba(80, 89, 69, 0.1);
   --line-strong: rgba(80, 89, 69, 0.18);
-  --shadow-soft: 0 12rpx 40rpx rgba(68, 75, 56, 0.07);
-  --shadow-card: 0 8rpx 26rpx rgba(68, 75, 56, 0.055);
+  --shadow-soft: 0 12rpx 40rpx rgba(var(--shadow-rgb), 0.07);
+  --shadow-card: 0 8rpx 26rpx rgba(var(--shadow-rgb), 0.055);
   --radius-lg: 32rpx;
   --radius-md: 24rpx;
   --radius-sm: 16rpx;
+  --on-accent: #fffdf6;
+  --card-rgb: 255, 253, 249;
+  --ink-rgb: 80, 89, 69;
+  --sage-rgb: 155, 175, 114;
+  --sage-deep-rgb: 95, 116, 71;
+  --warm-rgb: 193, 138, 104;
+  --shadow-rgb: 68, 75, 56;
+  --surface: #f7f4ec;
+  --surface-hover: #f1eee6;
+  --header-bg: rgba(247, 243, 236, 0.94);
+  --tab-bg: rgba(251, 248, 242, 0.97);
+  --page-background:
+    radial-gradient(120% 60% at 100% 0%, rgba(155, 175, 114, 0.14), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(193, 138, 104, 0.06), transparent 62%),
+    #f7f3ec;
 
   min-height: 100%;
   background: var(--bg);
@@ -70,10 +93,7 @@ textarea {
 
 .page {
   min-height: 100vh;
-  background:
-    radial-gradient(120% 60% at 100% 0%, rgba(155, 175, 114, 0.12), transparent 58%),
-    radial-gradient(90% 40% at 0% 100%, rgba(193, 138, 104, 0.06), transparent 62%),
-    var(--bg);
+  background: var(--page-background);
 }
 
 .page-body {
@@ -173,8 +193,8 @@ textarea {
 
 .btn--primary {
   background: var(--sage-deep);
-  color: #fffdf6;
-  box-shadow: 0 12rpx 26rpx rgba(95, 116, 71, 0.22);
+  color: var(--on-accent);
+  box-shadow: 0 12rpx 26rpx rgba(var(--sage-deep-rgb), 0.22);
 }
 
 .btn--soft {
@@ -221,7 +241,7 @@ textarea {
   width: 64rpx;
   height: 64rpx;
   border-radius: 50%;
-  background: rgba(255, 253, 249, 0.7);
+  background: rgba(var(--card-rgb), 0.7);
   border: 1rpx solid var(--line);
 }
 

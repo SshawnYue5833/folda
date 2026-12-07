@@ -3,6 +3,7 @@ import { getCurrentLocale, getLocaleNativeName, setLocale, t } from '../../i18n/
 import { LOCALE_META } from '../../i18n/language';
 import { AppSettings, Locale } from '../../models/index';
 import { openPrivacy, openStorage } from '../../services/navigation';
+import { getPageThemeData, syncPageTheme } from '../../theme/index';
 
 interface SettingsUi {
   title: string;
@@ -38,6 +39,7 @@ interface LanguageOption {
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as SettingsUi,
     languageOptions: [] as LanguageOption[],
@@ -51,6 +53,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     const locale = getCurrentLocale();
     if (locale !== this.data.locale) {
       this.setupUi(locale);

@@ -13,6 +13,7 @@ import {
 } from '../../utils/dates';
 import { countWords, excerpt } from '../../utils/text';
 import { openEditor, openEntry } from '../../services/navigation';
+import { getPageThemeData, syncPageTheme } from '../../theme/index';
 
 type Period = 'week' | 'month';
 
@@ -79,6 +80,7 @@ interface SimpleMoment {
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as InsightsUi,
     period: 'week' as Period,
@@ -112,6 +114,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     if (!container.auth.getCurrentUser() && container.auth.isLoggedOut()) {
       wx.reLaunch({ url: '/pages/welcome/index' });
       return;

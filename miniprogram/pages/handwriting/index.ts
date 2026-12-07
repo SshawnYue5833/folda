@@ -1,5 +1,6 @@
 import { getCurrentLocale, t } from '../../i18n/index';
 import { Locale } from '../../models/index';
+import { getPageThemeData, syncPageTheme } from '../../theme/index';
 
 interface HandwritingUi {
   title: string;
@@ -22,6 +23,7 @@ const LINE_WIDTH = 5.5;
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as HandwritingUi,
     canvasWidth: 330,
@@ -33,6 +35,10 @@ Page({
 
   onLoad() {
     this.setupUi(getCurrentLocale());
+  },
+
+  onShow() {
+    syncPageTheme(this);
   },
 
   onReady() {

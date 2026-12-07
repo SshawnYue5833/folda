@@ -213,7 +213,7 @@ Not verified on a physical device:
 | Permanent delete | journal, moods, media unlink |
 | Mood check-in | `folda.moods.v1` |
 | Language change | `folda.locale.v1` |
-| Settings change | `folda.settings.v1` |
+| Settings/theme change | `folda.settings.v1` |
 | Demo reset | journal/moods/draft/companion keys + media root |
 | Export | `exports/*.json` only |
 
@@ -221,7 +221,13 @@ Not verified on a physical device:
 
 Icons, mood icons, illustrations and demo media are bundled in `miniprogram/assets/`. No remote URLs are required. This makes the core experience available offline and avoids runtime third-party image dependencies.
 
-## 12. Recommendations for a future release
+## 12. Theme and celebration storage
+
+- The selected theme is stored in the same local settings record as other preferences; it never leaves the device.
+- Theme CSS and icon palettes are bundled assets. Changing theme only updates local settings and UI state.
+- The new-entry celebration is rendered with WXSS confetti and does not store or copy any media file. The reference recordings live outside the app package in `source-assets/`.
+
+## 13. Recommendations for a future release
 
 - Add schema migrations before changing storage shapes.
 - Add optional, consent-gated encrypted backup with explicit media opt-in.

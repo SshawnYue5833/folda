@@ -1,7 +1,7 @@
 .settings-page {
   background:
-    radial-gradient(100% 30% at 100% 0%, rgba(155, 175, 114, 0.11), transparent 68%),
-    #f7f3ec;
+    radial-gradient(100% 30% at 100% 0%, rgba(var(--sage-rgb), 0.11), transparent 68%),
+    var(--bg);
 }
 
 .settings-intro {
@@ -10,7 +10,7 @@
 
 .intro-title {
   display: block;
-  color: #2f382c;
+  color: var(--ink);
   font-size: 50rpx;
   line-height: 1.2;
   font-weight: 500;
@@ -66,9 +66,9 @@
 .language-card,
 .settings-card {
   border-radius: 24rpx;
-  background: rgba(255, 253, 248, 0.93);
+  background: rgba(var(--card-rgb), 0.93);
   border: 1rpx solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 6rpx 24rpx rgba(65, 73, 54, 0.04);
+  box-shadow: 0 6rpx 24rpx rgba(var(--shadow-rgb), 0.04);
   overflow: hidden;
 }
 
@@ -78,7 +78,7 @@
   gap: 14rpx;
   min-height: 88rpx;
   padding: 14rpx 22rpx;
-  border-bottom: 1rpx solid rgba(80, 89, 69, 0.065);
+  border-bottom: 1rpx solid rgba(var(--ink-rgb), 0.065);
   transition: background 140ms ease;
 }
 
@@ -87,7 +87,7 @@
 }
 
 .language-row--hover {
-  background: #f8f5ee;
+  background: var(--surface-hover);
 }
 
 .language-row--selected {
@@ -106,20 +106,20 @@
 }
 
 .language-row--selected .language-radio {
-  border-color: #6f8556;
-  background: #6f8556;
+  border-color: var(--sage-deep);
+  background: var(--sage-deep);
 }
 
 .language-radio-dot {
   width: 12rpx;
   height: 12rpx;
   border-radius: 50%;
-  background: #fffdf6;
+  background: var(--card);
 }
 
 .language-name {
   flex: 1;
-  color: #4b5545;
+  color: var(--ink-soft);
   font-size: 25rpx;
   font-weight: 500;
 }
@@ -139,7 +139,7 @@
   display: block;
   margin-top: 8rpx;
   padding: 0 8rpx;
-  color: #a4a79a;
+  color: var(--faint);
   font-size: 17rpx;
   line-height: 1.5;
 }
@@ -150,7 +150,7 @@
   gap: 13rpx;
   min-height: 90rpx;
   padding: 13rpx 20rpx;
-  border-bottom: 1rpx solid rgba(80, 89, 69, 0.065);
+  border-bottom: 1rpx solid rgba(var(--ink-rgb), 0.065);
   transition: background 140ms ease;
 }
 
@@ -159,7 +159,7 @@
 }
 
 .settings-row--hover {
-  background: #f8f5ee;
+  background: var(--surface-hover);
 }
 
 .settings-row--switch {
@@ -178,15 +178,15 @@
   align-items: center;
   justify-content: center;
   border-radius: 17rpx;
-  background: #f3f5ec;
+  background: var(--sage-wash);
 }
 
 .row-icon-wrap--sage {
-  background: #eef2e5;
+  background: var(--sage-wash);
 }
 
 .row-icon-wrap--warm {
-  background: #f8f0e6;
+  background: var(--warm-wash);
 }
 
 .row-icon {
@@ -205,7 +205,7 @@
 
 .row-label {
   display: block;
-  color: #4e5848;
+  color: var(--ink-soft);
   font-size: 23rpx;
   line-height: 1.45;
 }
@@ -256,7 +256,7 @@
 
 .demo-hint text {
   flex: 1;
-  color: #a4a79a;
+  color: var(--faint);
   font-size: 16rpx;
   line-height: 1.5;
 }
@@ -267,8 +267,8 @@
   align-items: flex-start;
   gap: 10rpx;
   border-radius: 22rpx;
-  background: #f2f5eb;
-  border: 1rpx solid rgba(155, 175, 114, 0.1);
+  background: var(--sage-wash);
+  border: 1rpx solid rgba(var(--sage-rgb), 0.1);
 }
 
 .local-note-icon {
@@ -291,7 +291,7 @@
   gap: 12rpx;
   padding: 16rpx 18rpx;
   border-radius: 22rpx;
-  background: rgba(255, 253, 248, 0.62);
+  background: rgba(var(--card-rgb), 0.62);
   border: 1rpx solid rgba(255, 255, 255, 0.72);
 }
 

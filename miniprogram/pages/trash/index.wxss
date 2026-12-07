@@ -1,7 +1,7 @@
 .trash-page {
   background:
-    radial-gradient(100% 30% at 100% 0%, rgba(193, 138, 104, 0.07), transparent 68%),
-    #f7f3ec;
+    radial-gradient(100% 30% at 100% 0%, rgba(var(--warm-rgb), 0.07), transparent 68%),
+    var(--bg);
 }
 
 .trash-intro {
@@ -34,7 +34,7 @@
 
 .intro-title {
   display: block;
-  color: #313a2d;
+  color: var(--ink);
   font-size: 43rpx;
   line-height: 1.25;
   font-weight: 600;
@@ -43,7 +43,7 @@
 .intro-body {
   display: block;
   margin-top: 5rpx;
-  color: #8f9588;
+  color: var(--muted);
   font-size: 21rpx;
   line-height: 1.55;
 }
@@ -56,7 +56,7 @@
   min-height: 38rpx;
   padding: 0 10rpx;
   border-radius: 8rpx;
-  background: #f6efe7;
+  background: var(--warm-wash);
   color: #a28c7d;
   font-size: 16rpx;
 }
@@ -86,9 +86,9 @@
 .trash-card {
   padding: 20rpx;
   border-radius: 26rpx;
-  background: #fffdf8;
+  background: var(--card);
   border: 1rpx solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 6rpx 22rpx rgba(65, 73, 54, 0.045);
+  box-shadow: 0 6rpx 22rpx rgba(var(--shadow-rgb), 0.045);
 }
 
 .trash-card-head {
@@ -110,13 +110,13 @@
 }
 
 .trash-days--urgent {
-  color: #b46455;
+  color: var(--danger);
 }
 
 .trash-title {
   display: block;
   margin-top: 8rpx;
-  color: #3d4737;
+  color: var(--ink);
   font-size: 31rpx;
   font-weight: 600;
   line-height: 1.35;
@@ -125,7 +125,7 @@
 .trash-excerpt {
   display: -webkit-box;
   margin-top: 5rpx;
-  color: #8c9185;
+  color: var(--muted);
   font-size: 21rpx;
   line-height: 1.6;
   overflow: hidden;
@@ -136,7 +136,7 @@
 .trash-foot {
   margin-top: 14rpx;
   padding-top: 12rpx;
-  border-top: 1rpx solid rgba(80, 89, 69, 0.06);
+  border-top: 1rpx solid rgba(var(--ink-rgb), 0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -146,7 +146,7 @@
 .trash-deleted {
   flex: 1;
   min-width: 0;
-  color: #a4a79a;
+  color: var(--faint);
   font-size: 16rpx;
   overflow: hidden;
   white-space: nowrap;
@@ -173,13 +173,13 @@
 }
 
 .trash-restore {
-  background: #eef2e5;
+  background: var(--sage-wash);
   color: #62764e;
 }
 
 .trash-remove {
-  background: #f8eee9;
-  color: #a16f60;
+  background: var(--danger-wash);
+  color: var(--danger-deep);
 }
 
 .trash-restore--hover,
@@ -195,7 +195,7 @@
 .trash-empty {
   padding: 8rpx 0;
   border-radius: 30rpx;
-  background: rgba(255, 253, 248, 0.58);
+  background: rgba(var(--card-rgb), 0.58);
   border: 1rpx solid rgba(255, 255, 255, 0.7);
 }
 
@@ -216,7 +216,7 @@
 
 .trash-footnote text {
   flex: 1;
-  color: #a5a89b;
+  color: var(--faint);
   font-size: 16rpx;
   line-height: 1.55;
 }

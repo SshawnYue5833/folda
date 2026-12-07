@@ -1,7 +1,7 @@
 .handwriting-page {
   background:
-    radial-gradient(100% 30% at 100% 0%, rgba(155, 175, 114, 0.12), transparent 68%),
-    #f7f3ec;
+    radial-gradient(100% 30% at 100% 0%, rgba(var(--sage-rgb), 0.12), transparent 68%),
+    var(--bg);
 }
 
 .handwriting-body {
@@ -14,7 +14,7 @@
 
 .handwriting-subtitle {
   display: block;
-  color: #90978a;
+  color: var(--muted);
   font-size: 21rpx;
   line-height: 1.5;
 }
@@ -26,11 +26,11 @@
   align-items: center;
   justify-content: center;
   border-radius: 999rpx;
-  background: #5f7447;
-  color: #fffdf6;
+  background: var(--sage-deep);
+  color: var(--on-accent);
   font-size: 23rpx;
   font-weight: 600;
-  box-shadow: 0 6rpx 16rpx rgba(95, 116, 71, 0.16);
+  box-shadow: 0 6rpx 16rpx rgba(var(--sage-deep-rgb), 0.16);
 }
 
 .header-save--hover {
@@ -44,9 +44,9 @@
 .canvas-card {
   padding: 12rpx;
   border-radius: 28rpx;
-  background: #fffdf8;
+  background: var(--card);
   border: 1rpx solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 10rpx 34rpx rgba(65, 73, 54, 0.06);
+  box-shadow: 0 10rpx 34rpx rgba(var(--shadow-rgb), 0.06);
 }
 
 .canvas-wrap {
@@ -109,7 +109,7 @@
 }
 
 .canvas-tool--hover {
-  background: #f4f1e9;
+  background: var(--surface-hover);
 }
 
 .canvas-tool--disabled {
@@ -128,5 +128,5 @@
 .toolbar-divider {
   width: 1rpx;
   height: 28rpx;
-  background: rgba(80, 89, 69, 0.1);
+  background: rgba(var(--ink-rgb), 0.1);
 }

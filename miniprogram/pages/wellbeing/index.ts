@@ -11,6 +11,7 @@ import {
   todayKey,
 } from '../../utils/dates';
 import { openCompanion, openEditor } from '../../services/navigation';
+import { getPageThemeData, syncPageTheme } from '../../theme/index';
 
 interface WellbeingUi {
   title: string;
@@ -82,6 +83,7 @@ interface DistributionItem {
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as WellbeingUi,
     checkinMood: '' as MoodId | '',
@@ -118,6 +120,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     if (!container.auth.getCurrentUser() && container.auth.isLoggedOut()) {
       wx.reLaunch({ url: '/pages/welcome/index' });
       return;

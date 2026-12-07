@@ -1,4 +1,4 @@
-<view class="page editor-page">
+<view class="page editor-page theme-{{theme}}">
   <app-header
     title="{{isEditing ? (ui.editTitle || '') : (ui.newTitle || '')}}"
     back="{{true}}"
@@ -19,7 +19,7 @@
   <view class="page-body page-body--stack">
     <view class="editor-meta fade-in">
       <view class="local-pill">
-        <image class="local-pill-icon" src="/assets/icons/shield-sage.png" mode="aspectFit" />
+        <image class="local-pill-icon" src="/assets/icons/shield-{{themeAccent}}.png" mode="aspectFit" />
         <text>{{ui.localNote}}</text>
       </view>
       <text class="draft-status">{{draftStatus}}</text>
@@ -29,7 +29,7 @@
       <picker mode="date" value="{{dateKey}}" bindchange="onDateChange">
         <view class="time-item" hover-class="time-item--hover">
           <view class="time-icon-wrap">
-            <image class="time-icon" src="/assets/icons/calendar-sage.png" mode="aspectFit" />
+            <image class="time-icon" src="/assets/icons/calendar-{{themeAccent}}.png" mode="aspectFit" />
           </view>
           <view class="time-copy">
             <text class="field-label">{{ui.dateLabel}}</text>
@@ -93,7 +93,7 @@
           aria-role="button"
           aria-label="{{ui.mockDictation}}"
         >
-          <image class="dictation-icon" src="/assets/icons/mic-sage.png" mode="aspectFit" />
+          <image class="dictation-icon" src="/assets/icons/mic-{{themeAccent}}.png" mode="aspectFit" />
           <text>{{ui.mockDictation}}</text>
         </view>
         <text class="dictation-hint">{{ui.mockDictationHint}}</text>
@@ -188,7 +188,7 @@
     <view class="section-card rise-in">
       <view class="detail-field">
         <view class="detail-field-head">
-          <image class="detail-icon" src="/assets/icons/tag-sage.png" mode="aspectFit" />
+          <image class="detail-icon" src="/assets/icons/tag-{{themeAccent}}.png" mode="aspectFit" />
           <text class="field-label">{{ui.tagsLabel}}</text>
         </view>
         <input
@@ -205,7 +205,7 @@
       <view class="detail-divider"></view>
       <view class="detail-field">
         <view class="detail-field-head">
-          <image class="detail-icon" src="/assets/icons/pin-sage.png" mode="aspectFit" />
+          <image class="detail-icon" src="/assets/icons/pin-{{themeAccent}}.png" mode="aspectFit" />
           <text class="field-label">{{ui.locationLabel}}</text>
         </view>
         <input
@@ -273,7 +273,7 @@
         >
           <image
             class="record-control-icon"
-            src="/assets/icons/{{recordingState === 'paused' ? 'play-sage' : 'pause-sage'}}.png"
+            src="/assets/icons/{{recordingState === 'paused' ? 'play-' + themeAccent : 'pause-' + themeAccent}}.png"
             mode="aspectFit"
           />
         </view>
@@ -288,6 +288,30 @@
         </view>
       </view>
       <text class="recording-stop-label">{{ui.recordingStop}}</text>
+    </view>
+  </view>
+
+  <view
+    wx:if="{{showCelebration}}"
+    class="celebration-overlay"
+    bindtap="finishCelebration"
+    catchtouchmove="noop"
+    aria-role="dialog"
+    aria-label="{{ui.celebrationTitle}} {{ui.celebrationMessage}}"
+  >
+    <view class="celebration-wash"></view>
+    <view class="celebration-flash"></view>
+    <view class="celebration-confetti-layer">
+      <view
+        wx:for="{{celebrationConfetti}}"
+        wx:key="id"
+        class="confetti-piece {{item.round ? 'confetti-piece--round' : ''}} {{index % 3 === 0 ? 'confetti-piece--alt' : ''}}"
+        style="left: {{item.left}}%; width: {{item.width}}rpx; height: {{item.height}}rpx; background: {{item.color}}; animation-delay: {{item.delay}}ms; animation-duration: {{item.duration}}ms;"
+      ></view>
+    </view>
+    <view class="celebration-copy">
+      <text class="celebration-headline">{{ui.celebrationTitle}}</text>
+      <text class="celebration-message">{{ui.celebrationMessage}}</text>
     </view>
   </view>
 </view>

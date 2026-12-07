@@ -10,6 +10,7 @@ import {
   todayKey,
 } from '../../utils/dates';
 import { parseTags, tagsToInput } from '../../utils/text';
+import { getActiveTheme, getPageThemeData, syncPageTheme } from '../../theme/index';
 
 interface EditorUi {
   newTitle: string;
@@ -50,6 +51,8 @@ interface EditorUi {
   removeMedia: string;
   localNote: string;
   audio: string;
+  celebrationTitle: string;
+  celebrationMessage: string;
 }
 
 interface PreparedMedia {
@@ -80,6 +83,7 @@ const MAX_RECORDING_SECONDS = 300;
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as EditorUi,
     isEditing: false,
@@ -104,6 +108,17 @@ Page({
     recordingSeconds: 0,
     recordingTimeLabel: '0:00',
     dictating: false,
+    showCelebration: false,
+    celebrationConfetti: [] as Array<{
+      id: number;
+      left: number;
+      delay: number;
+      duration: number;
+      width: number;
+      height: number;
+      color: string;
+      round: boolean;
+    }>,
     lastMediaError: '',
     waveBars: Array.from({ length: 21 }, (_, index) => index + 1),
   },
@@ -143,6 +158,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     const locale = getCurrentLocale();
     if (locale !== this.data.locale) {
       this.setupUi(locale);
@@ -177,6 +193,7 @@ Page({
     const timers = (this as any)._timers || {};
     if (timers.draft) clearTimeout(timers.draft);
     if (timers.draftStatus) clearTimeout(timers.draftStatus);
+    if (timers.celebration) clearTimeout(timers.celebration);
     this.detachRecorder();
   },
 
@@ -220,16 +237,18 @@ Page({
       removeMedia: t('editor.removeMediaA11y'),
       localNote: t('editor.mediaHint'),
       audio: t('common.audio'),
+      celebrationTitle: t('editor.celebrationTitle'),
+      celebrationMessage: t('editor.celebrationSubtitle'),
     };
     this.setData({
       locale,
       ui,
       mediaActions: [
-        { key: 'photos', label: ui.addPhotos, icon: 'photo-sage' },
-        { key: 'camera', label: ui.takePhoto, icon: 'camera-sage' },
-        { key: 'video', label: ui.addVideo, icon: 'video-sage' },
-        { key: 'voice', label: ui.recordVoice, icon: 'mic-sage' },
-        { key: 'draw', label: ui.handwriting, icon: 'pen-sage' },
+        { key: 'photos', label: ui.addPhotos, icon: `photo-${getActiveTheme()}` },
+        { key: 'camera', label: ui.takePhoto, icon: `camera-${getActiveTheme()}` },
+        { key: 'video', label: ui.addVideo, icon: `video-${getActiveTheme()}` },
+        { key: 'voice', label: ui.recordVoice, icon: `mic-${getActiveTheme()}` },
+        { key: 'draw', label: ui.handwriting, icon: `pen-${getActiveTheme()}` },
       ],
     });
   },
@@ -999,6 +1018,7 @@ Page({
     const location = String(this.data.location || '').trim();
     const mood = (this.data.mood || undefined) as MoodId | undefined;
     const diaryTime = combineDateAndTime(this.data.dateKey, this.data.timeValue);
+    const isNewEntry = !this.data.isEditing;
     this.setData({ saving: true });
     try {
       let saved = null;
@@ -1057,8 +1077,12 @@ Page({
       const app = getApp<IAppOption>();
       app.globalData.pendingDiaryDate = saved.diaryDate;
       this.setData({ isDirty: false, saving: false });
-      wx.showToast({ title: t('editor.saved'), icon: 'success', duration: 900 });
-      setTimeout(() => wx.navigateBack(), 480);
+      if (isNewEntry) {
+        this.startCelebration();
+      } else {
+        wx.showToast({ title: t('editor.saved'), icon: 'success', duration: 900 });
+        setTimeout(() => wx.navigateBack(), 480);
+      }
     } catch (error) {
       this.setData({ saving: false });
       const code = (error as any) && (error as any).code;
@@ -1068,6 +1092,47 @@ Page({
         showCancel: false,
       });
     }
+  },
+
+  startCelebration() {
+    const timers = (this as any)._timers || {};
+    (this as any)._timers = timers;
+    if (timers.celebration) clearTimeout(timers.celebration);
+    const colors = [
+      this.data.themeAccentColor || '#9BAF72',
+      this.data.themeDeepColor || '#5F7447',
+      '#C18A68',
+      '#C6A15F',
+      '#B85F55',
+      '#7FA5A3',
+      '#A18BAE',
+    ];
+    const confetti = Array.from({ length: 56 }, (_, index) => ({
+      id: index,
+      left: (index * 37 + 7) % 100,
+      delay: -((index * 137) % 2100),
+      duration: 1800 + (index % 7) * 210,
+      width: index % 4 === 0 ? 7 + (index % 3) * 3 : 9 + (index % 4) * 3,
+      height: index % 4 === 0 ? 18 + (index % 4) * 6 : 9 + (index % 3) * 3,
+      color: colors[index % colors.length],
+      round: index % 4 === 0,
+    }));
+    this.setData({
+      showCelebration: true,
+      celebrationConfetti: confetti,
+    });
+    timers.celebration = setTimeout(() => this.finishCelebration(), 3800);
+  },
+
+  finishCelebration() {
+    if (!this.data.showCelebration) return;
+    const timers = (this as any)._timers || {};
+    if (timers.celebration) {
+      clearTimeout(timers.celebration);
+      timers.celebration = null;
+    }
+    this.setData({ showCelebration: false });
+    setTimeout(() => wx.navigateBack(), 160);
   },
 
   async pruneRemovedMedia() {

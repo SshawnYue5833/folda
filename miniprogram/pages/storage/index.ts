@@ -2,6 +2,7 @@ import { container } from '../../services/container';
 import { getCurrentLocale, t } from '../../i18n/index';
 import { Locale } from '../../models/index';
 import { formatStorageSize } from '../../utils/dates';
+import { getPageThemeData, syncPageTheme } from '../../theme/index';
 
 interface StorageUi {
   title: string;
@@ -33,6 +34,7 @@ interface StorageUi {
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as StorageUi,
     calculating: true,
@@ -54,6 +56,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     const locale = getCurrentLocale();
     if (locale !== this.data.locale) this.setupUi(locale);
     this.loadUsage();

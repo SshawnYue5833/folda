@@ -3,6 +3,7 @@ import { getCurrentLocale, t } from '../../i18n/index';
 import { CompanionMessage, Locale } from '../../models/index';
 import { createId } from '../../utils/id';
 import { STORAGE_KEYS, readStorage, removeStorage, writeStorage } from '../../services/storage';
+import { getPageThemeData, syncPageTheme } from '../../theme/index';
 
 interface CompanionUi {
   title: string;
@@ -25,6 +26,7 @@ interface ChatMessage {
 
 Page({
   data: {
+    ...getPageThemeData(),
     locale: 'zh-CN' as Locale,
     ui: {} as CompanionUi,
     messages: [] as ChatMessage[],
@@ -46,6 +48,7 @@ Page({
   },
 
   onShow() {
+    syncPageTheme(this);
     const locale = getCurrentLocale();
     if (locale !== this.data.locale) {
       this.setupUi(locale);

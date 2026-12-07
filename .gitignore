@@ -5,6 +5,7 @@ miniprogram_npm/
 *.log
 .miniprogram/
 dist/
+preview-info.json
 
 # Local DevTools and visual QA artifacts
 .desktop.png

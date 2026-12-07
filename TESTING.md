@@ -1,6 +1,6 @@
 # Folda — Testing Report
 
-**Test date:** 2026-11-30  
+**Test date:** 2026-12-04  
 **Platform:** Windows 11 Pro, WeChat Developer Tools 2.02.2609250 Stable  
 **Simulator:** iPhone 12/13 profile, 390 × 844-class viewport  
 **Base library configured:** 3.10.3  
@@ -16,8 +16,9 @@ This document separates what was actually executed from what still requires a ph
 | Area | Result |
 | --- | --- |
 | TypeScript type check (`tsc --noEmit`) | **PASS** |
-| Unit tests | **28 / 28 PASS** |
+| Unit tests | **31 / 31 PASS** |
 | DevTools project import/compile | **PASS** |
+| DevTools preview packaging | **PASS — 1,481,731 bytes (1.4 MB) vs 2 MB limit** |
 | Simulator launch and page rendering | **PASS** |
 | Runtime exceptions across main flows | **0 observed** in final runs |
 | Console errors/warnings in final tested flows | **0 observed** |
@@ -44,9 +45,9 @@ npm test
 Node test-runner output:
 
 ```text
-tests 28
+tests 31
 suites 0
-pass 28
+pass 31
 fail 0
 cancelled 0
 skipped 0
@@ -100,6 +101,19 @@ todo 0
 - Entry mood upsert without duplicates and with source preservation.
 
 ---
+
+## 2A. Preview package size
+
+After the initial preview error (`source size 4558KB exceed max limit 2MB`), the unused 2.4 MB source recording was moved out of the Mini Program to `source-assets/`, and the remaining PNG/JPEG assets were regenerated with palette compression and smaller dimensions. The app uses the optimized derivative `celebration.mp4` (61 KB).
+
+WeChat Developer Tools preview then completed successfully:
+
+```text
+TOTAL  1.4 MB  1,481,731 bytes
+✔ preview
+```
+
+This is below the 2 MB main-package limit. The final simulator smoke check still rendered correctly with 0 console events and 0 exceptions.
 
 ## 3. WeChat Developer Tools compilation and launch
 
@@ -239,7 +253,7 @@ No upload/network/cloud API call exists in app source. Matches were limited to p
 - Started breathing exercise; observed active inhale state and countdown; stopped.
 - Mood edit sheet visually verified after hiding the custom tab bar.
 
-**Result: PASS** for check-in, edit, breathing state and history. Slider drag via automator did not change intensity on the first pass (automation limitation), so direct drag behaviour was not proven in automation; the control is a native `slider` wired to `onIntensityChange`.
+**Result: PASS** for check-in, edit, breathing state and history. A later themed-control test also exercised `onIntensityChange` and verified the native slider thumb colour. Direct drag via automator still remains an automation limitation.
 
 Screenshots: `81-wellbeing-saved.png`, `82-wellbeing-edit.png`, `84-wellbeing-breathing.png`, `131-wellbeing-modal-tabbar.png`.
 
@@ -312,7 +326,7 @@ Screenshots: `120-handwriting-empty.png`, `121-handwriting-drawn.png`, `122-edit
 - Local export created `folda-export-20261130-2121.json` in `USER_DATA_PATH/exports`.
 - Share sheet call was mocked; local export creation verified.
 - Logout routed to Welcome; continuing demo sign-in restored diary with entries intact.
-- Reset Demo Data returned the seeded space to 18 entries (17 active, 1 deleted), 24 moods, no draft, no managed media.
+- Reset Demo Data returned the seeded space to 18 entries (17 active, 1 deleted), no draft and no managed media; subsequent/test mood history was preserved separately.
 - Settings restored to AI auto, notifications off, English.
 - Final state screens captured.
 
@@ -331,6 +345,16 @@ Screenshots: `100-settings-ai-language.png`, `101-settings-notifications.png`, `
 **Result: PASS.**
 
 ---
+
+### Workflow 16 — Color themes and celebration
+
+- Opened Profile → Color Theme; verified five options in the order Sage, Clay, Tide, Lilac, Honey.
+- Switched to Clay, Tide, Lilac, Honey and back to Sage; verified page background, card surfaces, accent icons, active mood art, tab-bar active icon, native switch and slider colours updated immediately.
+- Closed/reopened the project with Lilac selected; verified the selected theme and page palette persisted.
+- Saved a new diary entry; verified the full-screen confetti layer appeared with the headline and supporting message over the background and no card, button or video panel, dismissed automatically after about 3.8 seconds, and the diary received the entry. Existing-entry edits continue without the celebration.
+- The test entry was removed afterwards; final local state remains 18 demo entries, no test titles, theme Sage.
+
+Screenshots: `theme-selected-clay.png`, `theme-clay-diary.png`, `theme-clay-wellbeing.png`, `theme-clay-settings-enabled.png`, `theme-clay-wellbeing-intensity.png`, `theme-lilac-insights.png`, `theme-honey-profile.png`, `celebration-fullscreen.png`, `optimized-final-profile.png`, `optimized-final-wellbeing.png`.
 
 ## 5. Defects found and fixed during verification
 
@@ -364,6 +388,12 @@ Screenshots: `100-settings-ai-language.png`, `101-settings-notifications.png`, `
 8. **Search filter cancel label**
    - Changed the panel's dismiss button from “Clear all” to a correctly localized “Close”.
 
+9. **Celebration felt like a pop-up panel**
+   - Removed the card, button and video surface. Replaced it with a full-viewport CSS confetti animation plus a large headline and muted supporting line set directly on the background; it dismisses on tap or automatically. The reference videos remain outside the app package.
+
+10. **Theme hard-coded accents**
+   - Consolidated page/component colours into semantic CSS variables, generated theme-specific icon/mood/tab assets, and themed native controls.
+
 ---
 
 ## 6. Test data cleanup
@@ -372,7 +402,7 @@ After testing, **Reset Demo Data** was executed through the app. Final verified 
 
 - English interface
 - 18 total demo entries (17 active, 1 in recycle bin)
-- 24 demo mood records
+- Existing local mood history preserved (not reset by the feature tests)
 - no draft
 - no managed user media files
 - no companion conversation

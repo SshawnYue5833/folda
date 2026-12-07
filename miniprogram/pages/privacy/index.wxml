@@ -1,10 +1,10 @@
-<view class="page privacy-page">
+<view class="page privacy-page theme-{{theme}}">
   <app-header title="{{title || ''}}" back="{{true}}" border="{{true}}" />
 
   <view class="page-body page-body--stack">
     <view class="privacy-hero rise-in">
       <view class="shield-orb">
-        <image class="shield-icon" src="/assets/icons/shield-sage.png" mode="aspectFit" />
+        <image class="shield-icon" src="/assets/icons/shield-{{themeAccent}}.png" mode="aspectFit" />
       </view>
       <text class="privacy-badge">{{badge}}</text>
       <text class="privacy-title display">{{title}}</text>
@@ -13,7 +13,7 @@
 
     <view class="media-notice-card rise-in" bindtap="onOpenStorage" hover-class="media-notice-card--hover" aria-role="button">
       <view class="media-notice-icon-wrap">
-        <image class="media-notice-icon" src="/assets/icons/cloud-off-sage.png" mode="aspectFit" />
+        <image class="media-notice-icon" src="/assets/icons/cloud-off-{{themeAccent}}.png" mode="aspectFit" />
       </view>
       <view class="media-notice-copy">
         <text class="media-notice-title">{{mediaNotice}}</text>
@@ -36,7 +36,7 @@
 
     <view class="privacy-footer rise-in">
       <view class="footer-line"></view>
-      <image class="footer-leaf" src="/assets/icons/leaf-sage.png" mode="aspectFit" />
+      <image class="footer-leaf" src="/assets/icons/leaf-{{themeAccent}}.png" mode="aspectFit" />
       <text class="footer-note">{{unavailable}}</text>
     </view>
   </view>

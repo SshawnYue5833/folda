@@ -1,4 +1,4 @@
-<view class="welcome-page">
+<view class="welcome-page page theme-{{theme}}">
   <view class="welcome-bg-orb welcome-bg-orb--one"></view>
   <view class="welcome-bg-orb welcome-bg-orb--two"></view>
 

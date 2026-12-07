@@ -113,6 +113,8 @@ Runtime permission text configured in the app and WeChat platform settings shoul
 
 No location permission or automatic geolocation is used. Location in an entry is optional free text.
 
+The new-entry celebration is a CSS confetti animation; it creates no media file, makes no network request and stores no personal data. Theme choices are local settings and never modify diary content or media.
+
 ## 7. Export and sharing
 
 - Export is user-initiated through a confirmation dialog.

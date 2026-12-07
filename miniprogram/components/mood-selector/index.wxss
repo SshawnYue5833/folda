@@ -37,7 +37,7 @@
 }
 
 .mood-label {
-  color: #74796e;
+  color: #6e7479;
   font-size: 22rpx;
   line-height: 1.25;
   font-weight: 500;

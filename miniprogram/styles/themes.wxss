@@ -1,30 +1,31 @@
 /* Shared Folda palette tokens. Imported by app.wxss and the custom tab bar. */
 
+/* The storage id stays `sage` for compatibility; this is the bright Sky theme. */
 .theme-sage {
-  --bg: #f7fbf4;
-  --bg-deep: #edf5e8;
+  --bg: #f7fbfe;
+  --bg-deep: #eaf3fb;
   --card: #ffffff;
   --card-rgb: 255, 255, 255;
-  --card-soft: #fbfdfa;
-  --surface: #f3f9ef;
-  --surface-hover: #eaf4e4;
-  --ink: #1b2418;
-  --ink-rgb: 40, 55, 36;
-  --ink-soft: #4a5544;
-  --muted: #6d7967;
-  --faint: #9aa694;
-  --sage: #5c9e48;
-  --sage-rgb: 92, 158, 72;
-  --sage-deep: #36702d;
-  --sage-deep-rgb: 54, 112, 45;
-  --sage-deeper: #275623;
-  --sage-soft: #4c8a3b;
-  --sage-line: #cbe4bd;
-  --sage-mid: #9ccb85;
-  --sage-wash: #eaf5e2;
-  --sage-wash-soft: #f2faee;
-  --warm: #d08a64;
-  --warm-rgb: 208, 138, 100;
+  --card-soft: #fbfdff;
+  --surface: #f2f8fd;
+  --surface-hover: #e8f2fb;
+  --ink: #16202a;
+  --ink-rgb: 30, 50, 68;
+  --ink-soft: #45525e;
+  --muted: #66727e;
+  --faint: #94a0ac;
+  --sage: #3e92d8;
+  --sage-rgb: 62, 146, 216;
+  --sage-deep: #2368a8;
+  --sage-deep-rgb: 35, 104, 168;
+  --sage-deeper: #184f80;
+  --sage-soft: #2f7fbf;
+  --sage-line: #c3ddf2;
+  --sage-mid: #8cc3e8;
+  --sage-wash: #e7f2fb;
+  --sage-wash-soft: #f1f8fd;
+  --warm: #d98963;
+  --warm-rgb: 217, 137, 99;
   --warm-deep: #a96845;
   --warm-tint: #e3b296;
   --warm-wash: #fdf0e7;
@@ -33,15 +34,14 @@
   --danger-deep: #a6453a;
   --danger-wash: #fdeeea;
   --on-accent: #ffffff;
-  --shadow-rgb: 46, 72, 40;
-  --line: rgba(35, 55, 30, 0.1);
-  --line-strong: rgba(35, 55, 30, 0.18);
-  --header-bg: rgba(247, 251, 244, 0.94);
+  --shadow-rgb: 30, 60, 90;
+  --line: rgba(30, 50, 68, 0.1);
+  --line-strong: rgba(30, 50, 68, 0.18);
+  --header-bg: rgba(247, 251, 254, 0.94);
   --tab-bg: rgba(255, 255, 255, 0.97);
   --page-background:
-    radial-gradient(120% 60% at 100% 0%, rgba(92, 158, 72, 0.1), transparent 58%),
-    radial-gradient(90% 40% at 0% 100%, rgba(208, 138, 100, 0.05), transparent 62%),
-    #f7fbf4;
+    radial-gradient(120% 60% at 100% 0%, rgba(62, 146, 216, 0.08), transparent 58%),
+    #f7fbfe;
 }
 
 .theme-clay {

@@ -73,7 +73,7 @@
 
 .brand-name {
   margin-top: 24rpx;
-  color: #30382d;
+  color: #2d3338;
   font-size: 80rpx;
   line-height: 1.1;
   font-weight: 500;
@@ -82,7 +82,7 @@
 
 .brand-slogan {
   margin-top: 7rpx;
-  color: #75806a;
+  color: #6a7580;
   font-size: 26rpx;
   letter-spacing: 0.02em;
 }
@@ -92,7 +92,7 @@
   display: flex;
   align-items: center;
   gap: 8rpx;
-  color: #8d9487;
+  color: #878e94;
   font-size: 21rpx;
 }
 
@@ -111,7 +111,7 @@
   align-items: center;
   border-radius: 7rpx;
   background: rgba(237, 242, 228, 0.84);
-  color: #768a60;
+  color: #60768a;
   font-size: 18rpx;
   font-weight: 600;
 }
@@ -119,7 +119,7 @@
 .welcome-intro {
   margin-top: 30rpx;
   max-width: 590rpx;
-  color: #66705f;
+  color: #5f6870;
   font-size: 28rpx;
   line-height: 1.72;
 }
@@ -149,7 +149,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 16rpx;
-  background: #edf1e4;
+  background: #e4ebf1;
 }
 
 .feature-icon {
@@ -164,7 +164,7 @@
 
 .feature-title {
   display: block;
-  color: #4c5744;
+  color: #444e57;
   font-size: 21rpx;
   font-weight: 600;
 }
@@ -172,7 +172,7 @@
 .feature-body {
   display: block;
   margin-top: 1rpx;
-  color: #93998d;
+  color: #8d9399;
   font-size: 19rpx;
   line-height: 1.5;
 }
@@ -213,7 +213,7 @@
 
 .privacy-note {
   margin-top: 16rpx;
-  color: #9b9f93;
+  color: var(--muted);
   font-size: 19rpx;
   text-align: center;
   line-height: 1.5;
@@ -221,7 +221,7 @@
 
 .welcome-back {
   margin-top: 7rpx;
-  color: #8d9682;
+  color: #828c96;
   font-size: 20rpx;
 }
 

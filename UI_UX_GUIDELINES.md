@@ -2,11 +2,11 @@
 
 ## 1. Brand direction
 
-Folda should feel like a personal memory object: warm paper, soft daylight, sage leaves, generous margins, and a quiet editorial voice. It is not a corporate dashboard, a social feed, or a clinical wellness product.
+Folda should feel like a personal memory object: bright paper, clear daylight, sky blue, generous margins, and a quiet editorial voice. It is not a corporate dashboard, a social feed, or a clinical wellness product.
 
 ### Visual pillars
 
-- **Warm neutrals** with sage as a restrained accent.
+- **White and cool neutrals** with sky blue as a confident accent.
 - **Editorial typography** mixing a humanist serif display voice with a clean system sans for UI.
 - **Rounded surfaces** and low-contrast borders rather than heavy drop shadows.
 - **Photography-led moments** with calm supporting chrome.
@@ -20,20 +20,20 @@ Defined in `miniprogram/styles/themes.wxss` (default values mirrored in `app.wxs
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--bg` | `#F7FBF4` | app background |
-| `--bg-deep` | `#EDF5E8` | secondary background |
+| `--bg` | `#F7FBFE` | app background |
+| `--bg-deep` | `#EAF3FB` | secondary background |
 | `--card` | `#FFFFFF` | cards and sheets |
-| `--card-soft` | `#FBFDFA` | inputs and quiet surfaces |
-| `--ink` | `#1B2418` | primary text |
-| `--ink-soft` | `#4A5544` | secondary text |
-| `--muted` | `#6D7967` | captions, metadata |
-| `--faint` | `#9AA694` | placeholders, low emphasis |
-| `--sage` | `#5C9E48` | accent, indicators, mood selection |
-| `--sage-deep` | `#36702D` | primary buttons, selected labels |
-| `--sage-deeper` | `#275623` | deep contrast |
-| `--sage-wash` | `#EAF5E2` | selected mood/soft action background |
-| `--sage-line` | `#CBE4BD` | accent borders |
-| `--warm` | `#D08A64` | small warm accents and highlights |
+| `--card-soft` | `#FBFDFF` | inputs and quiet surfaces |
+| `--ink` | `#16202A` | primary text |
+| `--ink-soft` | `#45525E` | secondary text |
+| `--muted` | `#66727E` | captions, metadata |
+| `--faint` | `#94A0AC` | placeholders, low emphasis |
+| `--sage` | `#3E92D8` | accent, indicators, mood selection |
+| `--sage-deep` | `#2368A8` | primary buttons, selected labels |
+| `--sage-deeper` | `#184F80` | deep contrast |
+| `--sage-wash` | `#E7F2FB` | selected mood/soft action background |
+| `--sage-line` | `#C3DDF2` | accent borders |
+| `--warm` | `#D98963` | small warm accents and highlights |
 | `--warm-wash` | `#FDF0E7` | gratitude/gentle warning surfaces |
 | `--danger` | `#C25548` | destructive actions |
 | `--danger-wash` | `#FDEEEA` | destructive soft background |
@@ -45,8 +45,8 @@ Defined in `miniprogram/styles/themes.wxss` (default values mirrored in `app.wxs
 Rules:
 
 - White surfaces and near-black text carry the page; colour lives in data, icons and small moments of care.
-- The five secondary accents (sage, sky, sun, coral, violet) may rotate across chart bars and stat values, but a single mood icon never changes colour.
-- Backgrounds stay near-white with a faint sage tint; avoid beige washes and muddy mid-greys.
+- The five secondary accents (sky, sun, coral, violet and warm) may rotate across chart bars and stat values, but a single mood icon never changes colour.
+- Backgrounds stay white with a faint sky tint; avoid beige washes and muddy mid-greys.
 - Cards are pure white with a fine border or soft shadow, never flat grey.
 - Selection is indicated by tint + border + icon/text weight, not colour alone.
 
@@ -115,7 +115,7 @@ Use for controls, metadata, body support text, labels and settings.
 
 - Custom PNG derivatives of authored SVG line icons.
 - 24 × 24 source viewBox, rounded caps/joins, approximately 1.85 px stroke.
-- Muted dark, sage, warm, cream and danger variants are generated in `scripts/generate-assets.mjs`.
+- Muted dark, sky, warm, cream and danger variants are generated in `scripts/generate-assets.mjs`.
 - Icons sit in soft tinted containers or quiet circular buttons.
 - Do not mix unrelated icon families.
 
@@ -131,8 +131,8 @@ Rules:
 - Round line caps and joins.
 - One coherent family.
 - Expressions must remain distinguishable at small size.
-- Selected state uses a deeper sage line colour; unselected is muted dark green-grey.
-- Selected card: pale sage wash, soft sage border, slightly stronger label.
+- Selected state uses a deeper blue line colour; unselected is a muted blue-grey.
+- Selected card: pale sky wash, soft blue border, slightly stronger label.
 - Do not assign a unique bright colour to each mood.
 
 Current set:
@@ -164,8 +164,8 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 ### 6.2 Calendar
 
 - Week strip is default to preserve vertical writing space.
-- Selected date: solid sage rounded card, cream number.
-- Today: pale sage background/ring when not selected.
+- Selected date: solid blue rounded card, white number.
+- Today: pale blue background/ring when not selected.
 - Entry dot only; no counts or content in cells.
 - Month view: six-row Monday-first grid, adjacent-month days muted.
 - Month title and footer toggle both expand/collapse.
@@ -183,7 +183,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 
 ### 6.4 Floating new entry
 
-- Large circular sage FAB above the tab bar.
+- Large circular blue FAB above the tab bar.
 - Cream plus icon.
 - Sits above safe-area and never covers the active tab labels.
 - Additional bottom padding on tab pages.
@@ -204,7 +204,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 
 - Editorial article: date/time, large serif title, mood, body, tags, place.
 - Media frames: full-width photos, native video with poster, audio player, handwriting with width-following image.
-- AI card is visually distinct with sparkle mark and soft sage wash.
+- AI card is visually distinct with sparkle mark and soft sky wash.
 - AI “compare writing” opens a bottom sheet with original vs revision and explicit apply.
 - More actions via a single overflow menu.
 
@@ -223,8 +223,8 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 - Segmented week/month toggle.
 - Four-stat strip.
 - Activity bar chart with quiet green bars.
-- Mood “weather” bars: sage for uplift, sun for steady, coral for difficult.
-- Recap in a pale sage quote card.
+- Mood “weather” bars: blue for uplift, sun for steady, coral for difficult.
+- Recap in a pale sky quote card.
 - On this day, themes, favourites, year card.
 - No judgemental language or diagnoses.
 
@@ -238,7 +238,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 
 ## 6.10 Color themes
 
-Profile includes a five-swatch Color Theme card. Each swatch previews the theme background, primary accent and secondary warm accent; selected state uses a deep accent border, tinted row and check icon. The five palettes are Sage (default), Clay, Tide, Lilac and Honey, all set on white surfaces with bright, health-forward accents. Theme changes update page canvas, cards, accent icons, active mood art, tab-bar active icon, and native slider/switch colours. Brand illustrations and the fold mark remain fixed brand elements.
+Profile includes a five-swatch Color Theme card. Each swatch previews the theme background, primary accent and secondary warm accent; selected state uses a deep accent border, tinted row and check icon. The five palettes are Sky (default), Clay, Tide, Lilac and Honey, all set on white surfaces with bright, health-forward accents. Theme changes update page canvas, cards, accent icons, active mood art, tab-bar active icon, and native slider/switch colours. Brand illustrations and the fold mark remain fixed brand elements.
 
 Keep the theme selector in Profile; do not add a second settings source. Selection applies immediately with a light haptic and localized confirmation toast.
 

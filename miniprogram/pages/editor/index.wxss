@@ -42,7 +42,7 @@
   display: flex;
   align-items: center;
   gap: 7rpx;
-  color: #8b9282;
+  color: #828a92;
   font-size: 21rpx;
   line-height: 1.35;
 }
@@ -55,7 +55,7 @@
 
 .draft-status {
   flex-shrink: 0;
-  color: #85936d;
+  color: #6d8193;
   font-size: 21rpx;
   min-height: 28rpx;
 }
@@ -108,7 +108,7 @@
 
 .field-label {
   display: block;
-  color: #909588;
+  color: #888f95;
   font-size: 21rpx;
   line-height: 1.4;
   font-weight: 500;
@@ -169,7 +169,7 @@
 }
 
 .input-ph {
-  color: #bec0b3;
+  color: #b3bac0;
 }
 
 .writing-divider {
@@ -202,7 +202,7 @@
   padding: 0 17rpx;
   border-radius: 999rpx;
   background: var(--sage-wash);
-  color: #647a50;
+  color: #50667a;
   font-size: 22rpx;
   font-weight: 500;
   transition: opacity 140ms ease;
@@ -241,7 +241,7 @@
   display: block;
   font-size: 33rpx;
   font-weight: 600;
-  color: #394231;
+  color: #313a42;
   line-height: 1.3;
 }
 
@@ -293,7 +293,7 @@
 
 .media-action-label {
   max-width: 100%;
-  color: #7f8776;
+  color: #767f87;
   font-size: 21rpx;
   line-height: 1.3;
   overflow: hidden;
@@ -328,7 +328,7 @@
   height: 174rpx;
   border-radius: 18rpx;
   overflow: hidden;
-  background: #e8ece0;
+  background: #e0e6ec;
   transition: opacity 140ms ease;
 }
 
@@ -462,7 +462,7 @@
 }
 
 .save-note {
-  color: #a1a598;
+  color: var(--muted);
   font-size: 20rpx;
   text-align: center;
 }
@@ -501,7 +501,7 @@
   display: flex;
   align-items: center;
   gap: 10rpx;
-  color: #5c6654;
+  color: #545d66;
   font-size: 24rpx;
   font-weight: 600;
 }
@@ -515,7 +515,7 @@
 }
 
 .recording-limit {
-  color: #a1a397;
+  color: #979da3;
   font-size: 21rpx;
 }
 
@@ -567,7 +567,7 @@
   display: block;
   margin: 18rpx auto 0;
   max-width: 550rpx;
-  color: #8c9084;
+  color: #848a90;
   font-size: 22rpx;
   line-height: 1.65;
   text-align: center;
@@ -598,7 +598,7 @@
   width: 120rpx;
   height: 70rpx;
   border-radius: 999rpx;
-  color: #848a7c;
+  color: #7c838a;
   font-size: 23rpx;
   background: var(--surface-hover);
 }
@@ -632,7 +632,7 @@
   display: block;
   margin-top: 15rpx;
   text-align: center;
-  color: #9b9d91;
+  color: #91979d;
   font-size: 20rpx;
 }
 

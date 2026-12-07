@@ -37,7 +37,7 @@
   display: flex;
   gap: 5rpx;
   border-radius: 999rpx;
-  background: #eeeae1;
+  background: var(--surface);
   margin-bottom: 20rpx;
 }
 
@@ -48,7 +48,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 999rpx;
-  color: #8c9184;
+  color: #848b91;
   font-size: 22rpx;
   font-weight: 500;
   transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
@@ -200,12 +200,12 @@
 .activity-bar {
   width: 100%;
   border-radius: 999rpx;
-  background: #e7ebdf;
+  background: var(--surface);
   transition: height 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .activity-col:nth-child(3n + 1) .activity-bar--filled {
-  background: linear-gradient(180deg, #9ed67f, var(--sage-deep));
+  background: linear-gradient(180deg, #7facd6, var(--sage-deep));
 }
 
 .activity-col:nth-child(3n + 2) .activity-bar--filled {
@@ -221,7 +221,7 @@
 }
 
 .activity-label {
-  color: #9ba095;
+  color: #959ba0;
   font-size: 18rpx;
   line-height: 1.2;
   white-space: nowrap;
@@ -233,7 +233,7 @@
   margin-top: 10rpx;
   padding-top: 10rpx;
   border-top: 1rpx solid rgba(var(--ink-rgb), 0.06);
-  color: #a9ac9f;
+  color: #9fa6ac;
   font-size: 18rpx;
 }
 
@@ -267,7 +267,7 @@
 .mood-bar {
   width: 100%;
   border-radius: 999rpx;
-  background: #e9ebe2;
+  background: var(--surface);
   transition: height 400ms ease;
 }
 
@@ -298,7 +298,7 @@
   gap: 9rpx;
   border-radius: 18rpx;
   background: var(--surface);
-  color: #9ca194;
+  color: #949ba1;
   font-size: 21rpx;
 }
 
@@ -332,7 +332,7 @@
 .recap-label {
   position: relative;
   display: block;
-  color: #778866;
+  color: #667888;
   font-size: 20rpx;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -343,7 +343,7 @@
   display: block;
   margin-top: 10rpx;
   max-width: 590rpx;
-  color: #405035;
+  color: #354350;
   font-size: 31rpx;
   line-height: 1.65;
   font-weight: 500;
@@ -421,7 +421,7 @@
 
 .moment-title {
   flex: 1;
-  color: #4c5646;
+  color: #464e56;
   font-size: 23rpx;
   font-weight: 600;
   overflow: hidden;
@@ -431,7 +431,7 @@
 
 .moment-date {
   flex-shrink: 0;
-  color: #a1a497;
+  color: #979ea4;
   font-size: 18rpx;
 }
 
@@ -451,7 +451,7 @@
   display: flex;
   align-items: center;
   gap: 4rpx;
-  color: #88927c;
+  color: #7c8792;
   font-size: 18rpx;
 }
 
@@ -480,7 +480,7 @@
 }
 
 .topic-text {
-  color: #63754f;
+  color: #4f6375;
   font-size: 22rpx;
 }
 
@@ -493,7 +493,7 @@
   justify-content: center;
   border-radius: 999rpx;
   background: rgba(var(--card-rgb), 0.8);
-  color: #8b9879;
+  color: #798998;
   font-size: 18rpx;
   font-variant-numeric: tabular-nums;
 }
@@ -560,14 +560,14 @@
 
 .favorite-date {
   flex-shrink: 0;
-  color: #a1a497;
+  color: #979ea4;
   font-size: 18rpx;
 }
 
 .favorite-excerpt {
   display: block;
   margin-top: 3rpx;
-  color: #969b8f;
+  color: #8f959b;
   font-size: 20rpx;
   line-height: 1.5;
   overflow: hidden;

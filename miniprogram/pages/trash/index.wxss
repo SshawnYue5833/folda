@@ -73,7 +73,7 @@
 }
 
 .item-count {
-  color: #999e93;
+  color: #93999e;
   font-size: 21rpx;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .trash-date {
-  color: #929a8b;
+  color: #8b939a;
   font-size: 20rpx;
 }
 
@@ -174,7 +174,7 @@
 
 .trash-restore {
   background: var(--sage-wash);
-  color: #62764e;
+  color: #4e6376;
 }
 
 .trash-remove {

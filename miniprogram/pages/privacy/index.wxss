@@ -36,7 +36,7 @@
   padding: 0 12rpx;
   border-radius: 8rpx;
   background: var(--sage-wash);
-  color: #6b7f56;
+  color: #566b7f;
   font-size: 18rpx;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -54,7 +54,7 @@
 .privacy-intro {
   margin-top: 8rpx;
   max-width: 600rpx;
-  color: #8c9284;
+  color: #848b92;
   font-size: 22rpx;
   line-height: 1.65;
 }
@@ -82,7 +82,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 15rpx;
-  background: #e4ebd7;
+  background: #d7e1eb;
 }
 
 .media-notice-icon {
@@ -97,7 +97,7 @@
 
 .media-notice-title {
   display: block;
-  color: #637450;
+  color: #506374;
   font-size: 21rpx;
   font-weight: 500;
 }
@@ -105,7 +105,7 @@
 .media-notice-subtitle {
   display: block;
   margin-top: 1rpx;
-  color: #96a087;
+  color: #8794a0;
   font-size: 19rpx;
 }
 
@@ -169,7 +169,7 @@
 .section-body {
   display: block;
   margin-top: 5rpx;
-  color: #8b9184;
+  color: #848b91;
   font-size: 22rpx;
   line-height: 1.72;
 }

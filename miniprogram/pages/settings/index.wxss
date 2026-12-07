@@ -20,7 +20,7 @@
 .intro-copy {
   display: block;
   margin-top: 8rpx;
-  color: #8d9385;
+  color: #858c93;
   font-size: 23rpx;
   line-height: 1.55;
 }
@@ -43,7 +43,7 @@
 
 .section-label {
   display: block;
-  color: #59634f;
+  color: var(--ink-soft);
   font-size: 21rpx;
   font-weight: 600;
 }
@@ -51,7 +51,7 @@
 .section-note {
   display: block;
   margin-top: 2rpx;
-  color: #a0a497;
+  color: #979ea4;
   font-size: 19rpx;
   line-height: 1.5;
 }
@@ -99,7 +99,7 @@
   height: 34rpx;
   flex-shrink: 0;
   border-radius: 50%;
-  border: 2rpx solid #d2d6ca;
+  border: 2rpx solid #cad0d6;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -125,7 +125,7 @@
 }
 
 .language-row--selected .language-name {
-  color: #4e643c;
+  color: #3c5164;
   font-weight: 600;
 }
 
@@ -213,7 +213,7 @@
 .row-subtitle {
   display: block;
   margin-top: 2rpx;
-  color: #9da194;
+  color: #949ba1;
   font-size: 19rpx;
   line-height: 1.45;
 }
@@ -224,7 +224,7 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #8f9b7f;
+  color: #7f8e9b;
   font-size: 21rpx;
 }
 
@@ -280,7 +280,7 @@
 
 .local-note-card text {
   flex: 1;
-  color: #85907a;
+  color: #7a8590;
   font-size: 20rpx;
   line-height: 1.6;
 }
@@ -308,7 +308,7 @@
 
 .about-title {
   display: block;
-  color: #59634f;
+  color: var(--ink-soft);
   font-size: 21rpx;
   font-weight: 500;
 }
@@ -316,7 +316,7 @@
 .about-subtitle {
   display: block;
   margin-top: 1rpx;
-  color: #9a9e92;
+  color: var(--muted);
   font-size: 19rpx;
   overflow: hidden;
   white-space: nowrap;
@@ -325,6 +325,6 @@
 
 .about-version {
   flex-shrink: 0;
-  color: #a4a79b;
+  color: var(--muted);
   font-size: 18rpx;
 }

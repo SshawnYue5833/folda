@@ -348,11 +348,11 @@ Screenshots: `100-settings-ai-language.png`, `101-settings-notifications.png`, `
 
 ### Workflow 16 — Color themes and celebration
 
-- Opened Profile → Color Theme; verified five options in the order Sage, Clay, Tide, Lilac, Honey.
-- Switched to Clay, Tide, Lilac, Honey and back to Sage; verified page background, card surfaces, accent icons, active mood art, tab-bar active icon, native switch and slider colours updated immediately.
+- Opened Profile → Color Theme; verified five options in the order Sky, Clay, Tide, Lilac, Honey.
+- Switched to Clay, Tide, Lilac, Honey and back to Sky; verified page background, card surfaces, accent icons, active mood art, tab-bar active icon, native switch and slider colours updated immediately.
 - Closed/reopened the project with Lilac selected; verified the selected theme and page palette persisted.
 - Saved a new diary entry; verified the full-screen confetti layer appeared with the headline and supporting message over the background and no card, button or video panel, dismissed automatically after about 3.8 seconds, and the diary received the entry. Existing-entry edits continue without the celebration.
-- The test entry was removed afterwards; final local state remains 18 demo entries, no test titles, theme Sage.
+- The test entry was removed afterwards; final local state remains 18 demo entries, no test titles, theme Sky.
 
 Screenshots: `theme-selected-clay.png`, `theme-clay-diary.png`, `theme-clay-wellbeing.png`, `theme-clay-settings-enabled.png`, `theme-clay-wellbeing-intensity.png`, `theme-lilac-insights.png`, `theme-honey-profile.png`, `celebration-fullscreen.png`, `optimized-final-profile.png`, `optimized-final-wellbeing.png`.
 

@@ -174,7 +174,7 @@ A prominent floating **New Entry** action is available on Diary. Stack screens i
 - Links to search, favourites, recycle bin, settings, storage, privacy, export, companion.
 - Future sync and subscription placeholders clearly marked unavailable.
 - Logout and local data reset.
-- Five local color themes (Sage, Clay, Tide, Lilac, Honey) selectable from Profile; theme selection is persisted and changes page surfaces, accent icons, active mood artwork, tab bar and native slider/switch colors immediately.
+- Five local color themes (Sky, Clay, Tide, Lilac, Honey) selectable from Profile; theme selection is persisted and changes page surfaces, accent icons, active mood artwork, tab bar and native slider/switch colors immediately.
 - Language selector order is exactly: 简体中文, English, 日本語.
 - AI response language preference (auto / three languages).
 - Local reminder preferences (demo only; no scheduled push).
@@ -229,7 +229,7 @@ A prominent floating **New Entry** action is available on Diary. Stack screens i
 - [x] Create/edit/detail/delete multiple entries per day.
 - [x] Photos, videos, voice, handwriting local persistence architecture.
 - [x] No media upload or cloud storage code.
-- [x] Nine custom line-art mood icons and sage selected state.
+- [x] Nine custom line-art mood icons and a blue selected state.
 - [x] Chinese/English/Japanese complete catalogs with required order.
 - [x] Language detection, fallback, manual selection, restart persistence.
 - [x] Manual AI insights; original text preserved; stale-state handling.

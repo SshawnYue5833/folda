@@ -27,7 +27,7 @@
 }
 
 .audio-play--disabled {
-  background: #b6b8ac;
+  background: #acb2b8;
 }
 
 .audio-play-icon {
@@ -71,7 +71,7 @@
 
 .audio-time {
   flex-shrink: 0;
-  color: #93988a;
+  color: #8a9198;
   font-size: 22rpx;
   font-variant-numeric: tabular-nums;
 }

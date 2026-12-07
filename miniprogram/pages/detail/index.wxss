@@ -37,7 +37,7 @@
 }
 
 .article-date {
-  color: #7e8974;
+  color: #747f89;
   font-size: 23rpx;
   font-weight: 500;
 }
@@ -53,7 +53,7 @@
   display: flex;
   align-items: center;
   gap: 5rpx;
-  color: #999e91;
+  color: #91989e;
   font-size: 22rpx;
   font-variant-numeric: tabular-nums;
 }
@@ -139,7 +139,7 @@
 .article-empty {
   display: block;
   margin-top: 30rpx;
-  color: #90968a;
+  color: #8a9096;
   font-size: 27rpx;
   line-height: 1.8;
   font-style: italic;
@@ -159,7 +159,7 @@
   padding: 0 14rpx;
   border-radius: 999rpx;
   background: var(--surface-hover);
-  color: #858b7d;
+  color: #7d848b;
   font-size: 22rpx;
 }
 
@@ -168,7 +168,7 @@
   display: flex;
   align-items: center;
   gap: 6rpx;
-  color: #969b8e;
+  color: var(--muted);
   font-size: 21rpx;
 }
 
@@ -257,7 +257,7 @@
 .video-frame {
   border-radius: 28rpx;
   overflow: hidden;
-  background: #2f382d;
+  background: #2d3338;
 }
 
 .detail-video {
@@ -288,7 +288,7 @@
 
 .missing-title {
   display: block;
-  color: #747b6d;
+  color: #6d747b;
   font-size: 23rpx;
   font-weight: 500;
 }
@@ -296,7 +296,7 @@
 .missing-type {
   display: block;
   margin-top: 2rpx;
-  color: #a2a599;
+  color: #999fa5;
   font-size: 20rpx;
 }
 
@@ -361,7 +361,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 18rpx;
-  background: #edf2e2;
+  background: #e2eaf2;
 }
 
 .ai-icon {
@@ -378,14 +378,14 @@
   display: block;
   font-size: 34rpx;
   font-weight: 600;
-  color: #37412f;
+  color: var(--ink);
   line-height: 1.3;
 }
 
 .ai-subtitle {
   display: block;
   margin-top: 4rpx;
-  color: #92988b;
+  color: var(--muted);
   font-size: 22rpx;
   line-height: 1.55;
 }
@@ -399,7 +399,7 @@
 
 .ai-placeholder {
   display: block;
-  color: #858c7f;
+  color: #7f868c;
   font-size: 23rpx;
   line-height: 1.65;
 }
@@ -454,14 +454,14 @@
 
 .ai-processing-title {
   margin-top: 16rpx;
-  color: #596a4a;
+  color: #4a5b6a;
   font-size: 24rpx;
   font-weight: 600;
 }
 
 .ai-processing-hint {
   margin-top: 6rpx;
-  color: #989e91;
+  color: #91989e;
   font-size: 21rpx;
   line-height: 1.55;
 }
@@ -517,7 +517,7 @@
   gap: 7rpx;
   border-radius: 999rpx;
   background: var(--sage-wash);
-  color: #5e734a;
+  color: #4a5f73;
   font-size: 21rpx;
   font-weight: 600;
   transition: opacity 140ms ease;
@@ -575,7 +575,7 @@
 
 .ai-block-label {
   display: block;
-  color: #8a9380;
+  color: var(--muted);
   font-size: 20rpx;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -610,7 +610,7 @@
 
 .ai-mood-label {
   display: block;
-  color: #8a9380;
+  color: var(--muted);
   font-size: 20rpx;
   line-height: 1.4;
 }
@@ -618,7 +618,7 @@
 .ai-mood-value {
   display: block;
   margin-top: 1rpx;
-  color: #506441;
+  color: #415364;
   font-size: 25rpx;
   font-weight: 600;
 }
@@ -644,7 +644,7 @@
 .ai-mood-note {
   display: block;
   margin-top: 10rpx;
-  color: #949b8c;
+  color: #8c949b;
   font-size: 20rpx;
   line-height: 1.55;
 }
@@ -662,7 +662,7 @@
   padding: 0 13rpx;
   border-radius: 999rpx;
   background: var(--sage-wash);
-  color: #6e7f5c;
+  color: #5c6e7f;
   font-size: 21rpx;
 }
 
@@ -689,7 +689,7 @@
 
 .ai-list-text {
   flex: 1;
-  color: #5a6354;
+  color: #545c63;
   font-size: 23rpx;
   line-height: 1.7;
 }
@@ -707,7 +707,7 @@
 }
 
 .question-item {
-  color: #5d6657;
+  color: #575f66;
   font-size: 23rpx;
   line-height: 1.7;
 }
@@ -719,7 +719,7 @@
 
 .suggestion-text {
   display: block;
-  color: #727a6b;
+  color: #6b737a;
   font-size: 23rpx;
   line-height: 1.7;
 }
@@ -774,7 +774,7 @@
   align-items: center;
   gap: 4rpx;
   flex-shrink: 0;
-  color: #748660;
+  color: #607486;
   font-size: 20rpx;
   font-weight: 500;
 }
@@ -844,7 +844,7 @@
   height: 6rpx;
   margin: 0 auto 16rpx;
   border-radius: 999rpx;
-  background: #dad5c9;
+  background: var(--line-strong);
 }
 
 .compare-title-row {
@@ -856,7 +856,7 @@
 .compare-title {
   font-size: 36rpx;
   font-weight: 600;
-  color: #35402f;
+  color: #2f3840;
 }
 
 .compare-close {
@@ -915,11 +915,11 @@
 }
 
 .compare-dot--improved {
-  background: #82995f;
+  background: #5f7d99;
 }
 
 .compare-label {
-  color: #77806d;
+  color: #6d7780;
   font-size: 21rpx;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -927,7 +927,7 @@
 
 .compare-text {
   display: block;
-  color: #535c4d;
+  color: #4d555c;
   font-size: 24rpx;
   line-height: 1.85;
   white-space: pre-wrap;
@@ -950,7 +950,7 @@
   justify-content: center;
   border-radius: 999rpx;
   background: var(--surface-hover);
-  color: #7f8578;
+  color: #787f85;
   font-size: 24rpx;
   font-weight: 500;
 }

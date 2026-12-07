@@ -18,14 +18,15 @@ export interface ThemeDefinition {
  */
 export const THEME_DEFINITIONS: ThemeDefinition[] = [
   {
+    // `sage` is the stable storage id for the default theme; it now renders Sky blue.
     id: 'sage',
     labelKey: 'profile.themeSage',
-    background: '#F7FBF4',
-    accent: '#5C9E48',
-    deep: '#36702D',
-    warm: '#D08A64',
-    wash: '#EAF5E2',
-    swatches: ['#F7FBF4', '#5C9E48', '#36702D', '#D08A64'],
+    background: '#F7FBFE',
+    accent: '#3E92D8',
+    deep: '#2368A8',
+    warm: '#D98963',
+    wash: '#E7F2FB',
+    swatches: ['#F7FBFE', '#3E92D8', '#2368A8', '#D98963'],
   },
   {
     id: 'clay',

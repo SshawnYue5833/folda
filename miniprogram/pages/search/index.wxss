@@ -35,7 +35,7 @@
   flex: 1;
   min-width: 0;
   height: 100%;
-  color: #404a3c;
+  color: #3c434a;
   font-size: 25rpx;
 }
 
@@ -157,7 +157,7 @@
 .filter-label {
   display: block;
   margin-bottom: 9rpx;
-  color: #888f81;
+  color: #81888f;
   font-size: 20rpx;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -202,7 +202,7 @@
 }
 
 .date-value {
-  color: #4e584a;
+  color: #4a5158;
   font-size: 22rpx;
   font-variant-numeric: tabular-nums;
   overflow: hidden;
@@ -211,13 +211,13 @@
 }
 
 .date-placeholder {
-  color: #a7aa9e;
+  color: #9ea4aa;
   font-size: 22rpx;
 }
 
 .date-arrow {
   flex-shrink: 0;
-  color: #bcbdaf;
+  color: #afb6bd;
   font-size: 20rpx;
 }
 
@@ -252,7 +252,7 @@
   align-items: center;
   border-radius: 999rpx;
   background: var(--surface);
-  color: #7d8476;
+  color: #767d84;
   font-size: 21rpx;
   transition: background 140ms ease, color 140ms ease;
 }
@@ -284,7 +284,7 @@
   gap: 4rpx;
   border-radius: 14rpx;
   background: var(--surface);
-  color: #868d7e;
+  color: #7e868d;
   font-size: 18rpx;
   border: 1rpx solid transparent;
 }
@@ -318,7 +318,7 @@
   justify-content: center;
   border-radius: 999rpx;
   background: var(--surface-hover);
-  color: #8e9185;
+  color: #858b91;
   font-size: 21rpx;
 }
 
@@ -377,7 +377,7 @@
 .start-body {
   margin-top: 8rpx;
   max-width: 480rpx;
-  color: #94998c;
+  color: #8c9399;
   font-size: 22rpx;
   line-height: 1.7;
 }
@@ -387,7 +387,7 @@
   display: flex;
   align-items: center;
   gap: 6rpx;
-  color: #a0a697;
+  color: #979fa6;
   font-size: 19rpx;
 }
 
@@ -417,7 +417,7 @@
   display: flex;
   align-items: center;
   gap: 4rpx;
-  color: #768663;
+  color: #637586;
   font-size: 19rpx;
 }
 
@@ -455,7 +455,7 @@
 }
 
 .result-date {
-  color: #8d9685;
+  color: #858e96;
   font-size: 19rpx;
   overflow: hidden;
   white-space: nowrap;
@@ -509,7 +509,7 @@
   display: flex;
   align-items: center;
   gap: 4rpx;
-  color: #7c8870;
+  color: #707c88;
   font-size: 19rpx;
 }
 

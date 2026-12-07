@@ -449,7 +449,7 @@ const en: TranslationCatalog = {
   'profile.exportCanceled': 'Sharing cancelled. The backup is still saved on this device.',
   'profile.themeTitle': 'Color theme',
   'profile.themeSubtitle': 'Choose the palette that feels like yours.',
-  'profile.themeSage': 'Sage',
+  'profile.themeSage': 'Sky',
   'profile.themeClay': 'Clay',
   'profile.themeTide': 'Tide',
   'profile.themeLilac': 'Lilac',

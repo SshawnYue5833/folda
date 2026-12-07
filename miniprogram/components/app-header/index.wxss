@@ -100,7 +100,7 @@
 
 .subtitle {
   color: var(--muted);
-  font-size: 19rpx;
+  font-size: 21rpx;
   margin-top: 2rpx;
   max-width: 100%;
   overflow: hidden;

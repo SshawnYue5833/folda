@@ -102,7 +102,7 @@
   border-radius: 999rpx;
   background: var(--sage-deep);
   color: var(--on-accent);
-  font-size: 15rpx;
+  font-size: 18rpx;
   font-weight: 600;
 }
 
@@ -135,7 +135,7 @@
   display: flex;
   align-items: center;
   color: #a08a78;
-  font-size: 18rpx;
+  font-size: 20rpx;
 }
 
 .filter-reset--hover {
@@ -158,7 +158,7 @@
   display: block;
   margin-bottom: 9rpx;
   color: #888f81;
-  font-size: 18rpx;
+  font-size: 20rpx;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
@@ -203,7 +203,7 @@
 
 .date-value {
   color: #4e584a;
-  font-size: 20rpx;
+  font-size: 22rpx;
   font-variant-numeric: tabular-nums;
   overflow: hidden;
   white-space: nowrap;
@@ -212,13 +212,13 @@
 
 .date-placeholder {
   color: #a7aa9e;
-  font-size: 20rpx;
+  font-size: 22rpx;
 }
 
 .date-arrow {
   flex-shrink: 0;
   color: #bcbdaf;
-  font-size: 18rpx;
+  font-size: 20rpx;
 }
 
 .date-clear {
@@ -253,7 +253,7 @@
   border-radius: 999rpx;
   background: var(--surface);
   color: #7d8476;
-  font-size: 19rpx;
+  font-size: 21rpx;
   transition: background 140ms ease, color 140ms ease;
 }
 
@@ -285,7 +285,7 @@
   border-radius: 14rpx;
   background: var(--surface);
   color: #868d7e;
-  font-size: 16rpx;
+  font-size: 18rpx;
   border: 1rpx solid transparent;
 }
 
@@ -388,7 +388,7 @@
   align-items: center;
   gap: 6rpx;
   color: #a0a697;
-  font-size: 17rpx;
+  font-size: 19rpx;
 }
 
 .start-hint-icon {
@@ -410,7 +410,7 @@
 
 .results-count {
   color: var(--muted);
-  font-size: 20rpx;
+  font-size: 22rpx;
 }
 
 .results-filter-chip {
@@ -418,7 +418,7 @@
   align-items: center;
   gap: 4rpx;
   color: #768663;
-  font-size: 17rpx;
+  font-size: 19rpx;
 }
 
 .results-filter-icon {
@@ -456,7 +456,7 @@
 
 .result-date {
   color: #8d9685;
-  font-size: 17rpx;
+  font-size: 19rpx;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -465,7 +465,7 @@
 .result-time {
   flex-shrink: 0;
   color: var(--faint);
-  font-size: 16rpx;
+  font-size: 18rpx;
 }
 
 .result-star {
@@ -490,7 +490,7 @@
   display: -webkit-box;
   margin-top: 4rpx;
   color: var(--muted);
-  font-size: 19rpx;
+  font-size: 21rpx;
   line-height: 1.55;
   overflow: hidden;
   -webkit-line-clamp: 2;
@@ -510,7 +510,7 @@
   align-items: center;
   gap: 4rpx;
   color: #7c8870;
-  font-size: 17rpx;
+  font-size: 19rpx;
 }
 
 .result-media-icons {

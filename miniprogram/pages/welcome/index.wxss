@@ -93,7 +93,7 @@
   align-items: center;
   gap: 8rpx;
   color: #8d9487;
-  font-size: 19rpx;
+  font-size: 21rpx;
 }
 
 .language-dot {
@@ -112,7 +112,7 @@
   border-radius: 7rpx;
   background: rgba(237, 242, 228, 0.84);
   color: #768a60;
-  font-size: 14rpx;
+  font-size: 18rpx;
   font-weight: 600;
 }
 
@@ -173,7 +173,7 @@
   display: block;
   margin-top: 1rpx;
   color: #93998d;
-  font-size: 17rpx;
+  font-size: 19rpx;
   line-height: 1.5;
 }
 
@@ -214,7 +214,7 @@
 .privacy-note {
   margin-top: 16rpx;
   color: #9b9f93;
-  font-size: 17rpx;
+  font-size: 19rpx;
   text-align: center;
   line-height: 1.5;
 }
@@ -222,7 +222,7 @@
 .welcome-back {
   margin-top: 7rpx;
   color: #8d9682;
-  font-size: 18rpx;
+  font-size: 20rpx;
 }
 
 .demo-note {
@@ -232,7 +232,7 @@
   justify-content: center;
   gap: 5rpx;
   color: var(--faint);
-  font-size: 15rpx;
+  font-size: 18rpx;
 }
 
 .demo-note-icon {

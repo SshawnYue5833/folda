@@ -87,7 +87,7 @@
   border-radius: 8rpx;
   background: var(--sage-wash);
   color: var(--sage-deep);
-  font-size: 15rpx;
+  font-size: 18rpx;
   font-weight: 600;
 }
 
@@ -102,7 +102,7 @@
   display: block;
   margin-top: 5rpx;
   color: #a0a498;
-  font-size: 18rpx;
+  font-size: 20rpx;
   line-height: 1.5;
 }
 
@@ -131,7 +131,7 @@
 .demo-note-title {
   display: block;
   color: var(--sage-deep);
-  font-size: 20rpx;
+  font-size: 22rpx;
   font-weight: 600;
 }
 
@@ -139,7 +139,7 @@
   display: block;
   margin-top: 2rpx;
   color: var(--muted);
-  font-size: 18rpx;
+  font-size: 20rpx;
   line-height: 1.55;
 }
 
@@ -172,7 +172,7 @@
 
 .stat-label {
   color: var(--muted);
-  font-size: 18rpx;
+  font-size: 20rpx;
 }
 
 .stat-divider {
@@ -215,7 +215,7 @@
   display: block;
   margin-top: 3rpx;
   color: var(--muted);
-  font-size: 18rpx;
+  font-size: 20rpx;
   line-height: 1.5;
 }
 
@@ -290,7 +290,7 @@
 .theme-name {
   max-width: 100%;
   color: var(--muted);
-  font-size: 17rpx;
+  font-size: 19rpx;
   line-height: 1.25;
   text-align: center;
   overflow: hidden;
@@ -323,7 +323,7 @@
   display: block;
   margin: 0 8rpx 9rpx;
   color: #969b8e;
-  font-size: 18rpx;
+  font-size: 20rpx;
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -402,7 +402,7 @@
   display: block;
   margin-top: 2rpx;
   color: #9b9f93;
-  font-size: 18rpx;
+  font-size: 20rpx;
   line-height: 1.45;
 }
 
@@ -415,7 +415,7 @@
   border-radius: 7rpx;
   background: #f2ede5;
   color: #a28f7d;
-  font-size: 14rpx;
+  font-size: 18rpx;
 }
 
 .locked-icon {
@@ -468,7 +468,7 @@
   display: block;
   margin-top: 1rpx;
   color: #9a9e92;
-  font-size: 17rpx;
+  font-size: 19rpx;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -477,7 +477,7 @@
 .about-version {
   flex-shrink: 0;
   color: #a4a79b;
-  font-size: 16rpx;
+  font-size: 18rpx;
 }
 
 .footer-actions {
@@ -495,7 +495,7 @@
   display: flex;
   align-items: center;
   color: #93988b;
-  font-size: 20rpx;
+  font-size: 22rpx;
 }
 
 .footer-action--danger {
@@ -520,6 +520,6 @@
   gap: 2rpx;
   padding: 16rpx 0 8rpx;
   color: #b0b2a6;
-  font-size: 16rpx;
+  font-size: 18rpx;
   letter-spacing: 0.01em;
 }

@@ -10,14 +10,13 @@
   width: 320rpx;
   height: 240rpx;
   margin-bottom: 8rpx;
-  opacity: 0.94;
 }
 
 .empty-title {
   font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", "Yu Mincho", serif;
   font-size: 37rpx;
   font-weight: 600;
-  color: #374034;
+  color: var(--ink);
   letter-spacing: -0.01em;
 }
 

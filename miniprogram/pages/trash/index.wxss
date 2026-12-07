@@ -58,7 +58,7 @@
   border-radius: 8rpx;
   background: var(--warm-wash);
   color: #a28c7d;
-  font-size: 16rpx;
+  font-size: 18rpx;
 }
 
 .retention-icon {
@@ -74,7 +74,7 @@
 
 .item-count {
   color: #999e93;
-  font-size: 19rpx;
+  font-size: 21rpx;
 }
 
 .trash-list {
@@ -100,13 +100,13 @@
 
 .trash-date {
   color: #929a8b;
-  font-size: 18rpx;
+  font-size: 20rpx;
 }
 
 .trash-days {
   flex-shrink: 0;
   color: #a59582;
-  font-size: 16rpx;
+  font-size: 18rpx;
 }
 
 .trash-days--urgent {
@@ -147,7 +147,7 @@
   flex: 1;
   min-width: 0;
   color: var(--faint);
-  font-size: 16rpx;
+  font-size: 18rpx;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -168,7 +168,7 @@
   align-items: center;
   gap: 4rpx;
   border-radius: 999rpx;
-  font-size: 17rpx;
+  font-size: 19rpx;
   font-weight: 500;
 }
 
@@ -217,6 +217,6 @@
 .trash-footnote text {
   flex: 1;
   color: var(--faint);
-  font-size: 16rpx;
+  font-size: 18rpx;
   line-height: 1.55;
 }

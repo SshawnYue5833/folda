@@ -72,7 +72,7 @@
 .audio-time {
   flex-shrink: 0;
   color: #93988a;
-  font-size: 20rpx;
+  font-size: 22rpx;
   font-variant-numeric: tabular-nums;
 }
 

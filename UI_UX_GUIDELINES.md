@@ -16,34 +16,38 @@ Folda should feel like a personal memory object: warm paper, soft daylight, sage
 
 ## 2. Color palette
 
-Defined in `miniprogram/app.wxss`:
+Defined in `miniprogram/styles/themes.wxss` (default values mirrored in `app.wxss`):
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--bg` | `#F7F3EC` | app background |
-| `--bg-deep` | `#EFE9DF` | warm secondary background |
-| `--card` | `#FFFDF9` | cards and sheets |
-| `--card-soft` | `#FBF8F2` | inputs and quiet surfaces |
-| `--ink` | `#30372D` | primary text |
-| `--ink-soft` | `#565D50` | secondary text |
-| `--muted` | `#8A8D80` | captions, metadata |
-| `--faint` | `#B3B3A6` | placeholders, low emphasis |
-| `--sage` | `#9BAF72` | accent, indicators, mood selection |
-| `--sage-deep` | `#5F7447` | primary buttons, selected labels |
-| `--sage-deeper` | `#4B5E38` | deep contrast |
-| `--sage-wash` | `#EDF1E3` | selected mood/soft action background |
-| `--sage-line` | `#CDD8B4` | accent borders |
-| `--warm` | `#C18A68` | small warm accents and highlights |
-| `--warm-wash` | `#F5E9DF` | gratitude/gentle warning surfaces |
-| `--danger` | `#B46455` | destructive actions |
-| `--danger-wash` | `#F7E9E5` | destructive soft background |
+| `--bg` | `#F7FBF4` | app background |
+| `--bg-deep` | `#EDF5E8` | secondary background |
+| `--card` | `#FFFFFF` | cards and sheets |
+| `--card-soft` | `#FBFDFA` | inputs and quiet surfaces |
+| `--ink` | `#1B2418` | primary text |
+| `--ink-soft` | `#4A5544` | secondary text |
+| `--muted` | `#6D7967` | captions, metadata |
+| `--faint` | `#9AA694` | placeholders, low emphasis |
+| `--sage` | `#5C9E48` | accent, indicators, mood selection |
+| `--sage-deep` | `#36702D` | primary buttons, selected labels |
+| `--sage-deeper` | `#275623` | deep contrast |
+| `--sage-wash` | `#EAF5E2` | selected mood/soft action background |
+| `--sage-line` | `#CBE4BD` | accent borders |
+| `--warm` | `#D08A64` | small warm accents and highlights |
+| `--warm-wash` | `#FDF0E7` | gratitude/gentle warning surfaces |
+| `--danger` | `#C25548` | destructive actions |
+| `--danger-wash` | `#FDEEEA` | destructive soft background |
+| `--sky` / `--sky-deep` | `#4E9FDD` / `#2F78B5` | calm data accent, breathing circle |
+| `--sun` / `--sun-deep` | `#F2B630` / `#A4760C` | “today” chip, neutral mood, energy data |
+| `--coral` | `#E8776A` | difficult-mood data, warm highlights |
+| `--violet` | `#9B7BC4` | occasional illustration accent |
 
 Rules:
 
-- Green is an accent, not a flood fill. White/warm paper dominates.
-- Do not use a different bright colour for each mood.
-- Avoid pure black, pure white and saturated primary colours.
-- Cards are warm off-white, never flat grey.
+- White surfaces and near-black text carry the page; colour lives in data, icons and small moments of care.
+- The five secondary accents (sage, sky, sun, coral, violet) may rotate across chart bars and stat values, but a single mood icon never changes colour.
+- Backgrounds stay near-white with a faint sage tint; avoid beige washes and muddy mid-greys.
+- Cards are pure white with a fine border or soft shadow, never flat grey.
 - Selection is indicated by tint + border + icon/text weight, not colour alone.
 
 ## 3. Typography
@@ -82,8 +86,8 @@ Use for controls, metadata, body support text, labels and settings.
 - Hero display: 42–56 rpx depending on screen/section.
 - Entry titles: 31–33 rpx at rest; 56 rpx on detail.
 - Body copy: 29–30 rpx with 1.8–1.95 line-height.
-- Support text: 18–24 rpx.
-- Metadata can go to 15–19 rpx but must remain readable.
+- Support text: 20–26 rpx.
+- Metadata: 18–22 rpx; nothing in running UI is smaller than 18 rpx.
 - Letter spacing is tight on display text, open on overlines/eyebrows.
 
 ### Japanese and Chinese
@@ -219,7 +223,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 - Segmented week/month toggle.
 - Four-stat strip.
 - Activity bar chart with quiet green bars.
-- Mood “weather” bars with sage/neutral/warm colours only.
+- Mood “weather” bars: sage for uplift, sun for steady, coral for difficult.
 - Recap in a pale sage quote card.
 - On this day, themes, favourites, year card.
 - No judgemental language or diagnoses.
@@ -234,7 +238,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 
 ## 6.10 Color themes
 
-Profile includes a five-swatch Color Theme card. Each swatch previews the theme background, primary accent and secondary warm accent; selected state uses a deep accent border, tinted row and check icon. The five palettes are Sage (default), Clay, Tide, Lilac and Honey. Theme changes update page canvas, cards, accent icons, active mood art, tab-bar active icon, and native slider/switch colours. Brand illustrations and the fold mark remain fixed brand elements.
+Profile includes a five-swatch Color Theme card. Each swatch previews the theme background, primary accent and secondary warm accent; selected state uses a deep accent border, tinted row and check icon. The five palettes are Sage (default), Clay, Tide, Lilac and Honey, all set on white surfaces with bright, health-forward accents. Theme changes update page canvas, cards, accent icons, active mood art, tab-bar active icon, and native slider/switch colours. Brand illustrations and the fold mark remain fixed brand elements.
 
 Keep the theme selector in Profile; do not add a second settings source. Selection applies immediately with a light haptic and localized confirmation toast.
 
@@ -280,7 +284,7 @@ Default copy: “Congrats on finishing another diary entry!” with “Every ent
 - Tab items have `aria-role="tab"` and selected state.
 - Mood cards have label, role and checked state.
 - Calendar cells include date, today and entry-count descriptions where feasible.
-- Minimum text sizes kept around 17 rpx only for secondary metadata.
+- Minimum running text size is 18 rpx; tab labels are 24 rpx.
 - Selected state is not conveyed by colour alone (border/background/check/dot/label weight).
 - Native `switch`, `slider` and `picker` controls are used where appropriate.
 - Audio player exposes play/pause labels and seek slider.

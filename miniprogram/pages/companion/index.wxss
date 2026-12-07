@@ -74,7 +74,7 @@ page {
 .safety-badge {
   display: block;
   color: #67794f;
-  font-size: 17rpx;
+  font-size: 19rpx;
   font-weight: 600;
 }
 
@@ -82,7 +82,7 @@ page {
   display: block;
   margin-top: 2rpx;
   color: #8f9983;
-  font-size: 16rpx;
+  font-size: 18rpx;
   line-height: 1.5;
 }
 
@@ -196,7 +196,7 @@ page {
 
 .typing-label {
   color: #a2a699;
-  font-size: 16rpx;
+  font-size: 18rpx;
 }
 
 .composer {
@@ -226,7 +226,7 @@ page {
   border-radius: 999rpx;
   background: var(--sage-wash);
   color: #72845f;
-  font-size: 18rpx;
+  font-size: 20rpx;
   white-space: nowrap;
 }
 

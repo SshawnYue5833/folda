@@ -18,17 +18,17 @@ const PNG_MOOD = { compressionLevel: 9, palette: true, quality: 90, colours: 64,
 const PNG_IMAGE = { compressionLevel: 9, palette: true, quality: 90, colours: 128, effort: 10 };
 
 const COLORS = {
-  dark: '#445044',
-  sage: '#5F7447',
-  deep: '#4B5E38',
+  dark: '#263024',
+  sage: '#36702D',
+  deep: '#275623',
   cream: '#FFFDF9',
-  muted: '#8E9384',
-  danger: '#B46455',
-  warm: '#C18A68',
-  clay: '#965C42',
-  tide: '#4E7370',
-  lilac: '#725C82',
-  honey: '#96733A',
+  muted: '#7C8876',
+  danger: '#C25548',
+  warm: '#D08A64',
+  clay: '#A85638',
+  tide: '#2E6F6C',
+  lilac: '#6A54A3',
+  honey: '#8A6410',
 };
 
 const iconPaths = {
@@ -130,14 +130,14 @@ const moods = {
 
 async function generateMoods() {
   const activeColors = {
-    sage: '#4E6638',
-    clay: '#84503A',
-    tide: '#3F6562',
-    lilac: '#685177',
-    honey: '#86642F',
+    sage: '#36702D',
+    clay: '#A85638',
+    tide: '#2E6F6C',
+    lilac: '#6A54A3',
+    honey: '#8A6410',
   };
   for (const [mood, paths] of Object.entries(moods)) {
-    const inactive = '#4E5A4C';
+    const inactive = '#4A5544';
     const inactiveSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 36 36"><g fill="none" stroke="${inactive}" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">${paths.replaceAll('__C__', inactive)}</g></svg>`;
     await sharp(Buffer.from(inactiveSvg)).png(PNG_MOOD).toFile(join(moodsDir, `${mood}-inactive.png`));
     for (const [theme, color] of Object.entries(activeColors)) {
@@ -373,8 +373,8 @@ async function generateDemoPhotos() {
 
 async function generateIllustrations() {
   const logo = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9bc83"/><stop offset="1" stop-color="#5f7447"/></linearGradient></defs>
-    <rect width="512" height="512" rx="130" fill="#f7f3ec"/>
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ed36f"/><stop offset="1" stop-color="#36702d"/></linearGradient></defs>
+    <rect width="512" height="512" rx="130" fill="#f7fbf4"/>
     <path d="M146 120c82-2 154 22 200 82 36 48 40 117 14 174-62 20-134 4-184-46-54-54-64-134-30-210z" fill="url(#g)"/>
     <path d="M164 352c50-101 109-155 178-183" stroke="#f8f4e9" stroke-width="22" stroke-linecap="round" fill="none"/>
     <path d="M231 120c-3 64 9 117 36 157" stroke="#f8f4e9" stroke-width="13" stroke-linecap="round" fill="none" opacity=".45"/>
@@ -392,17 +392,19 @@ async function generateIllustrations() {
   await sharp(Buffer.from(avatar)).resize(300, 300).png(PNG_IMAGE).toFile(join(imagesDir, 'avatar.png'));
 
   const empty = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="680" viewBox="0 0 900 680">
-    <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbf7ef"/><stop offset="1" stop-color="#f4efe5"/></linearGradient><radialGradient id="h"><stop stop-color="#f1d8b8" stop-opacity=".7"/><stop offset="1" stop-color="#f1d8b8" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="450" cy="330" r="275" fill="url(#h)"/>
-    <path d="M254 238c92-34 151-22 196 14 45-36 104-48 196-14v274c-92-34-151-22-196 14-45-36-104-48-196-14V238z" fill="#fffdf8" stroke="#566b48" stroke-width="9" stroke-linejoin="round"/>
-    <path d="M450 252v274" stroke="#566b48" stroke-width="7" stroke-linecap="round"/>
-    <path d="M299 302c49-11 89-5 119 14M299 360c49-11 89-5 119 14M299 418c41-9 76-4 103 10" stroke="#a8b295" stroke-width="7" stroke-linecap="round"/>
-    <path d="M600 302c-49-11-89-5-119 14M600 360c-49-11-89-5-119 14" stroke="#a8b295" stroke-width="7" stroke-linecap="round"/>
-    <path d="M450 206c22-68 78-104 150-98-11 68-63 111-137 113" fill="#a9bc83" stroke="#566b48" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M457 222c29-37 58-61 94-82" stroke="#566b48" stroke-width="6" stroke-linecap="round" fill="none"/>
-    <path d="M225 172c20-16 40-22 61-19M674 151c22 1 42 10 58 27" stroke="#c18a68" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="183" cy="180" r="7" fill="#c18a68"/><circle cx="717" cy="184" r="6" fill="#9baf72"/><circle cx="651" cy="92" r="4" fill="#c18a68"/>
-    <path d="M208 553c122 25 362 25 484 0" stroke="#d4c8b6" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+    <defs><radialGradient id="h"><stop stop-color="#ffe7ad" stop-opacity=".6"/><stop offset=".62" stop-color="#d9eefb" stop-opacity=".38"/><stop offset="1" stop-color="#eaf6e2" stop-opacity="0"/></radialGradient><linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#3f8236"/><stop offset="1" stop-color="#a6df75"/></linearGradient></defs>
+    <circle cx="450" cy="330" r="288" fill="url(#h)"/>
+    <path d="M254 238c92-34 151-22 196 14 45-36 104-48 196-14v274c-92-34-151-22-196 14-45-36-104-48-196-14V238z" fill="#ffffff" stroke="#2f6a2a" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M450 252v274" stroke="#2f6a2a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M470 252h46v106l-23-17-23 17z" fill="#4e9fdd" stroke="#2f6a2a" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M299 302c49-11 89-5 119 14M299 360c49-11 89-5 119 14M299 418c41-9 76-4 103 10" stroke="#9cc98b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M600 302c-49-11-89-5-119 14M600 360c-49-11-89-5-119 14" stroke="#9cc98b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M450 206c22-68 78-104 150-98-11 68-63 111-137 113" fill="url(#leaf)" stroke="#2f6a2a" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M457 222c29-37 58-61 94-82" stroke="#2f6a2a" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M225 172c20-16 40-22 61-19M674 151c22 1 42 10 58 27" stroke="#e8776a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M623 96l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#f2b630"/>
+    <circle cx="183" cy="180" r="8" fill="#f2b630"/><circle cx="717" cy="184" r="7" fill="#4e9fdd"/><circle cx="651" cy="92" r="5" fill="#e8776a"/><circle cx="243" cy="118" r="4" fill="#9b7bc4"/>
+    <path d="M208 553c122 25 362 25 484 0" stroke="#cfe0c8" stroke-width="8" stroke-linecap="round" opacity=".85"/>
   </svg>`;
   await sharp(Buffer.from(empty)).resize(640, 484).png(PNG_IMAGE).toFile(join(imagesDir, 'empty-diary.png'));
 

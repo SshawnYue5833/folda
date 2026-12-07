@@ -52,7 +52,7 @@
   display: block;
   margin-top: 2rpx;
   color: #a0a497;
-  font-size: 17rpx;
+  font-size: 19rpx;
   line-height: 1.5;
 }
 
@@ -140,7 +140,7 @@
   margin-top: 8rpx;
   padding: 0 8rpx;
   color: var(--faint);
-  font-size: 17rpx;
+  font-size: 19rpx;
   line-height: 1.5;
 }
 
@@ -214,7 +214,7 @@
   display: block;
   margin-top: 2rpx;
   color: #9da194;
-  font-size: 17rpx;
+  font-size: 19rpx;
   line-height: 1.45;
 }
 
@@ -225,7 +225,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   color: #8f9b7f;
-  font-size: 19rpx;
+  font-size: 21rpx;
 }
 
 .row-chevron {
@@ -257,7 +257,7 @@
 .demo-hint text {
   flex: 1;
   color: var(--faint);
-  font-size: 16rpx;
+  font-size: 18rpx;
   line-height: 1.5;
 }
 
@@ -281,7 +281,7 @@
 .local-note-card text {
   flex: 1;
   color: #85907a;
-  font-size: 18rpx;
+  font-size: 20rpx;
   line-height: 1.6;
 }
 
@@ -317,7 +317,7 @@
   display: block;
   margin-top: 1rpx;
   color: #9a9e92;
-  font-size: 17rpx;
+  font-size: 19rpx;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -326,5 +326,5 @@
 .about-version {
   flex-shrink: 0;
   color: #a4a79b;
-  font-size: 16rpx;
+  font-size: 18rpx;
 }

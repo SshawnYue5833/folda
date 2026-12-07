@@ -48,7 +48,7 @@
 }
 
 .mood-card--compact .mood-label {
-  font-size: 19rpx;
+  font-size: 21rpx;
 }
 
 .mood-card--selected .mood-label {

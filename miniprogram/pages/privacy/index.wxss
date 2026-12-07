@@ -37,7 +37,7 @@
   border-radius: 8rpx;
   background: var(--sage-wash);
   color: #6b7f56;
-  font-size: 16rpx;
+  font-size: 18rpx;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
@@ -106,7 +106,7 @@
   display: block;
   margin-top: 1rpx;
   color: #96a087;
-  font-size: 17rpx;
+  font-size: 19rpx;
 }
 
 .media-notice-chevron {
@@ -170,7 +170,7 @@
   display: block;
   margin-top: 5rpx;
   color: #8b9184;
-  font-size: 20rpx;
+  font-size: 22rpx;
   line-height: 1.72;
 }
 
@@ -198,7 +198,7 @@
 .footer-note {
   max-width: 550rpx;
   color: var(--faint);
-  font-size: 17rpx;
+  font-size: 19rpx;
   line-height: 1.6;
   text-align: center;
 }

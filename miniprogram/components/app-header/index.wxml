@@ -11,10 +11,6 @@
       >
         <image class="back-icon" src="/assets/icons/back-dark.png" mode="aspectFit" />
       </view>
-      <view wx:elif="{{brand}}" class="brand">
-        <image class="brand-mark" src="/assets/images/logo-mark-small.png" mode="aspectFit" />
-        <text class="brand-word display">Folda</text>
-      </view>
     </view>
 
     <view class="title-slot">

@@ -16,7 +16,7 @@
 
 .hero-title {
   display: block;
-  font-size: 56rpx;
+  font-size: 59rpx;
   line-height: 1.15;
   font-weight: 500;
   color: var(--ink);
@@ -27,7 +27,7 @@
   display: block;
   margin-top: 10rpx;
   color: var(--muted);
-  font-size: 25rpx;
+  font-size: 28rpx;
   line-height: 1.55;
 }
 
@@ -54,7 +54,7 @@
 
 .card-title {
   display: block;
-  font-size: 36rpx;
+  font-size: 39rpx;
   font-weight: 600;
   line-height: 1.3;
   color: var(--ink);
@@ -64,14 +64,14 @@
   display: block;
   margin-top: 5rpx;
   color: var(--muted);
-  font-size: 22rpx;
+  font-size: 25rpx;
   line-height: 1.55;
 }
 
 .week-count {
   flex-shrink: 0;
   color: var(--sage-deep);
-  font-size: 21rpx;
+  font-size: 24rpx;
   font-weight: 500;
   padding-top: 5rpx;
 }
@@ -91,13 +91,13 @@
 
 .field-label {
   color: var(--muted);
-  font-size: 22rpx;
+  font-size: 25rpx;
   font-weight: 500;
 }
 
 .intensity-value {
   color: var(--sage-deep);
-  font-size: 22rpx;
+  font-size: 25rpx;
   font-weight: 600;
 }
 
@@ -127,7 +127,7 @@
   border-radius: 16rpx;
   background: var(--surface);
   color: var(--ink-soft);
-  font-size: 23rpx;
+  font-size: 26rpx;
 }
 
 .input-ph {
@@ -144,7 +144,7 @@
   border-radius: 999rpx;
   background: var(--sage-deep);
   color: var(--on-accent);
-  font-size: 24rpx;
+  font-size: 27rpx;
   font-weight: 600;
   box-shadow: 0 9rpx 22rpx rgba(var(--sage-deep-rgb), 0.18);
 }
@@ -173,13 +173,13 @@
 
 .distribution-label {
   color: #788087;
-  font-size: 22rpx;
+  font-size: 25rpx;
   font-weight: 500;
 }
 
 .distribution-period {
   color: var(--faint);
-  font-size: 20rpx;
+  font-size: 23rpx;
 }
 
 .distribution-list {
@@ -205,7 +205,7 @@
 
 .distribution-name {
   color: #5c666f;
-  font-size: 22rpx;
+  font-size: 25rpx;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -247,7 +247,7 @@
   flex-shrink: 0;
   text-align: right;
   color: var(--muted);
-  font-size: 20rpx;
+  font-size: 23rpx;
   font-variant-numeric: tabular-nums;
 }
 
@@ -261,7 +261,7 @@
   border-radius: 16rpx;
   background: var(--surface);
   color: var(--muted);
-  font-size: 22rpx;
+  font-size: 25rpx;
   line-height: 1.55;
 }
 
@@ -305,7 +305,7 @@
 
 .reflection-label {
   color: #5a6c7c;
-  font-size: 21rpx;
+  font-size: 24rpx;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
@@ -333,7 +333,7 @@
   display: block;
   margin-top: 16rpx;
   color: var(--ink);
-  font-size: 34rpx;
+  font-size: 37rpx;
   line-height: 1.55;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -346,7 +346,7 @@
   align-items: center;
   gap: 4rpx;
   color: #4e6376;
-  font-size: 21rpx;
+  font-size: 24rpx;
   font-weight: 600;
 }
 
@@ -378,14 +378,14 @@
   display: block;
   margin-top: 8rpx;
   color: #a78f7c;
-  font-size: 21rpx;
+  font-size: 24rpx;
 }
 
 .gratitude-prompt {
   display: block;
   margin-top: 12rpx;
   color: #705c4b;
-  font-size: 29rpx;
+  font-size: 32rpx;
   line-height: 1.55;
   font-weight: 500;
 }
@@ -469,13 +469,13 @@
 
 .breathing-phase {
   color: var(--sky-deep);
-  font-size: 23rpx;
+  font-size: 26rpx;
   font-weight: 600;
 }
 
 .breathing-countdown {
   color: #50677c;
-  font-size: 48rpx;
+  font-size: 51rpx;
   line-height: 1.2;
   font-weight: 300;
   font-variant-numeric: tabular-nums;
@@ -487,7 +487,7 @@
 
 .breathing-cycles {
   color: #7f90a0;
-  font-size: 20rpx;
+  font-size: 23rpx;
 }
 
 .breathing-hint {
@@ -495,7 +495,7 @@
   max-width: 500rpx;
   margin: 3rpx auto 0;
   color: var(--faint);
-  font-size: 20rpx;
+  font-size: 23rpx;
   line-height: 1.55;
 }
 
@@ -508,7 +508,7 @@
   justify-content: center;
   background: var(--sage-wash);
   color: var(--sage-deep);
-  font-size: 23rpx;
+  font-size: 26rpx;
   font-weight: 600;
 }
 
@@ -558,7 +558,7 @@
 .companion-title {
   display: block;
   color: #3a4652;
-  font-size: 27rpx;
+  font-size: 30rpx;
   font-weight: 600;
 }
 
@@ -566,7 +566,7 @@
   display: block;
   margin-top: 2rpx;
   color: #838c95;
-  font-size: 20rpx;
+  font-size: 23rpx;
   line-height: 1.45;
 }
 
@@ -580,7 +580,7 @@
   border-radius: 999rpx;
   background: var(--sage-deep);
   color: var(--on-accent);
-  font-size: 20rpx;
+  font-size: 23rpx;
   font-weight: 500;
 }
 
@@ -649,14 +649,14 @@
 
 .history-mood {
   color: var(--ink-soft);
-  font-size: 23rpx;
+  font-size: 26rpx;
   font-weight: 600;
 }
 
 .history-date {
   flex-shrink: 0;
   color: var(--faint);
-  font-size: 19rpx;
+  font-size: 22rpx;
 }
 
 .history-intensity {
@@ -680,14 +680,14 @@
 .history-source {
   margin-left: 8rpx;
   color: #a5907f;
-  font-size: 18rpx;
+  font-size: 21rpx;
 }
 
 .history-note {
   display: block;
   margin-top: 3rpx;
   color: #888e94;
-  font-size: 20rpx;
+  font-size: 23rpx;
   line-height: 1.5;
   overflow: hidden;
   white-space: nowrap;
@@ -703,7 +703,7 @@
 .history-empty {
   padding: 24rpx 4rpx;
   color: var(--muted);
-  font-size: 21rpx;
+  font-size: 24rpx;
 }
 
 .wellbeing-disclaimer {
@@ -724,7 +724,7 @@
 .wellbeing-disclaimer text {
   flex: 1;
   color: var(--faint);
-  font-size: 19rpx;
+  font-size: 22rpx;
   line-height: 1.6;
 }
 
@@ -769,7 +769,7 @@
 
 .mood-edit-title {
   flex: 1;
-  font-size: 32rpx;
+  font-size: 35rpx;
   font-weight: 600;
   color: var(--ink);
 }
@@ -816,7 +816,7 @@
   border-radius: 999rpx;
   color: var(--danger-deep);
   background: var(--danger-wash);
-  font-size: 21rpx;
+  font-size: 24rpx;
 }
 
 .mood-delete--hover {
@@ -837,7 +837,7 @@
   border-radius: 999rpx;
   background: var(--sage-deep);
   color: var(--on-accent);
-  font-size: 23rpx;
+  font-size: 26rpx;
   font-weight: 600;
 }
 

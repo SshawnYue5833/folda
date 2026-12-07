@@ -394,8 +394,8 @@ async function generateIllustrations() {
   const empty = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="680" viewBox="0 0 900 680">
     <defs><radialGradient id="h"><stop stop-color="#ffe47a" stop-opacity=".62"/><stop offset=".62" stop-color="#ffe3ec" stop-opacity=".4"/><stop offset="1" stop-color="#e3f7ef" stop-opacity="0"/></radialGradient><linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#7ed0b5"/><stop offset="1" stop-color="#c9f2e3"/></linearGradient></defs>
     <circle cx="450" cy="330" r="288" fill="url(#h)"/>
-    <path d="M254 238c92-34 151-22 196 14 45-36 104-48 196-14v274c-92-34-151-22-196 14-45-36-104-48-196-14V238z" fill="#ffffff" stroke="#171717" stroke-width="9" stroke-linejoin="round"/>
-    <path d="M450 252v274" stroke="#171717" stroke-width="7" stroke-linecap="round"/>
+    <path d="M254 238c92-34 151-22 196 14 45-36 104-48 196-14v274c-92-34-151-22-196 14-45-36-104-48-196-14V238z" fill="#fff3b0" stroke="#171717" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M450 252v274" stroke="#171717" stroke-width="8" stroke-linecap="round"/>
     <path d="M470 252h46v106l-23-17-23 17z" fill="#ff8fa8" stroke="#171717" stroke-width="6" stroke-linejoin="round"/>
     <path d="M299 302c49-11 89-5 119 14M299 360c49-11 89-5 119 14M299 418c41-9 76-4 103 10" stroke="#c4c4c4" stroke-width="7" stroke-linecap="round"/>
     <path d="M600 302c-49-11-89-5-119 14M600 360c-49-11-89-5-119 14" stroke="#c4c4c4" stroke-width="7" stroke-linecap="round"/>

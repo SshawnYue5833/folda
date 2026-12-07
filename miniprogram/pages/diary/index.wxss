@@ -433,7 +433,7 @@
 .day-count {
   display: block;
   margin-top: 5rpx;
-  color: var(--muted);
+  color: var(--ink-soft);
   font-size: 22rpx;
 }
 
@@ -745,7 +745,7 @@
 
 .empty-wrap {
   margin-top: 4rpx;
-  background: var(--card);
+  background: var(--sky-wash);
   border-radius: 20rpx;
   border: 2rpx solid var(--ink);
   box-shadow: 7rpx 7rpx 0 rgba(var(--ink-rgb), 0.14);

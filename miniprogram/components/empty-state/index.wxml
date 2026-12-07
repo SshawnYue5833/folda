@@ -4,6 +4,6 @@
   <text class="empty-body">{{body}}</text>
   <view wx:if="{{actionLabel}}" class="empty-action" bindtap="onAction" hover-class="empty-action--hover" aria-role="button">
     <text>{{actionLabel}}</text>
-    <image class="empty-arrow" src="/assets/icons/arrow-right-cream.png" mode="aspectFit" />
+    <image class="empty-arrow" src="/assets/icons/arrow-right-dark.png" mode="aspectFit" />
   </view>
 </view>

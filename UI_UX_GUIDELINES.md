@@ -124,27 +124,26 @@ Use for controls, metadata, body support text, labels and settings.
 
 ### Mood illustration style — mandatory
 
-Reference direction: **hand-drawn weather doodles** with soft pastel watercolor fills, ink outlines and simple faces.
+Reference direction: **flat colored feeling faces** with black ink features, matching the supplied emoji sheet.
 
 Mapping:
 
-- Happy → sunny sun
-- Excited → rainbow
-- Calm → partly cloudy
-- Grateful → umbrella
-- Neutral → cloud
-- Tired → crescent moon
-- Anxious → fog
-- Sad → rain
-- Frustrated → thunderstorm
+- Happy → yellow smile
+- Excited → green tongue-out
+- Calm → blue closed-eyes smile
+- Grateful → pink soft surprised face
+- Neutral → muted mauve flat face
+- Tired → lavender sleepy face
+- Anxious → purple worried face
+- Sad → grey-blue tearful face
+- Frustrated → orange flat frustrated face
 
 Rules:
 
-- No emoji glyphs; use the generated weather illustrations in `assets/weather/`.
-- Consistent 160 px source canvas, rendered at 26–50 rpx depending on context.
-- Full-color pastel fills with a warm ink outline; faces stay simple enough to read at 26 rpx.
-- One coherent weather family. A given mood always uses the same weather illustration and colour.
-- Selected state uses the highlighter tile/border; unselected moods remain full-color weather doodles.
+- No emoji glyphs; use the generated feeling faces in `assets/feelings/`.
+- Consistent 160 px canvas with a black outline, flat pastel fill and simple features.
+- One coherent feeling-face family; a mood always uses the same face and color.
+- Selected state uses the highlighter tile/border; unselected faces remain full-color.
 
 ## 11. Do / don't
 
@@ -152,7 +151,7 @@ Rules:
 
 - Use warm paper backgrounds and generous whitespace.
 - Let photographs carry emotional weight.
-- Keep the weather mood illustrations one bold family.
+- Keep the feeling-face mood illustrations one bold family.
 - Animate softly and briefly.
 - Make local-only privacy visible in context.
 - Keep destructive actions confirmed.
@@ -177,7 +176,7 @@ Rules:
 - [x] Custom brand header and tab bar.
 - [x] Calendar week/month states synchronized.
 - [x] Diary timeline and media cards.
-- [x] Nine custom weather mood illustrations with no emoji.
+- [x] Nine custom feeling-face mood illustrations with no emoji glyphs.
 - [x] Warm, consistent palette across all screens.
 - [x] Chinese and Japanese layouts visually inspected.
 - [x] Modal layer above tab bar.

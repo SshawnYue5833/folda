@@ -158,7 +158,9 @@
       >
         <view class="time-column">
           <text class="entry-time">{{item.timeLabel}}</text>
-          <view class="timeline-dot"></view>
+        </view>
+        <view class="timeline-axis">
+          <view class="timeline-node"></view>
         </view>
 
         <view
@@ -173,7 +175,7 @@
             <view class="entry-mood-row">
               <view wx:if="{{item.mood}}" class="mood-sticker mood-sticker--{{item.mood}}">
                 <view class="mood-sticker-art">
-                  <mood-icon mood="{{item.mood}}" size="84rpx" />
+                  <mood-icon mood="{{item.mood}}" size="40rpx" />
                 </view>
                 <text class="mood-sticker-label">{{item.moodLabel}}</text>
               </view>

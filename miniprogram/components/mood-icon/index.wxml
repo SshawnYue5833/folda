@@ -1,6 +1,6 @@
 <image
   class="mood-icon"
-  src="/assets/weather/{{mood}}.png"
+  src="/assets/feelings/{{mood}}.png"
   mode="aspectFit"
   style="width: {{size}}; height: {{size}};"
 />

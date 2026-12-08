@@ -48,6 +48,7 @@ Rules:
 - Yellow, pink, mint and lavender rotate across chart bars and stat values; a single mood icon never changes colour.
 - Backgrounds are warm paper white with a soft highlighter glow; avoid muddy mid-greys.
 - Cards are pure white with a 2 rpx ink border and a hard offset marker shadow, never flat grey.
+- Section headers inside cards are highlighter-yellow pills with a 2 rpx ink outline; center them unless the card has a right-side count or action.
 - Selection is indicated by tint + border + icon/text weight, not colour alone.
 
 ## 3. Typography

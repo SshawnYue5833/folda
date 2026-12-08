@@ -194,6 +194,44 @@ textarea {
   box-shadow: 6rpx 6rpx 0 rgba(var(--ink-rgb), 0.14);
 }
 
+/* Marker-pill section headers inside cards. */
+.page .card-head {
+  text-align: center;
+  margin-bottom: 22rpx;
+}
+
+.page .card-title,
+.page .theme-card-title {
+  display: inline-block;
+  padding: 4rpx 22rpx;
+  background: var(--sun);
+  border: 2rpx solid var(--ink);
+  border-radius: 999rpx;
+  font-weight: 800;
+}
+
+.page .card-subtitle {
+  text-align: center;
+  margin-top: 10rpx;
+}
+
+.page .theme-card-subtitle {
+  text-align: left;
+  margin-top: 10rpx;
+}
+
+.page .card-head--row {
+  text-align: left;
+}
+
+.page .card-head--row .card-title {
+  display: inline-block;
+}
+
+.page .card-head--row .card-subtitle {
+  text-align: left;
+}
+
 .muted {
   color: var(--muted);
 }

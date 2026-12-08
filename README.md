@@ -13,7 +13,7 @@ Folda is a native WeChat Mini Program built with TypeScript, WXML, and WXSS. It 
 - Persistent local media copied out of temporary paths into `wx.env.USER_DATA_PATH`.
 - Five persisted color themes selectable from Profile, with themed navigation, icons, moods and native controls.
 - A celebratory video moment when a new diary entry is saved.
-- A custom, bold line-art mood icon family — no emoji.
+- A custom weather-doodle mood family — no emoji.
 - Fully translated interface in **简体中文 → English → 日本語** order.
 - Manual-only mock AI insights, with the original text preserved and edits marked as outdated.
 - Mood check-ins, breathing exercise, reflections, a local mock companion, and deterministic insights.

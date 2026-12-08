@@ -171,9 +171,11 @@
         >
           <view class="entry-card-top">
             <view class="entry-mood-row">
-              <view wx:if="{{item.mood}}" class="mood-chip">
-                <mood-icon mood="{{item.mood}}" size="29rpx" />
-                <text class="mood-chip-label">{{item.moodLabel}}</text>
+              <view wx:if="{{item.mood}}" class="mood-sticker mood-sticker--{{item.mood}}">
+                <view class="mood-sticker-art">
+                  <mood-icon mood="{{item.mood}}" size="84rpx" />
+                </view>
+                <text class="mood-sticker-label">{{item.moodLabel}}</text>
               </view>
             </view>
             <view

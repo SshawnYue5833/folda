@@ -229,7 +229,7 @@ A prominent floating **New Entry** action is available on Diary. Stack screens i
 - [x] Create/edit/detail/delete multiple entries per day.
 - [x] Photos, videos, voice, handwriting local persistence architecture.
 - [x] No media upload or cloud storage code.
-- [x] Nine custom black line-art mood icons and a highlighter-yellow selected state.
+- [x] Nine custom weather-doodle mood illustrations and a highlighter-yellow selected state.
 - [x] Chinese/English/Japanese complete catalogs with required order.
 - [x] Language detection, fallback, manual selection, restart persistence.
 - [x] Manual AI insights; original text preserved; stale-state handling.

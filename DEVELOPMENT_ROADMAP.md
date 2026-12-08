@@ -39,7 +39,7 @@ Status reflects the implementation and verification completed in this workspace 
 - Daily timeline with entry cards, media previews, mood and favourites.
 - Create/edit/detail flows for multiple entries per day.
 - Draft autosave with restore.
-- Nine custom line-art mood icons, 3 × 3 selector, highlighter selected treatment.
+- Nine custom weather-doodle mood illustrations, 3 × 3 selector, highlighter selected treatment.
 - Autosave and local persistence verified.
 
 ## Phase 3 — Multimedia

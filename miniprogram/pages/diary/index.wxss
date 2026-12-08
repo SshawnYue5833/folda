@@ -943,3 +943,56 @@
   --tape-radius: 4rpx 4rpx 8rpx 8rpx;
   --tape-shadow: 0 2rpx 5rpx rgba(30, 30, 30, 0.2), inset 0 6rpx 0 rgba(255, 255, 255, 0.7);
 }
+
+/* Doodle mood sticker for entries. */
+.mood-sticker {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5rpx;
+  transform: rotate(-2deg);
+}
+
+.mood-sticker-art {
+  position: relative;
+  width: 92rpx;
+  height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mood-sticker-art::after {
+  content: "";
+  position: absolute;
+  top: -2rpx;
+  right: -4rpx;
+  width: 9rpx;
+  height: 9rpx;
+  background: var(--sun);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2rpx rgba(255, 255, 255, 0.6);
+}
+
+.mood-sticker-label {
+  color: var(--ink);
+  font-family: "Marker Felt", "Comic Sans MS", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Kaiti SC", "STKaiti", "KaiTi", "Yuanti SC", cursive, sans-serif;
+  font-size: 21rpx;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.mood-sticker--happy { --mood-bg: #ffe38a; }
+.mood-sticker--excited { --mood-bg: #ffc9a3; }
+.mood-sticker--calm { --mood-bg: #c9e6f0; }
+.mood-sticker--grateful { --mood-bg: #cdebcb; }
+.mood-sticker--neutral { --mood-bg: #f3ead0; }
+.mood-sticker--tired { --mood-bg: #dcd3f0; }
+.mood-sticker--anxious { --mood-bg: #d8dee3; }
+.mood-sticker--sad { --mood-bg: #c9d8ee; }
+.mood-sticker--frustrated { --mood-bg: #f6c7b8; }

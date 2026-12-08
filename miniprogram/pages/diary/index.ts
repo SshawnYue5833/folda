@@ -17,6 +17,7 @@ import {
   todayKey,
 } from '../../utils/dates';
 import { excerpt } from '../../utils/text';
+import { assignStickyStyles } from '../../utils/sticky';
 import { openEditor, openEntry, openSearch } from '../../services/navigation';
 import { getPageThemeData, syncPageTheme } from '../../theme/index';
 
@@ -51,6 +52,7 @@ interface EntryCard {
   previews: PreviewTile[];
   moreCount: number;
   mediaChips: Array<{ type: string; icon: string; label: string }>;
+  sticky: number;
 }
 
 interface DiaryUi {
@@ -193,6 +195,10 @@ Page({
     );
 
     const entries = container.journal.listByDate(selectedDate).map((entry) => this.toCard(entry, locale));
+    const stickyStyles = assignStickyStyles(entries.map((entry) => entry.id));
+    entries.forEach((entry, index) => {
+      entry.sticky = stickyStyles[index];
+    });
     const monthLabel = formatMonthYear(selectedDate, locale);
     const entryCount = container.journal.listByDate(selectedDate).length;
     const viewMode = this.data.viewMode as 'week' | 'month';
@@ -262,6 +268,7 @@ Page({
       previews,
       moreCount: Math.max(0, entry.media.length - 3),
       mediaChips: chips,
+      sticky: 0,
     };
   },
 

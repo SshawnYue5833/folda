@@ -162,7 +162,7 @@
         </view>
 
         <view
-          class="entry-card pressable"
+          class="entry-card entry-card--sticky-{{item.sticky}} pressable"
           data-id="{{item.id}}"
           bindtap="onEntryTap"
           hover-class="entry-card--hover"

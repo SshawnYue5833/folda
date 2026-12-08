@@ -779,47 +779,66 @@
   height: 42rpx;
 }
 
-/* Sticky-note diary entries. */
+/* Sticky-note diary entries with per-entry random styles. */
 .page .entry-card {
+  --note-paper: #f7d774;
+  --tape-width: 148rpx;
+  --tape-height: 34rpx;
+  --tape-top: -14rpx;
+  --tape-rotate: -2deg;
+  --tape-color: #f8e7a8;
+  --tape-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 10rpx, transparent 10rpx 20rpx);
+  --tape-size: auto;
+  --tape-border: 0;
+  --tape-radius: 3rpx;
+  --tape-shadow: 0 2rpx 6rpx rgba(30, 30, 30, 0.1);
   position: relative;
   border: 0;
   border-image: none;
   border-radius: 12rpx 18rpx 10rpx 16rpx;
-  background: #fff0a3;
+  background: var(--note-paper);
   padding-top: 32rpx;
   overflow: visible;
   transform: rotate(-0.5deg);
-  box-shadow: 0 14rpx 26rpx rgba(30, 30, 30, 0.14), 0 3rpx 0 rgba(30, 30, 30, 0.06);
+  box-shadow: 6rpx 10rpx 20rpx rgba(30, 30, 30, 0.16);
 }
 
 .page .entry-card::before {
   content: "";
   position: absolute;
-  top: -10rpx;
+  top: var(--tape-top);
   left: 50%;
-  width: 112rpx;
-  height: 28rpx;
-  transform: translateX(-50%) rotate(-2deg);
-  background: rgba(255, 255, 255, 0.55);
-  border-left: 2rpx solid rgba(30, 30, 30, 0.06);
-  border-right: 2rpx solid rgba(30, 30, 30, 0.06);
-  box-shadow: 0 2rpx 6rpx rgba(30, 30, 30, 0.06);
+  width: var(--tape-width);
+  height: var(--tape-height);
+  transform: translateX(-50%) rotate(var(--tape-rotate));
+  background-color: var(--tape-color);
+  background-image: var(--tape-image);
+  background-size: var(--tape-size);
+  border: var(--tape-border);
+  border-radius: var(--tape-radius);
+  box-shadow: var(--tape-shadow);
+}
+
+.page .entry-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 38rpx;
+  height: 38rpx;
+  background: linear-gradient(225deg, transparent 48%, rgba(255, 255, 255, 0.85) 50%);
+  border-radius: 0 0 14rpx 0;
+  box-shadow: -4rpx -4rpx 8rpx rgba(30, 30, 30, 0.08);
+  pointer-events: none;
 }
 
 .page .timeline-row:nth-child(even) .entry-card {
   transform: rotate(0.6deg);
 }
 
-.page .timeline-row:nth-child(6n + 1) .entry-card { background: #ffd6e0; }
-.page .timeline-row:nth-child(6n + 2) .entry-card { background: #fff0a3; }
-.page .timeline-row:nth-child(6n + 3) .entry-card { background: #cdebcb; }
-.page .timeline-row:nth-child(6n + 4) .entry-card { background: #dccbff; }
-.page .timeline-row:nth-child(6n + 5) .entry-card { background: #ffd8b0; }
-.page .timeline-row:nth-child(6n + 6) .entry-card { background: #cde6ff; }
-
 .page .entry-card--hover {
   transform: rotate(-0.2deg) translateY(-2rpx);
-  box-shadow: 0 18rpx 32rpx rgba(30, 30, 30, 0.18), 0 3rpx 0 rgba(30, 30, 30, 0.08);
+  box-shadow: 0 12rpx 26rpx rgba(30, 30, 30, 0.2);
 }
 
 .page .timeline-row:nth-child(even) .entry-card--hover {
@@ -837,4 +856,90 @@
 
 .page .entry-card .favorite-btn--hover {
   background: rgba(255, 255, 255, 0.5);
+}
+
+/* Twelve paper + tape combinations. */
+.page .entry-card.entry-card--sticky-0 {
+  --note-paper: #f3b39b;
+  --tape-color: #f8e7a8;
+  --tape-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 10rpx, transparent 10rpx 20rpx);
+}
+
+.page .entry-card.entry-card--sticky-1 {
+  --note-paper: #b7dce8;
+  --tape-color: #f6d7d7;
+  --tape-image: radial-gradient(circle, rgba(255, 255, 255, 0.7) 2rpx, transparent 2rpx);
+  --tape-size: 12rpx 12rpx;
+}
+
+.page .entry-card.entry-card--sticky-2 {
+  --note-paper: #f7d774;
+  --tape-color: #c9e3ef;
+  --tape-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.5) 0 6rpx, transparent 6rpx 14rpx);
+}
+
+.page .entry-card.entry-card--sticky-3 {
+  --note-paper: #c5ddb6;
+  --tape-color: #d9ead0;
+  --tape-image: radial-gradient(circle, rgba(255, 255, 255, 0.65) 2rpx, transparent 2rpx);
+  --tape-size: 10rpx 10rpx;
+}
+
+.page .entry-card.entry-card--sticky-4 {
+  --note-paper: #d8c5dc;
+}
+
+.page .entry-card.entry-card--sticky-5 {
+  --note-paper: #f6d7d7;
+  --tape-color: #f6d7d7;
+  --tape-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 12rpx, transparent 12rpx 22rpx);
+}
+
+.page .entry-card.entry-card--sticky-6 {
+  --note-paper: #f1b27e;
+  --tape-color: #cfe3bd;
+  --tape-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.4) 0 6rpx, transparent 6rpx 14rpx);
+}
+
+.page .entry-card.entry-card--sticky-7 {
+  --note-paper: #b5d4e8;
+}
+
+.page .entry-card.entry-card--sticky-8 {
+  --note-paper: #f8e6a8;
+  --tape-color: #f8e7a8;
+  --tape-image: radial-gradient(circle, rgba(255, 255, 255, 0.7) 2rpx, transparent 2rpx);
+  --tape-size: 12rpx 12rpx;
+}
+
+.page .entry-card.entry-card--sticky-9 {
+  --note-paper: #f2c4a8;
+}
+
+.page .entry-card.entry-card--sticky-10 {
+  --note-paper: #a9d6ce;
+  --tape-color: #c9e3ef;
+  --tape-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 10rpx, transparent 10rpx 20rpx);
+}
+
+.page .entry-card.entry-card--sticky-11 {
+  --note-paper: #d9d2c3;
+  --tape-color: #f6d7d7;
+  --tape-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.5) 0 6rpx, transparent 6rpx 14rpx);
+}
+
+/* Clip-style styles. */
+.page .entry-card.entry-card--sticky-4,
+.page .entry-card.entry-card--sticky-7,
+.page .entry-card.entry-card--sticky-9 {
+  --tape-width: 30rpx;
+  --tape-height: 46rpx;
+  --tape-top: -22rpx;
+  --tape-rotate: 0deg;
+  --tape-color: #e8e8e8;
+  --tape-image: linear-gradient(180deg, #f5f5f5, #c7c7c7 55%, #ececec);
+  --tape-size: auto;
+  --tape-border: 2rpx solid #8f8f8f;
+  --tape-radius: 4rpx 4rpx 8rpx 8rpx;
+  --tape-shadow: 0 2rpx 5rpx rgba(30, 30, 30, 0.2), inset 0 6rpx 0 rgba(255, 255, 255, 0.7);
 }

@@ -15,4 +15,9 @@ if (date) {
   await sleep(1200);
 }
 await mp.screenshot({ path: 'e2e-shots/diary-sticky.png' });
+await mp.evaluate(function () {
+  wx.pageScrollTo({ scrollTop: 320, duration: 0 });
+});
+await new Promise((resolve) => setTimeout(resolve, 600));
+await mp.screenshot({ path: 'e2e-shots/diary-sticky-two.png' });
 mp.disconnect();

@@ -180,6 +180,7 @@ Source SVG is authored in `scripts/generate-assets.mjs`; PNGs live in `miniprogr
 
 - Left time column with a thin timeline/leaf dot.
 - Card contains mood, title, excerpt, media strip, favourite.
+- Diary entry cards are pastel sticky notes (pink, yellow, mint, lilac, peach, sky) with a slight rotation, a translucent tape strip and a soft shadow; titles stay marker, excerpts stay clean sans.
 - Media preview capped at three tiles; remainder is a `+N` badge.
 - Timeline cards animate in with small staggered rises.
 - Empty state uses the custom line-art open-book illustration and a clear CTA.

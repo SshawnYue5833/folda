@@ -38,13 +38,13 @@
   display: inline-flex;
   align-items: center;
   gap: 14rpx;
-  border: 2rpx solid var(--ink);
+  border: none;
   border-radius: 999rpx;
   background: var(--sun);
   color: var(--ink);
   font-size: 26rpx;
   font-weight: 700;
-  box-shadow: 4rpx 4rpx 0 var(--ink);
+  box-shadow: var(--shadow-card);
   transition: transform 140ms ease, opacity 140ms ease;
 }
 

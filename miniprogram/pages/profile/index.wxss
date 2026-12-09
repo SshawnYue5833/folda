@@ -324,9 +324,8 @@
   margin: 0 0 10rpx 6rpx;
   padding: 4rpx 18rpx;
   color: var(--ink);
-  background: var(--sun);
-  border: 2rpx solid var(--ink);
-  border-radius: 999rpx;
+  background: linear-gradient(180deg, transparent 30%, var(--sun) 30%, var(--sun) 92%, transparent 92%);
+  border-radius: 10rpx;
   font-size: 22rpx;
   font-weight: 800;
   letter-spacing: 0.05em;

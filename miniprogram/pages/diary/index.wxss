@@ -55,8 +55,8 @@
   padding: 26rpx 24rpx 20rpx;
   border-radius: 20rpx;
   background: var(--card);
-  border: 2rpx solid var(--ink);
-  box-shadow: 7rpx 7rpx 0 rgba(var(--ink-rgb), 0.14);
+  border: 2rpx dashed var(--line-strong);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
@@ -137,7 +137,7 @@
   display: flex;
   align-items: center;
   border-radius: 999rpx;
-  border: 2rpx solid var(--ink);
+  border: none;
   color: var(--warm-deep);
   background: var(--warm-wash);
   font-size: 22rpx;
@@ -150,7 +150,6 @@
 .today-chip--active {
   background: var(--sun);
   color: var(--ink);
-  border-color: var(--ink);
 }
 
 .today-chip--hover {
@@ -200,8 +199,8 @@
 
 .day-cell--selected {
   background: var(--sun);
-  border-color: var(--ink);
-  box-shadow: 4rpx 4rpx 0 rgba(var(--ink-rgb), 0.22);
+  border-color: var(--sage-mid);
+  box-shadow: var(--shadow-card);
 }
 
 .day-cell--today:not(.day-cell--selected) {
@@ -309,8 +308,8 @@
 
 .month-cell--selected {
   background: var(--sun);
-  border-color: var(--ink);
-  box-shadow: 3rpx 3rpx 0 rgba(var(--ink-rgb), 0.2);
+  border-color: var(--sage-mid);
+  box-shadow: var(--shadow-card);
 }
 
 .month-cell--today:not(.month-cell--selected) {
@@ -421,7 +420,7 @@
   align-items: center;
   height: 37rpx;
   padding: 0 12rpx;
-  border: 2rpx solid var(--ink);
+  border: none;
   border-radius: 6rpx;
   background: var(--warm-wash);
   color: var(--warm-deep);
@@ -503,7 +502,7 @@
   display: inline-block;
   padding: 5rpx 14rpx;
   background: var(--sun);
-  border: 3rpx solid var(--ink);
+  border: none;
   border-radius: 10rpx;
   color: var(--ink);
   font-family: "Marker Felt", "Comic Sans MS", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Kaiti SC", "STKaiti", "KaiTi", "Yuanti SC", cursive, sans-serif;
@@ -512,7 +511,7 @@
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  box-shadow: 3rpx 3rpx 0 rgba(30, 30, 30, 0.16);
+  box-shadow: none;
 }
 
 .timeline-axis {
@@ -537,8 +536,8 @@
   margin-top: 10rpx;
   border-radius: 50%;
   background: var(--sun);
-  border: 3rpx solid var(--ink);
-  box-shadow: 0 2rpx 0 rgba(30, 30, 30, 0.12);
+  border: 2rpx solid rgba(var(--ink-rgb), 0.15);
+  box-shadow: none;
 }
 
 .timeline-row .entry-card {
@@ -790,8 +789,8 @@
   margin-top: 4rpx;
   background: var(--sky-wash);
   border-radius: 20rpx;
-  border: 2rpx solid var(--ink);
-  box-shadow: 7rpx 7rpx 0 rgba(var(--ink-rgb), 0.14);
+  border: 2rpx dashed var(--line-strong);
+  box-shadow: var(--shadow-card);
   padding: 12rpx 0;
 }
 
@@ -807,8 +806,8 @@
   align-items: center;
   justify-content: center;
   background: var(--sun);
-  border: 3rpx solid var(--ink);
-  box-shadow: 5rpx 5rpx 0 var(--ink);
+  border: none;
+  box-shadow: 0 12rpx 30rpx rgba(var(--shadow-rgb), 0.22);
   transition: transform 150ms ease, opacity 150ms ease;
 }
 

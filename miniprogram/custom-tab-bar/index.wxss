@@ -7,7 +7,7 @@
   bottom: 0;
   z-index: 300;
   background: var(--tab-bg);
-  border-top: 2rpx solid var(--ink);
+  border-top: 2rpx dashed var(--line-strong);
   padding-bottom: env(safe-area-inset-bottom);
   box-shadow: 0 -10rpx 36rpx rgba(var(--shadow-rgb), 0.05);
   transition: transform 220ms ease, opacity 180ms ease;
@@ -54,7 +54,7 @@
 
 .tab--active .tab-icon-wrap {
   background: var(--sun);
-  border: 2rpx solid var(--ink);
+  border-radius: 16rpx;
   transform: translateY(-1rpx);
 }
 

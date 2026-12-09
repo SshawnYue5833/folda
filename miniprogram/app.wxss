@@ -5,17 +5,17 @@ page {
   --bg-deep: #fff7d1;
   --card: #ffffff;
   --card-soft: #fffdf7;
-  --ink: #171717;
-  --ink-soft: #3d3d3d;
-  --muted: #6a6a6a;
-  --faint: #9a9a9a;
+  --ink: #2b2620;
+  --ink-soft: #4a4338;
+  --muted: #857b6c;
+  --faint: #b0a696;
   --sage: #ffd93d;
-  --sage-deep: #171717;
-  --sage-deeper: #000000;
+  --sage-deep: #8a6410;
+  --sage-deeper: #6e4e06;
   --sage-wash: #fff3b0;
-  --sage-line: #171717;
+  --sage-line: #efd9a6;
   --sage-wash-soft: #fff9d9;
-  --sage-soft: #262626;
+  --sage-soft: #a77d17;
   --sage-mid: #ffe47a;
   --warm: #ff8fa8;
   --warm-wash: #ffe3ec;
@@ -34,26 +34,27 @@ page {
   --coral-wash: #ffe3ec;
   --violet: #b99cff;
   --violet-wash: #efe7ff;
-  --line: rgba(23, 23, 23, 0.14);
-  --line-strong: rgba(23, 23, 23, 0.28);
+  --line: rgba(43, 38, 32, 0.12);
+  --line-strong: rgba(43, 38, 32, 0.24);
   --shadow-soft: 0 12rpx 40rpx rgba(var(--shadow-rgb), 0.07);
-  --shadow-card: 0 8rpx 26rpx rgba(var(--shadow-rgb), 0.055);
+  --shadow-card: 0 8rpx 26rpx rgba(var(--shadow-rgb), 0.06);
   --radius-lg: 32rpx;
   --radius-md: 24rpx;
   --radius-sm: 16rpx;
   --on-accent: #ffffff;
   --card-rgb: 255, 255, 255;
-  --ink-rgb: 35, 35, 35;
+  --ink-rgb: 43, 38, 32;
   --sage-rgb: 255, 217, 61;
-  --sage-deep-rgb: 23, 23, 23;
+  --sage-deep-rgb: 138, 100, 16;
   --warm-rgb: 255, 143, 168;
-  --shadow-rgb: 30, 30, 30;
+  --shadow-rgb: 120, 105, 80;
   --surface: #fff9e6;
   --surface-hover: #fff3c2;
   --header-bg: rgba(255, 253, 244, 0.94);
   --tab-bg: rgba(255, 255, 255, 0.97);
   --page-background:
-    radial-gradient(120% 60% at 100% 0%, rgba(255, 217, 61, 0.18), transparent 58%),
+    radial-gradient(120% 60% at 100% 0%, rgba(255, 217, 61, 0.16), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(255, 143, 168, 0.06), transparent 62%),
     #fffdf4;
 
   min-height: 100%;
@@ -154,12 +155,12 @@ textarea {
 
 .card {
   background: var(--card);
-  border: 2rpx solid var(--ink);
+  border: 2rpx dashed var(--line-strong);
   border-radius: var(--radius-md);
-  box-shadow: 6rpx 6rpx 0 rgba(var(--ink-rgb), 0.14);
+  box-shadow: var(--shadow-card);
 }
 
-/* Sticker-style surfaces: black ink outline plus an offset marker shadow. */
+/* Scrapbook surfaces: hand-drawn dashed outline with a soft paper shadow. */
 .page .calendar-card,
 .page .entry-card,
 .page .empty-wrap,
@@ -190,11 +191,11 @@ textarea {
 .page .local-note-card,
 .page .media-notice-card,
 .page .settings-card {
-  border: 2rpx solid var(--ink);
-  box-shadow: 6rpx 6rpx 0 rgba(var(--ink-rgb), 0.14);
+  border: 2rpx dashed var(--line-strong);
+  box-shadow: var(--shadow-card);
 }
 
-/* Marker-pill section headers inside cards. */
+/* Pastel highlight-pill section headers inside cards. */
 .page .card-head {
   text-align: center;
   margin-bottom: 22rpx;
@@ -204,9 +205,8 @@ textarea {
 .page .theme-card-title {
   display: inline-block;
   padding: 4rpx 22rpx;
-  background: var(--sun);
-  border: 2rpx solid var(--ink);
-  border-radius: 999rpx;
+  background: linear-gradient(180deg, transparent 30%, var(--sun) 30%, var(--sun) 92%, transparent 92%);
+  border-radius: 10rpx;
   font-weight: 800;
 }
 
@@ -294,7 +294,7 @@ textarea {
 .btn--ghost {
   background: transparent;
   color: var(--ink-soft);
-  border: 1rpx solid var(--line-strong);
+  border: 2rpx dashed var(--line-strong);
 }
 
 .btn--danger {

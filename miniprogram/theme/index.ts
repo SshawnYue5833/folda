@@ -21,12 +21,12 @@ export const THEME_DEFINITIONS: ThemeDefinition[] = [
     // `sage` is the stable storage id for the default Highlighter theme.
     id: 'sage',
     labelKey: 'profile.themeSage',
-    background: '#FFFDF2',
-    accent: '#FFD84D',
-    deep: '#22315B',
-    warm: '#F07A6E',
-    wash: '#FFF3C4',
-    swatches: ['#FFFDF2', '#FFD84D', '#22315B', '#F07A6E'],
+    background: '#F3F5F8',
+    accent: '#F5A83D',
+    deep: '#1D3D47',
+    warm: '#F0B98A',
+    wash: '#FDEEDA',
+    swatches: ['#F3F5F8', '#F5A83D', '#1D4653', '#FDEEE2'],
   },
   {
     id: 'clay',

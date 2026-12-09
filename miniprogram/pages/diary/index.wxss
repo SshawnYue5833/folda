@@ -53,10 +53,11 @@
 .calendar-card {
   position: relative;
   padding: 26rpx 24rpx 20rpx;
-  border-radius: 20rpx;
-  background: var(--card);
-  border: 2rpx dashed var(--line-strong);
-  box-shadow: var(--shadow-card);
+  border-radius: 28rpx;
+  background: linear-gradient(160deg, var(--hero-teal, #1d4653), var(--hero-teal-deep, #163742));
+  border: none;
+  box-shadow: 0 16rpx 40rpx rgba(var(--shadow-rgb), 0.28);
+  color: #f2f7f9;
   overflow: hidden;
 }
 
@@ -68,7 +69,7 @@
   width: 520rpx;
   height: 320rpx;
   border-radius: 50%;
-  background: radial-gradient(circle at 65% 45%, rgba(255, 217, 61, 0.3), transparent 62%);
+  background: radial-gradient(circle at 65% 45%, rgba(245, 168, 61, 0.16), transparent 62%);
   pointer-events: none;
 }
 
@@ -99,12 +100,13 @@
 }
 
 .cal-arrow--hover {
-  background: rgba(var(--sage-rgb), 0.12);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .cal-arrow-icon {
   width: 29rpx;
   height: 29rpx;
+  filter: brightness(0) invert(1);
 }
 
 .cal-month-wrap {
@@ -120,7 +122,7 @@
   font-size: 31rpx;
   line-height: 1.2;
   font-weight: 600;
-  color: #333a41;
+  color: #f2f7f9;
   letter-spacing: -0.015em;
   white-space: nowrap;
 }
@@ -129,6 +131,7 @@
   width: 24rpx;
   height: 24rpx;
   opacity: 0.8;
+  filter: brightness(0) invert(1);
 }
 
 .today-chip {
@@ -138,8 +141,8 @@
   align-items: center;
   border-radius: 999rpx;
   border: none;
-  color: var(--warm-deep);
-  background: var(--warm-wash);
+  color: rgba(242, 247, 249, 0.9);
+  background: rgba(255, 255, 255, 0.14);
   font-size: 22rpx;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -148,12 +151,12 @@
 }
 
 .today-chip--active {
-  background: var(--sun);
-  color: var(--ink);
+  background: var(--sage);
+  color: #ffffff;
 }
 
 .today-chip--hover {
-  background: var(--warm-tint);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .week-block {
@@ -168,7 +171,7 @@
 
 .weekday {
   text-align: center;
-  color: var(--faint);
+  color: rgba(242, 247, 249, 0.55);
   font-size: 22rpx;
   font-weight: 500;
 }
@@ -189,26 +192,26 @@
   justify-content: center;
   gap: 7rpx;
   border: 2rpx solid transparent;
-  border-radius: 16rpx;
+  border-radius: 50%;
   transition: background 160ms ease, transform 160ms ease;
 }
 
 .day-cell--hover {
-  background: var(--surface-hover);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .day-cell--selected {
-  background: var(--sun);
-  border-color: var(--sage-mid);
-  box-shadow: var(--shadow-card);
+  background: var(--sage);
+  border-color: transparent;
+  box-shadow: 0 6rpx 16rpx rgba(var(--sage-rgb), 0.4);
 }
 
 .day-cell--today:not(.day-cell--selected) {
-  background: var(--sage-wash);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .day-number {
-  color: var(--ink-soft);
+  color: rgba(242, 247, 249, 0.92);
   font-size: 28rpx;
   line-height: 1;
   font-weight: 500;
@@ -216,12 +219,12 @@
 }
 
 .day-cell--selected .day-number {
-  color: var(--ink);
+  color: #ffffff;
   font-weight: 800;
 }
 
 .day-cell--today:not(.day-cell--selected) .day-number {
-  color: var(--sage-deep);
+  color: #ffffff;
   font-weight: 600;
 }
 
@@ -233,11 +236,11 @@
 }
 
 .day-marker--visible {
-  background: var(--ink);
+  background: rgba(242, 247, 249, 0.7);
 }
 
 .day-cell--selected .day-marker--visible {
-  background: var(--ink);
+  background: #ffffff;
 }
 
 .week-swipe-hint {
@@ -274,7 +277,7 @@
 .month-weekday {
   text-align: center;
   font-size: 21rpx;
-  color: var(--faint);
+  color: rgba(242, 247, 249, 0.55);
   font-weight: 500;
   padding: 8rpx 0;
 }
@@ -299,7 +302,7 @@
 }
 
 .month-cell--hover {
-  background: var(--surface-hover);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .month-cell--outside {
@@ -307,25 +310,25 @@
 }
 
 .month-cell--selected {
-  background: var(--sun);
-  border-color: var(--sage-mid);
-  box-shadow: var(--shadow-card);
+  background: var(--sage);
+  border-color: transparent;
+  box-shadow: 0 6rpx 16rpx rgba(var(--sage-rgb), 0.4);
 }
 
 .month-cell--today:not(.month-cell--selected) {
-  background: var(--sage-wash);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .month-day {
   font-size: 24rpx;
   line-height: 1;
-  color: var(--ink-soft);
+  color: rgba(242, 247, 249, 0.92);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .month-cell--selected .month-day {
-  color: var(--ink);
+  color: #ffffff;
   font-weight: 800;
 }
 
@@ -337,17 +340,17 @@
 }
 
 .month-dot--visible {
-  background: var(--ink);
+  background: rgba(242, 247, 249, 0.7);
 }
 
 .month-cell--selected .month-dot--visible {
-  background: var(--ink);
+  background: #ffffff;
 }
 
 .cal-foot {
   margin-top: 12rpx;
   padding-top: 16rpx;
-  border-top: 1rpx solid rgba(var(--ink-rgb), 0.07);
+  border-top: 1rpx solid rgba(255, 255, 255, 0.14);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -357,7 +360,7 @@
 .cal-foot-hint {
   min-width: 0;
   font-size: 20rpx;
-  color: var(--faint);
+  color: rgba(242, 247, 249, 0.55);
   letter-spacing: 0.01em;
   overflow: hidden;
   white-space: nowrap;
@@ -375,16 +378,17 @@
 }
 
 .mode-toggle--hover {
-  background: rgba(var(--sage-rgb), 0.1);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .mode-toggle-icon {
   width: 24rpx;
   height: 24rpx;
+  filter: brightness(0) invert(1);
 }
 
 .mode-toggle-text {
-  color: #566a7d;
+  color: rgba(242, 247, 249, 0.85);
   font-size: 22rpx;
   font-weight: 600;
 }
@@ -501,10 +505,10 @@
 .entry-time {
   display: inline-block;
   padding: 5rpx 14rpx;
-  background: var(--sun);
+  background: rgba(var(--sage-rgb), 0.22);
   border: none;
   border-radius: 10rpx;
-  color: var(--ink);
+  color: var(--muted);
   font-family: "Marker Felt", "Comic Sans MS", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Kaiti SC", "STKaiti", "KaiTi", "Yuanti SC", cursive, sans-serif;
   font-size: 22rpx;
   font-weight: 800;
@@ -535,9 +539,9 @@
   height: 24rpx;
   margin-top: 10rpx;
   border-radius: 50%;
-  background: var(--sun);
-  border: 2rpx solid rgba(var(--ink-rgb), 0.15);
-  box-shadow: none;
+  background: var(--sage);
+  border: 2rpx solid #ffffff;
+  box-shadow: 0 2rpx 8rpx rgba(var(--sage-rgb), 0.5);
 }
 
 .timeline-row .entry-card {
@@ -549,9 +553,9 @@
   min-width: 0;
   padding: 24rpx 24rpx 22rpx;
   border-radius: 26rpx;
-  background: var(--card);
-  border: 1rpx solid rgba(255, 255, 255, 0.86);
-  box-shadow: 0 8rpx 28rpx rgba(var(--shadow-rgb), 0.055);
+  background: var(--surface);
+  border: none;
+  box-shadow: 0 8rpx 28rpx rgba(var(--shadow-rgb), 0.07);
   transition: transform 150ms ease, box-shadow 150ms ease;
 }
 

@@ -1,49 +1,49 @@
 /* Shared Folda palette tokens. Imported by app.wxss and the custom tab bar. */
 
 /* The storage id stays `sage` for compatibility; this is the Highlighter theme.
-   Palette: cream paper + deep navy ink + butter-yellow marker + teal + coral. */
+   Palette: light gray-blue page + deep teal hero + amber accent + peach cards. */
 .theme-sage {
-  --bg: #fffdf2;
-  --bg-deep: #fff6d8;
+  --bg: #f3f5f8;
+  --bg-deep: #e6ebf1;
   --card: #ffffff;
   --card-rgb: 255, 255, 255;
-  --card-soft: #fffdf6;
-  --surface: #fdf7e3;
-  --surface-hover: #f8eecc;
-  --ink: #22315b;
-  --ink-rgb: 34, 49, 91;
-  --ink-soft: #454f70;
-  --muted: #707a99;
-  --faint: #a6adc4;
-  --sage: #ffd84d;
-  --sage-rgb: 255, 216, 77;
-  --sage-deep: #22315b;
-  --sage-deep-rgb: 34, 49, 91;
-  --sage-deeper: #18234a;
-  --sage-soft: #33427a;
-  --sage-line: #f0e2a8;
-  --sage-mid: #ffe47a;
-  --sage-wash: #fff3c4;
-  --sage-wash-soft: #fff9dd;
-  --warm: #f07a6e;
-  --warm-rgb: 240, 122, 110;
-  --warm-deep: #b8443c;
-  --warm-tint: #f7b1a8;
-  --warm-wash: #fde5e1;
-  --warm-wash-soft: #fef2ef;
-  --danger: #d94a52;
-  --danger-deep: #b13340;
-  --danger-wash: #fbe1e3;
+  --card-soft: #fbfcfd;
+  --surface: #fdeee2;
+  --surface-hover: #f9e0cd;
+  --ink: #1d3d47;
+  --ink-rgb: 29, 61, 71;
+  --ink-soft: #33505a;
+  --muted: #72858c;
+  --faint: #a4b2b8;
+  --sage: #f5a83d;
+  --sage-rgb: 245, 168, 61;
+  --sage-deep: #1d3d47;
+  --sage-deep-rgb: 29, 61, 71;
+  --sage-deeper: #122a32;
+  --sage-soft: #2a4c56;
+  --sage-line: #f2ddb8;
+  --sage-mid: #f8c470;
+  --sage-wash: #fdeeda;
+  --sage-wash-soft: #fef6e9;
+  --warm: #f0b98a;
+  --warm-rgb: 240, 185, 138;
+  --warm-deep: #b97a3e;
+  --warm-tint: #f6d4b2;
+  --warm-wash: #fdeee2;
+  --warm-wash-soft: #fef6ee;
+  --danger: #d95555;
+  --danger-deep: #b13a3a;
+  --danger-wash: #fbe3e3;
   --on-accent: #ffffff;
-  --shadow-rgb: 70, 80, 110;
-  --line: rgba(34, 49, 91, 0.12);
-  --line-strong: rgba(34, 49, 91, 0.24);
-  --header-bg: rgba(255, 253, 242, 0.94);
+  --shadow-rgb: 52, 74, 82;
+  --line: rgba(29, 61, 71, 0.1);
+  --line-strong: rgba(29, 61, 71, 0.2);
+  --header-bg: rgba(243, 245, 248, 0.94);
   --tab-bg: rgba(255, 255, 255, 0.97);
-  --page-background:
-    radial-gradient(120% 60% at 100% 0%, rgba(79, 179, 169, 0.1), transparent 58%),
-    radial-gradient(90% 40% at 0% 100%, rgba(255, 216, 77, 0.14), transparent 62%),
-    #fffdf2;
+  --page-background: #f3f5f8;
+  --hero-teal: #1d4653;
+  --hero-teal-deep: #163742;
+  --hero-teal-soft: #27586a;
 }
 
 /* Clay: book-cover style — bright paper, rust-red title, navy outlines,

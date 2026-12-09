@@ -40,11 +40,11 @@
   gap: 14rpx;
   border: none;
   border-radius: 999rpx;
-  background: var(--sun);
-  color: var(--ink);
+  background: var(--sage, #f5a83d);
+  color: #ffffff;
   font-size: 26rpx;
   font-weight: 700;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 8rpx 22rpx rgba(var(--sage-rgb, 245, 168, 61), 0.4);
   transition: transform 140ms ease, opacity 140ms ease;
 }
 

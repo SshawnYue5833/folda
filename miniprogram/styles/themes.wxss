@@ -1,224 +1,233 @@
 /* Shared Folda palette tokens. Imported by app.wxss and the custom tab bar. */
 
-/* The storage id stays `sage` for compatibility; this is the Highlighter theme. */
+/* The storage id stays `sage` for compatibility; this is the Highlighter theme.
+   Palette: cream paper + deep navy ink + butter-yellow marker + teal + coral. */
 .theme-sage {
-  --bg: #fffdf4;
-  --bg-deep: #fff7d1;
+  --bg: #fffdf2;
+  --bg-deep: #fff6d8;
   --card: #ffffff;
   --card-rgb: 255, 255, 255;
-  --card-soft: #fffdf7;
-  --surface: #fff9e6;
-  --surface-hover: #fff3c2;
-  --ink: #2b2620;
-  --ink-rgb: 43, 38, 32;
-  --ink-soft: #4a4338;
-  --muted: #857b6c;
-  --faint: #b0a696;
-  --sage: #ffd93d;
-  --sage-rgb: 255, 217, 61;
-  --sage-deep: #8a6410;
-  --sage-deep-rgb: 138, 100, 16;
-  --sage-deeper: #6e4e06;
-  --sage-soft: #a77d17;
-  --sage-line: #efd9a6;
+  --card-soft: #fffdf6;
+  --surface: #fdf7e3;
+  --surface-hover: #f8eecc;
+  --ink: #22315b;
+  --ink-rgb: 34, 49, 91;
+  --ink-soft: #454f70;
+  --muted: #707a99;
+  --faint: #a6adc4;
+  --sage: #ffd84d;
+  --sage-rgb: 255, 216, 77;
+  --sage-deep: #22315b;
+  --sage-deep-rgb: 34, 49, 91;
+  --sage-deeper: #18234a;
+  --sage-soft: #33427a;
+  --sage-line: #f0e2a8;
   --sage-mid: #ffe47a;
-  --sage-wash: #fff3b0;
-  --sage-wash-soft: #fff9d9;
-  --warm: #ff8fa8;
-  --warm-rgb: 255, 143, 168;
-  --warm-deep: #b3305b;
-  --warm-tint: #ffc2d2;
-  --warm-wash: #ffe3ec;
-  --warm-wash-soft: #fff0f4;
-  --danger: #d93a3f;
-  --danger-deep: #b0252a;
-  --danger-wash: #ffe1e2;
+  --sage-wash: #fff3c4;
+  --sage-wash-soft: #fff9dd;
+  --warm: #f07a6e;
+  --warm-rgb: 240, 122, 110;
+  --warm-deep: #b8443c;
+  --warm-tint: #f7b1a8;
+  --warm-wash: #fde5e1;
+  --warm-wash-soft: #fef2ef;
+  --danger: #d94a52;
+  --danger-deep: #b13340;
+  --danger-wash: #fbe1e3;
   --on-accent: #ffffff;
-  --shadow-rgb: 120, 105, 80;
-  --line: rgba(43, 38, 32, 0.12);
-  --line-strong: rgba(43, 38, 32, 0.24);
-  --header-bg: rgba(255, 253, 244, 0.94);
+  --shadow-rgb: 70, 80, 110;
+  --line: rgba(34, 49, 91, 0.12);
+  --line-strong: rgba(34, 49, 91, 0.24);
+  --header-bg: rgba(255, 253, 242, 0.94);
   --tab-bg: rgba(255, 255, 255, 0.97);
   --page-background:
-    radial-gradient(120% 60% at 100% 0%, rgba(255, 217, 61, 0.16), transparent 58%),
-    radial-gradient(90% 40% at 0% 100%, rgba(255, 143, 168, 0.06), transparent 62%),
-    #fffdf4;
+    radial-gradient(120% 60% at 100% 0%, rgba(79, 179, 169, 0.1), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(255, 216, 77, 0.14), transparent 62%),
+    #fffdf2;
 }
 
+/* Clay: book-cover style — bright paper, rust-red title, navy outlines,
+   teal and mustard doodle accents. */
 .theme-clay {
-  --bg: #fff9f5;
-  --bg-deep: #fcefe7;
+  --bg: #fffbf6;
+  --bg-deep: #fbeee2;
   --card: #ffffff;
   --card-rgb: 255, 255, 255;
-  --card-soft: #fffbf8;
-  --surface: #fff5ef;
-  --surface-hover: #fbeadf;
-  --ink: #261813;
-  --ink-rgb: 76, 50, 40;
-  --ink-soft: #5a4a42;
-  --muted: #7d6c63;
-  --faint: #a9968c;
-  --sage: #c96f4b;
-  --sage-rgb: 201, 111, 75;
-  --sage-deep: #a85638;
-  --sage-deep-rgb: 168, 86, 56;
-  --sage-deeper: #8a422a;
-  --sage-soft: #b96244;
-  --sage-line: #f0cdbb;
-  --sage-mid: #e0a98d;
-  --sage-wash: #fbeadf;
-  --sage-wash-soft: #fdf3ec;
-  --warm: #7e9a55;
-  --warm-rgb: 126, 154, 85;
-  --warm-deep: #5c7639;
-  --warm-tint: #c9b79b;
-  --warm-wash: #f1f5e8;
-  --warm-wash-soft: #f7f9f0;
-  --danger: #b94a3d;
-  --danger-deep: #9c3d32;
-  --danger-wash: #fbeae6;
+  --card-soft: #fffcf8;
+  --surface: #fdf3ea;
+  --surface-hover: #f7e7d9;
+  --ink: #25344e;
+  --ink-rgb: 37, 52, 78;
+  --ink-soft: #46536b;
+  --muted: #76829b;
+  --faint: #a8b0c2;
+  --sage: #d95b38;
+  --sage-rgb: 217, 91, 56;
+  --sage-deep: #b04324;
+  --sage-deep-rgb: 176, 67, 36;
+  --sage-deeper: #8f3419;
+  --sage-soft: #c74f2e;
+  --sage-line: #f2cbae;
+  --sage-mid: #e8926f;
+  --sage-wash: #fbe3d3;
+  --sage-wash-soft: #fdf0e6;
+  --warm: #3e8e8b;
+  --warm-rgb: 62, 142, 139;
+  --warm-deep: #2c6b68;
+  --warm-tint: #a7cfcd;
+  --warm-wash: #e3f2f1;
+  --warm-wash-soft: #f0f8f7;
+  --danger: #c04534;
+  --danger-deep: #9c3527;
+  --danger-wash: #fae5e0;
   --on-accent: #ffffff;
-  --shadow-rgb: 90, 62, 48;
-  --line: rgba(76, 50, 40, 0.1);
-  --line-strong: rgba(76, 50, 40, 0.18);
-  --header-bg: rgba(255, 249, 245, 0.94);
+  --shadow-rgb: 60, 62, 84;
+  --line: rgba(37, 52, 78, 0.11);
+  --line-strong: rgba(37, 52, 78, 0.2);
+  --header-bg: rgba(255, 251, 246, 0.94);
   --tab-bg: rgba(255, 255, 255, 0.97);
   --page-background:
-    radial-gradient(120% 60% at 100% 0%, rgba(201, 111, 75, 0.1), transparent 58%),
-    radial-gradient(90% 40% at 0% 100%, rgba(126, 154, 85, 0.05), transparent 62%),
-    #fff9f5;
+    radial-gradient(120% 60% at 100% 0%, rgba(232, 179, 60, 0.1), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(62, 142, 139, 0.06), transparent 62%),
+    #fffbf6;
 }
 
+/* Tide: "study smarter" poster — cream canvas, goal-green accents, navy ink,
+   red burst highlights. */
 .theme-tide {
-  --bg: #f5fbfb;
-  --bg-deep: #e8f4f3;
+  --bg: #fdfaf2;
+  --bg-deep: #f4efdd;
   --card: #ffffff;
   --card-rgb: 255, 255, 255;
-  --card-soft: #fafefe;
-  --surface: #eff8f7;
-  --surface-hover: #e4f2f0;
-  --ink: #12201f;
-  --ink-rgb: 43, 74, 71;
-  --ink-soft: #405552;
-  --muted: #617672;
-  --faint: #90a7a2;
-  --sage: #4c948e;
-  --sage-rgb: 76, 148, 142;
-  --sage-deep: #2e6f6c;
-  --sage-deep-rgb: 46, 111, 108;
-  --sage-deeper: #215451;
-  --sage-soft: #3e8480;
-  --sage-line: #bce0db;
-  --sage-mid: #86c4be;
-  --sage-wash: #e4f4f2;
-  --sage-wash-soft: #f0faf8;
-  --warm: #d2a176;
-  --warm-rgb: 210, 161, 118;
-  --warm-deep: #ab7c52;
-  --warm-tint: #e6c6a8;
-  --warm-wash: #fdf3e9;
-  --warm-wash-soft: #fef8f1;
-  --danger: #be5b50;
-  --danger-deep: #a2463d;
-  --danger-wash: #fbedEA;
+  --card-soft: #fefcf5;
+  --surface: #f6f3e4;
+  --surface-hover: #eee9d3;
+  --ink: #22304f;
+  --ink-rgb: 34, 48, 79;
+  --ink-soft: #44506c;
+  --muted: #6f7a94;
+  --faint: #a6aec2;
+  --sage: #3e9b6c;
+  --sage-rgb: 62, 155, 108;
+  --sage-deep: #2c7a52;
+  --sage-deep-rgb: 44, 122, 82;
+  --sage-deeper: #215f40;
+  --sage-soft: #359061;
+  --sage-line: #bcdcc7;
+  --sage-mid: #82c29c;
+  --sage-wash: #e2f2e6;
+  --sage-wash-soft: #f0f8f2;
+  --warm: #e2574c;
+  --warm-rgb: 226, 87, 76;
+  --warm-deep: #b23a32;
+  --warm-tint: #f2a49c;
+  --warm-wash: #fce8e5;
+  --warm-wash-soft: #fef3f1;
+  --danger: #cf4750;
+  --danger-deep: #ab3640;
+  --danger-wash: #fae2e4;
   --on-accent: #ffffff;
-  --shadow-rgb: 36, 70, 66;
-  --line: rgba(30, 64, 61, 0.1);
-  --line-strong: rgba(30, 64, 61, 0.18);
-  --header-bg: rgba(245, 251, 251, 0.94);
+  --shadow-rgb: 60, 70, 90;
+  --line: rgba(34, 48, 79, 0.11);
+  --line-strong: rgba(34, 48, 79, 0.2);
+  --header-bg: rgba(253, 250, 242, 0.94);
   --tab-bg: rgba(255, 255, 255, 0.97);
   --page-background:
-    radial-gradient(120% 60% at 100% 0%, rgba(76, 148, 142, 0.1), transparent 58%),
-    radial-gradient(90% 40% at 0% 100%, rgba(210, 161, 118, 0.05), transparent 62%),
-    #f5fbfb;
+    radial-gradient(120% 60% at 100% 0%, rgba(62, 155, 108, 0.1), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(255, 216, 77, 0.08), transparent 62%),
+    #fdfaf2;
 }
 
+/* Lilac: "toppers avoid" checklist — white page, pink blobs, purple numbered
+   rounds, red accents, navy text. */
 .theme-lilac {
-  --bg: #fbf8fe;
-  --bg-deep: #f3ecfa;
+  --bg: #fffafb;
+  --bg-deep: #fdf0f3;
   --card: #ffffff;
   --card-rgb: 255, 255, 255;
-  --card-soft: #fcfaff;
-  --surface: #f7f2fc;
-  --surface-hover: #efe7f9;
-  --ink: #211a2b;
-  --ink-rgb: 64, 52, 80;
-  --ink-soft: #514562;
-  --muted: #776a87;
-  --faint: #a99bb8;
+  --card-soft: #fffcfd;
+  --surface: #fdf3f6;
+  --surface-hover: #f9e7ed;
+  --ink: #272b45;
+  --ink-rgb: 39, 43, 69;
+  --ink-soft: #4a4e6b;
+  --muted: #757a97;
+  --faint: #a9adc4;
   --sage: #8c74c6;
   --sage-rgb: 140, 116, 198;
   --sage-deep: #6a54a3;
   --sage-deep-rgb: 106, 84, 163;
   --sage-deeper: #503e80;
   --sage-soft: #7b64b3;
-  --sage-line: #dcd0ef;
+  --sage-line: #e2d6f2;
   --sage-mid: #c0acdf;
-  --sage-wash: #efe7fa;
-  --sage-wash-soft: #f7f2fd;
-  --warm: #d28d7a;
-  --warm-rgb: 210, 141, 122;
-  --warm-deep: #a96a58;
-  --warm-tint: #e3b7aa;
-  --warm-wash: #fcefe9;
-  --warm-wash-soft: #fef5f1;
-  --danger: #b94f58;
-  --danger-deep: #9c3e46;
-  --danger-wash: #fbeaec;
+  --sage-wash: #f0e9fa;
+  --sage-wash-soft: #f7f3fd;
+  --warm: #e8615a;
+  --warm-rgb: 232, 97, 90;
+  --warm-deep: #b83e3c;
+  --warm-tint: #f4a9a4;
+  --warm-wash: #fde7e5;
+  --warm-wash-soft: #fef3f2;
+  --danger: #d94a52;
+  --danger-deep: #b13340;
+  --danger-wash: #fbe1e3;
   --on-accent: #ffffff;
-  --shadow-rgb: 58, 44, 76;
-  --line: rgba(54, 40, 72, 0.1);
-  --line-strong: rgba(54, 40, 72, 0.18);
-  --header-bg: rgba(251, 248, 254, 0.94);
+  --shadow-rgb: 90, 70, 95;
+  --line: rgba(60, 45, 75, 0.1);
+  --line-strong: rgba(60, 45, 75, 0.18);
+  --header-bg: rgba(255, 250, 251, 0.94);
   --tab-bg: rgba(255, 255, 255, 0.97);
   --page-background:
-    radial-gradient(120% 60% at 100% 0%, rgba(140, 116, 198, 0.1), transparent 58%),
-    radial-gradient(90% 40% at 0% 100%, rgba(210, 141, 122, 0.05), transparent 62%),
-    #fbf8fe;
+    radial-gradient(120% 60% at 100% 0%, rgba(244, 154, 164, 0.2), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(140, 116, 198, 0.07), transparent 62%),
+    #fffafb;
 }
 
+/* Honey: "teach it" method sheet — cream paper, mustard highlighter strokes,
+   green step accents, navy brush lettering. */
 .theme-honey {
-  --bg: #fffcf3;
-  --bg-deep: #fcf3de;
+  --bg: #fdfbf1;
+  --bg-deep: #f7f0d8;
   --card: #ffffff;
   --card-rgb: 255, 255, 255;
-  --card-soft: #fffdf8;
-  --surface: #fbf6e9;
-  --surface-hover: #f7eedb;
-  --ink: #261f10;
-  --ink-rgb: 76, 62, 32;
-  --ink-soft: #574a34;
-  --muted: #7d7158;
-  --faint: #a99c83;
-  --sage: #c8951f;
-  --sage-rgb: 200, 149, 31;
-  --sage-deep: #8a6410;
-  --sage-deep-rgb: 138, 100, 16;
-  --sage-deeper: #6e4e06;
-  --sage-soft: #a77d17;
-  --sage-line: #efd9a6;
-  --sage-mid: #e2c270;
-  --sage-wash: #fbf0d2;
-  --sage-wash-soft: #fdf7e5;
-  --warm: #7e9a55;
-  --warm-rgb: 126, 154, 85;
-  --warm-deep: #5c7639;
-  --warm-tint: #cbba8e;
-  --warm-wash: #f1f5e8;
-  --warm-wash-soft: #f7f9f0;
-  --danger: #b95945;
-  --danger-deep: #9a4636;
-  --danger-wash: #fbece6;
+  --card-soft: #fefcf4;
+  --surface: #f8f4e2;
+  --surface-hover: #f1ebd0;
+  --ink: #1f2a44;
+  --ink-rgb: 31, 42, 68;
+  --ink-soft: #424d68;
+  --muted: #6d7893;
+  --faint: #a4abc0;
+  --sage: #dfa32b;
+  --sage-rgb: 223, 163, 43;
+  --sage-deep: #b37d12;
+  --sage-deep-rgb: 179, 125, 18;
+  --sage-deeper: #8f6209;
+  --sage-soft: #ca9520;
+  --sage-line: #efd9a0;
+  --sage-mid: #ecc765;
+  --sage-wash: #fbf0cf;
+  --sage-wash-soft: #fdf7e6;
+  --warm: #3f9e63;
+  --warm-rgb: 63, 158, 99;
+  --warm-deep: #2d7c49;
+  --warm-tint: #a5cfb2;
+  --warm-wash: #e4f3e8;
+  --warm-wash-soft: #f1f9f3;
+  --danger: #c05a3d;
+  --danger-deep: #9c462e;
+  --danger-wash: #fae9e2;
   --on-accent: #ffffff;
-  --shadow-rgb: 84, 68, 32;
-  --line: rgba(70, 58, 28, 0.1);
-  --line-strong: rgba(70, 58, 28, 0.18);
-  --header-bg: rgba(255, 252, 243, 0.94);
+  --shadow-rgb: 70, 70, 50;
+  --line: rgba(31, 42, 68, 0.11);
+  --line-strong: rgba(31, 42, 68, 0.2);
+  --header-bg: rgba(253, 251, 241, 0.94);
   --tab-bg: rgba(255, 255, 255, 0.97);
   --page-background:
-    radial-gradient(120% 60% at 100% 0%, rgba(200, 149, 31, 0.1), transparent 58%),
-    radial-gradient(90% 40% at 0% 100%, rgba(126, 154, 85, 0.05), transparent 62%),
-    #fffcf3;
+    radial-gradient(120% 60% at 100% 0%, rgba(223, 163, 43, 0.12), transparent 58%),
+    radial-gradient(90% 40% at 0% 100%, rgba(63, 158, 99, 0.07), transparent 62%),
+    #fdfbf1;
 }
 
 /* This higher-specificity rule lets every page use one themed canvas while

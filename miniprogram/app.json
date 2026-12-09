@@ -18,14 +18,14 @@
   "window": {
     "navigationStyle": "custom",
     "backgroundTextStyle": "light",
-    "backgroundColor": "#FFFDF4",
-    "backgroundColorTop": "#FFFDF4",
-    "backgroundColorBottom": "#FFFDF4"
+    "backgroundColor": "#FFFDF2",
+    "backgroundColorTop": "#FFFDF2",
+    "backgroundColorBottom": "#FFFDF2"
   },
   "tabBar": {
     "custom": true,
-    "color": "#6A6A6A",
-    "selectedColor": "#171717",
+    "color": "#707A99",
+    "selectedColor": "#22315B",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [

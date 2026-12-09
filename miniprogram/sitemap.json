@@ -1,9 +1,0 @@
-{
-  "desc": "Folda is a private diary. Pages are not indexed for search.",
-  "rules": [
-    {
-      "action": "disallow",
-      "page": "*"
-    }
-  ]
-}

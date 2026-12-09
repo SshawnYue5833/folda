@@ -1,8 +1,0 @@
-{
-  "usingComponents": {
-    "app-header": "../../components/app-header/index",
-    "mood-selector": "../../components/mood-selector/index",
-    "mood-icon": "../../components/mood-icon/index"
-  },
-  "navigationStyle": "custom"
-}

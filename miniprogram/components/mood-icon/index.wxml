@@ -1,6 +1,0 @@
-<image
-  class="mood-icon"
-  src="/assets/feelings/{{mood}}.png"
-  mode="aspectFit"
-  style="width: {{size}}; height: {{size}};"
-/>

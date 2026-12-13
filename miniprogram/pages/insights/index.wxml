@@ -1,0 +1,89 @@
+<view class="ins">
+  <view class="ins-body">
+    <text class="ins-title">{{t.insightsTitle}}</text>
+
+    <view wx:if="{{!hasData}}" class="card ins-empty">
+      <text>{{t.insightsEmpty}}</text>
+    </view>
+
+    <block wx:else>
+      <!-- weekly activity -->
+      <view class="card ins-block">
+        <text class="ins-label">{{t.weeklyActivity}}</text>
+        <view class="ins-bars">
+          <view wx:for="{{weekly}}" wx:key="label" class="ins-bar-col">
+            <text class="ins-bar-val">{{item.count}}</text>
+            <view class="ins-bar-track">
+              <view class="ins-bar {{item.isToday ? 'hi' : ''}}" style="height:{{item.pct}}%"></view>
+            </view>
+            <text class="ins-bar-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- monthly activity -->
+      <view class="card ins-block">
+        <text class="ins-label">{{t.monthlyActivity}}</text>
+        <view class="ins-bars">
+          <view wx:for="{{monthly}}" wx:key="label" class="ins-bar-col">
+            <text class="ins-bar-val">{{item.count}}</text>
+            <view class="ins-bar-track">
+              <view class="ins-bar amber" style="height:{{item.pct}}%"></view>
+            </view>
+            <text class="ins-bar-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- mood trends -->
+      <view wx:if="{{moodTrend.length}}" class="card ins-block">
+        <text class="ins-label">{{t.moodTrends}}</text>
+        <view wx:for="{{moodTrend}}" wx:key="mood" class="ins-mood-row">
+          <mood-face mood="{{item.mood}}" size="36" />
+          <text class="ins-mood-label">{{item.label}}</text>
+          <view class="ins-mood-track">
+            <view class="ins-mood-bar" style="width:{{item.pct}}%"></view>
+          </view>
+          <text class="ins-mood-count">{{item.count}}</text>
+        </view>
+      </view>
+
+      <!-- topics -->
+      <view wx:if="{{topics.length}}" class="card ins-block">
+        <text class="ins-label">{{t.commonTopics}}</text>
+        <view class="ins-topics">
+          <text wx:for="{{topics}}" wx:key="name" class="ins-topic">{{item.name}} · {{item.count}}</text>
+        </view>
+      </view>
+
+      <!-- monthly recap -->
+      <view class="card ins-recap">
+        <text class="ins-recap-month">{{recap.monthLabel}} · {{t.monthlyRecap}}</text>
+        <view class="ins-recap-grid">
+          <view class="ins-recap-item">
+            <text class="ins-recap-num">{{recap.total}}</text>
+            <text class="ins-recap-cap">{{t.entriesUnit}}</text>
+          </view>
+          <view class="ins-recap-item">
+            <text class="ins-recap-num">{{recap.favorites}}</text>
+            <text class="ins-recap-cap">{{t.favorite}}</text>
+          </view>
+          <view class="ins-recap-item">
+            <text class="ins-recap-num">{{recap.withMedia}}</text>
+            <text class="ins-recap-cap">{{t.photosCaptured}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- on this day -->
+      <view wx:if="{{onThisDay.length}}" class="card ins-block">
+        <text class="ins-label">{{t.onThisDay}}</text>
+        <view wx:for="{{onThisDay}}" wx:key="id" class="ins-otd" data-id="{{item.id}}" bind:tap="openEntry">
+          <text class="ins-otd-title">{{item.title}}</text>
+          <text class="ins-otd-preview">{{item.preview}}</text>
+          <text class="ins-otd-date">{{item.date}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

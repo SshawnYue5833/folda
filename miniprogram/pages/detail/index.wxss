@@ -1,0 +1,172 @@
+.dt-body {
+  padding: 28rpx 32rpx 220rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+.dt-block {
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.dt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dt-moodline {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.dt-mood-label {
+  font-size: 24rpx;
+  color: var(--c-text-2);
+}
+.dt-actions {
+  display: flex;
+  gap: 20rpx;
+}
+.dt-act {
+  font-size: 26rpx;
+  color: var(--c-text-2);
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  background: var(--c-bg);
+}
+.dt-act.fav {
+  color: var(--c-amber);
+  font-weight: 700;
+}
+.dt-danger {
+  color: var(--c-danger);
+}
+.dt-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--c-text);
+}
+.dt-text {
+  font-size: 28rpx;
+  color: var(--c-text);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+.dt-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+.dt-photo {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 14rpx;
+  background: var(--c-bg);
+}
+.dt-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-text-2);
+  font-size: 40rpx;
+  border: 2rpx dashed var(--c-border);
+}
+.dt-media-row {
+  display: flex;
+  gap: 14rpx;
+}
+.dt-chip {
+  background: var(--c-amber-soft);
+  color: #9A6A12;
+  font-size: 24rpx;
+  border-radius: 20rpx;
+  padding: 10rpx 22rpx;
+}
+.dt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.dt-tag {
+  background: var(--c-blue-soft);
+  color: var(--c-blue);
+  border-radius: 20rpx;
+  padding: 8rpx 18rpx;
+  font-size: 22rpx;
+}
+.ed-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--c-text-2);
+}
+.dt-ai-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+.dt-outdated {
+  font-size: 22rpx;
+  color: #9A6A12;
+  background: var(--c-amber-soft);
+  border-radius: 12rpx;
+  padding: 8rpx 14rpx;
+}
+.dt-ai-processing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  color: var(--c-text-2);
+  padding: 30rpx 0;
+}
+.dt-ai-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+.dt-ai-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+.dt-ai-label {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--c-blue);
+}
+.dt-ai-text {
+  font-size: 26rpx;
+  color: var(--c-text);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.dt-ai-li {
+  font-size: 26rpx;
+  color: var(--c-text);
+  line-height: 1.7;
+}
+.dt-ai-actions {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+.dt-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+  border-top: 2rpx solid var(--c-border);
+  padding-top: 18rpx;
+}
+.dt-compare-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  font-size: 22rpx;
+  background: var(--c-bg);
+  border-radius: 14rpx;
+  padding: 16rpx;
+}
+.dt-apply {
+  margin-top: 8rpx;
+}

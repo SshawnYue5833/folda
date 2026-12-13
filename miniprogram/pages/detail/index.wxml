@@ -1,0 +1,103 @@
+<view class="dt-wrap" wx:if="{{entry}}">
+  <app-header title="{{t.entryDetail}}" showBack="{{true}}" subtitle="{{entry.dateLine}}" />
+
+  <view class="dt-body">
+    <view class="card dt-block">
+      <view class="dt-top">
+        <view class="dt-moodline" wx:if="{{entry.mood}}">
+          <mood-face mood="{{entry.mood}}" size="44" />
+          <text class="dt-mood-label">{{entry.moodLabel}}</text>
+        </view>
+        <view class="dt-actions">
+          <text class="dt-act {{entry.favorite ? 'fav' : ''}}" bind:tap="toggleFav">{{entry.favorite ? '★' : '☆'}}</text>
+          <text class="dt-act" bind:tap="edit">{{t.edit}}</text>
+          <text class="dt-act dt-danger" bind:tap="deleteEntry">{{t.delete}}</text>
+        </view>
+      </view>
+      <text wx:if="{{entry.title}}" class="dt-title">{{entry.title}}</text>
+      <text class="dt-text">{{entry.text}}</text>
+
+      <view wx:if="{{photos.length}}" class="dt-photos">
+        <view wx:for="{{photos}}" wx:key="id" class="dt-photo-wrap">
+          <image wx:if="{{!item.missing}}" class="dt-photo" src="{{item.path}}" mode="aspectFill" data-i="{{index}}" bind:tap="previewPhoto" />
+          <view wx:else class="dt-photo dt-missing"><text>▣</text></view>
+        </view>
+      </view>
+      <view class="dt-media-row">
+        <view wx:if="{{hasVideo}}" class="dt-chip" bind:tap="playVideo">▶ {{t.addVideo}}</view>
+        <view wx:if="{{hasAudio}}" class="dt-chip" bind:tap="playAudio">{{audioPlaying ? '❚❚' : '♪'}} {{t.recordVoice}}</view>
+      </view>
+      <view wx:if="{{entry.tags.length}}" class="dt-tags">
+        <text wx:for="{{entry.tags}}" wx:key="*this" class="dt-tag">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- AI section -->
+    <view class="card dt-block">
+      <view class="dt-ai-head">
+        <text class="ed-label">{{t.aiInsights}}</text>
+        <text wx:if="{{entry.ai && entry.ai.outdated}}" class="dt-outdated">{{t.aiOutdated}}</text>
+      </view>
+
+      <view wx:if="{{aiState === 'processing'}}" class="dt-ai-processing">
+        <text>{{t.aiProcessing}}</text>
+      </view>
+
+      <button
+        wx:if="{{aiState === 'none' || !entry.ai}}"
+        class="btn btn-primary"
+        bind:tap="generateAI"
+      >{{t.generateAI}}</button>
+
+      <view wx:elif="{{entry.ai}}" class="dt-ai-body">
+        <view class="dt-ai-section">
+          <text class="dt-ai-label">{{t.aiSummary}}</text>
+          <text class="dt-ai-text">{{entry.ai.summary}}</text>
+        </view>
+        <view wx:if="{{entry.aiKeyEvents.length}}" class="dt-ai-section">
+          <text class="dt-ai-label">{{t.aiKeyEvents}}</text>
+          <text wx:for="{{entry.aiKeyEvents}}" wx:key="*this" class="dt-ai-li">· {{item}}</text>
+        </view>
+        <view wx:if="{{entry.aiTopics.length}}" class="dt-ai-section">
+          <text class="dt-ai-label">{{t.aiTopics}}</text>
+          <view class="dt-tags">
+            <text wx:for="{{entry.aiTopics}}" wx:key="*this" class="dt-tag">{{item}}</text>
+          </view>
+        </view>
+        <view wx:if="{{entry.suggestedMoodLabel}}" class="dt-ai-section">
+          <text class="dt-ai-label">{{t.aiSuggestedMood}}</text>
+          <text class="dt-ai-text">{{entry.suggestedMoodLabel}}</text>
+        </view>
+        <view wx:if="{{entry.aiQuestions.length}}" class="dt-ai-section">
+          <text class="dt-ai-label">{{t.aiQuestions}}</text>
+          <text wx:for="{{entry.aiQuestions}}" wx:key="*this" class="dt-ai-li">· {{item}}</text>
+        </view>
+
+        <view class="dt-ai-actions">
+          <button wx:if="{{!entry.ai.appliedRefine}}" class="btn btn-secondary btn-sm" bind:tap="toggleCompare">
+            {{showCompare ? t.aiOriginal : t.aiRefine}}
+          </button>
+          <button wx:if="{{entry.ai.appliedRefine}}" class="btn btn-secondary btn-sm" disabled>{{t.aiApplied}}</button>
+          <button class="btn btn-accent btn-sm" bind:tap="generateAI">{{t.aiRegenerate}}</button>
+        </view>
+
+        <view wx:if="{{showCompare && entry.ai.refinedText}}" class="dt-compare">
+          <view class="dt-compare-col">
+            <text class="dt-ai-label">{{t.aiOriginal}}</text>
+            <text class="dt-ai-text">{{entry.text}}</text>
+          </view>
+          <view class="dt-compare-col">
+            <text class="dt-ai-label">{{t.aiRefined}}</text>
+            <text class="dt-ai-text">{{entry.ai.refinedText}}</text>
+            <button class="btn btn-primary btn-sm dt-apply" bind:tap="applyRefine">{{t.aiApply}}</button>
+          </view>
+        </view>
+      </view>
+
+      <view wx:elif="{{aiState === 'failed'}}" class="dt-ai-processing">
+        <text>{{t.aiFailed}}</text>
+        <button class="btn btn-primary btn-sm" bind:tap="generateAI">{{t.retry}}</button>
+      </view>
+    </view>
+  </view>
+</view>

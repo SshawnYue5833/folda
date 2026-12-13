@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "mood-selector": "../../components/mood-selector/index",
+    "mood-face": "../../components/mood-face/index"
+  }
+}

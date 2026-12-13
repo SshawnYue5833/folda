@@ -1,0 +1,57 @@
+<view class="wb">
+  <!-- simple subpage header (tab page, no back) -->
+  <view class="wb-header-stub" style="padding-top:{{statusBar + 8}}px"></view>
+  <view class="wb-body">
+    <text class="wb-title">{{t.wellbeingTitle}}</text>
+    <text class="wb-sub">{{t.companionDisclaimer}}</text>
+
+    <!-- today mood -->
+    <view class="card wb-block">
+      <view class="wb-row-head">
+        <text class="ed-label">{{t.moodLabel}} · {{t.today}}</text>
+        <text wx:if="{{todayMoodLabel}}" class="wb-today-mood">{{todayMoodLabel}}</text>
+      </view>
+      <mood-selector value="{{todayMood}}" bind:change="pickMood" />
+    </view>
+
+    <!-- distribution -->
+    <view class="card wb-block" wx:if="{{totalLogged > 0}}">
+      <text class="ed-label">{{t.moodDistribution}}</text>
+      <view wx:for="{{distribution}}" wx:key="mood" class="wb-dist-row">
+        <text class="wb-dist-label">{{item.label}}</text>
+        <view class="wb-dist-bar-bg">
+          <view class="wb-dist-bar" style="width:{{item.pct}}%"></view>
+        </view>
+        <text class="wb-dist-count">{{item.count}}</text>
+      </view>
+    </view>
+
+    <!-- reflection -->
+    <view class="wb-ref card">
+      <text class="wb-ref-head">{{phaseLabel}}</text>
+      <text class="wb-ref-prompt">{{prompt}}</text>
+    </view>
+
+    <!-- breathing -->
+    <view class="card wb-block wb-breath">
+      <text class="ed-label">{{t.breathing}}</text>
+      <view class="wb-breath-circle {{breathing ? 'go' : ''}}">
+        <text class="wb-breath-phase">{{breathing ? breathPhase : t.startBreathing}}</text>
+        <text wx:if="{{breathing}}" class="wb-breath-count">{{breathCount}}</text>
+      </view>
+      <button class="btn {{breathing ? 'btn-secondary' : 'btn-primary'}}" bind:tap="startBreath">
+        {{breathing ? t.stopBreathing : t.startBreathing}}
+      </button>
+    </view>
+
+    <!-- history -->
+    <view wx:if="{{history.length}}" class="card wb-block">
+      <text class="ed-label">{{t.moodHistory}}</text>
+      <view wx:for="{{history}}" wx:key="id" class="wb-hist-row">
+        <mood-face mood="{{item.mood}}" size="40" />
+        <text class="wb-hist-mood">{{item.moodLabel}}</text>
+        <text class="wb-hist-date">{{item.dateLine}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,4 @@
+{
+  "desc": "Folda — private diary, all pages disallowed",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

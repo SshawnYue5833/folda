@@ -1,0 +1,357 @@
+.dh {
+  min-height: 100vh;
+  padding-bottom: 200rpx;
+}
+.dh-header {
+  background: var(--c-dark);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: 24rpx 36rpx 0;
+  margin-bottom: -60rpx;
+}
+.dh-header-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding-bottom: 90rpx;
+}
+.dh-avatar {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  background: var(--c-blue);
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dh-hello {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+  overflow: hidden;
+}
+.dh-greeting {
+  color: #fff;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+.dh-app {
+  color: #8B97A8;
+  font-size: 20rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dh-new {
+  background: var(--c-amber);
+  border-radius: 40rpx;
+  padding: 14rpx 26rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+.dh-new-plus {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--c-dark);
+  line-height: 1;
+}
+.dh-new-txt {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--c-dark);
+}
+
+/* calendar card straddles header edge */
+.dh-cal {
+  margin: 0 8rpx;
+  background: var(--c-card);
+  transform: translateY(40rpx);
+  position: relative;
+  z-index: 2;
+  padding: 24rpx 24rpx 20rpx;
+}
+.dh-cal-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.dh-month {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--c-text);
+  flex: 1;
+}
+.dh-expand {
+  color: var(--c-text-2);
+  font-size: 24rpx;
+  margin-right: 16rpx;
+}
+.dh-cal-navs {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.dh-nav {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dh-nav-today {
+  font-size: 22rpx;
+  color: var(--c-blue);
+  background: var(--c-blue-soft);
+  border-radius: 24rpx;
+  padding: 8rpx 18rpx;
+}
+.dh-week {
+  display: flex;
+  gap: 6rpx;
+}
+.dh-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  padding: 12rpx 0 8rpx;
+  border-radius: 16rpx;
+}
+.dh-day.sel {
+  background: var(--c-blue);
+}
+.dh-day-wd {
+  font-size: 20rpx;
+  color: var(--c-text-2);
+}
+.dh-day.sel .dh-day-wd {
+  color: #CFE0FF;
+}
+.dh-day-num {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--c-text);
+}
+.dh-day.sel .dh-day-num {
+  color: #fff;
+}
+.dh-day.today .dh-day-num {
+  color: var(--c-blue);
+}
+.dh-day.sel.today .dh-day-num {
+  color: #fff;
+}
+.dh-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--c-amber);
+}
+.dh-dot.dot-sel {
+  background: #fff;
+}
+.dh-month-grid {
+  margin-top: 16rpx;
+  border-top: 2rpx solid var(--c-border);
+  padding-top: 12rpx;
+}
+.dh-month-wds,
+.dh-month-week {
+  display: flex;
+}
+.dh-month-wd {
+  flex: 1;
+  text-align: center;
+  font-size: 20rpx;
+  color: var(--c-text-2);
+  padding: 6rpx 0;
+}
+.dh-mcell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  padding: 10rpx 0 6rpx;
+  border-radius: 14rpx;
+}
+.dh-mcell.out {
+  opacity: 0.35;
+}
+.dh-mcell.sel {
+  background: var(--c-blue);
+}
+.dh-mnum {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--c-text);
+}
+.dh-mcell.sel .dh-mnum {
+  color: #fff;
+}
+
+/* body */
+.dh-body {
+  padding: 100rpx 32rpx 0;
+}
+.dh-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+.dh-sum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  padding: 24rpx 8rpx;
+  border-top: 6rpx solid var(--c-blue);
+}
+.dh-sum.accent-amber {
+  border-top-color: var(--c-amber);
+}
+.dh-sum.accent-green {
+  border-top-color: var(--c-success);
+}
+.dh-sum-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--c-text);
+}
+.dh-sum-label {
+  font-size: 20rpx;
+  color: var(--c-text-2);
+  text-align: center;
+}
+
+.dh-timeline-head {
+  margin: 36rpx 8rpx 20rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.dh-date-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.dh-date-full {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--c-text);
+}
+.dh-date-sub {
+  font-size: 24rpx;
+  color: var(--c-text-2);
+}
+
+.dh-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14rpx;
+  padding: 70rpx 40rpx;
+}
+.dh-empty-icon {
+  width: 96rpx;
+  height: 96rpx;
+  opacity: 0.7;
+}
+.dh-empty-title {
+  font-size: 30rpx;
+  color: var(--c-text);
+  font-weight: 600;
+}
+.dh-empty-hint {
+  font-size: 24rpx;
+  color: var(--c-text-2);
+  margin-bottom: 14rpx;
+}
+
+.dh-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+.dh-entry {
+  padding: 26rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+.dh-entry-top {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+.dh-entry-time {
+  background: var(--c-blue-soft);
+  color: var(--c-blue);
+  font-size: 22rpx;
+  font-weight: 600;
+  border-radius: 18rpx;
+  padding: 4rpx 16rpx;
+}
+.dh-entry-mood {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+.dh-entry-mood-label {
+  font-size: 22rpx;
+  color: var(--c-text-2);
+}
+.dh-fav {
+  color: var(--c-amber);
+  font-size: 28rpx;
+}
+.dh-ai-badge {
+  margin-left: auto;
+  font-size: 18rpx;
+  font-weight: 700;
+  color: #fff;
+  background: var(--c-blue);
+  border-radius: 10rpx;
+  padding: 2rpx 10rpx;
+}
+.dh-entry-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--c-text);
+}
+.dh-entry-preview {
+  font-size: 26rpx;
+  color: var(--c-text-2);
+  line-height: 1.6;
+}
+.dh-entry-media {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 8rpx;
+  flex-wrap: wrap;
+}
+.dh-thumb {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 14rpx;
+  background: var(--c-bg);
+}
+.dh-media-chip {
+  background: var(--c-amber-soft);
+  color: #9A6A12;
+  font-size: 22rpx;
+  border-radius: 18rpx;
+  padding: 8rpx 18rpx;
+  align-self: center;
+}

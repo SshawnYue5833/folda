@@ -1,0 +1,18 @@
+.hw {
+  padding: 30rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+.hw-canvas {
+  width: 100%;
+  height: 760rpx;
+  border: 2rpx dashed var(--c-border);
+}
+.hw-actions {
+  display: flex;
+  gap: 20rpx;
+}
+.hw-actions .btn {
+  flex: 1;
+}

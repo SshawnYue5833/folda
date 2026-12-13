@@ -1,0 +1,12 @@
+<view class="pv-wrap">
+  <app-header title="{{t.privacyTitle}}" showBack="{{true}}" />
+  <view class="pv-body">
+    <view class="card pv-block">
+      <text class="pv-text">{{t.privacyBody}}</text>
+    </view>
+    <view class="card pv-block">
+      <text class="pv-text">📷 → 📱 → 💾</text>
+      <text class="pv-note">{{t.privacyNote}}</text>
+    </view>
+  </view>
+</view>

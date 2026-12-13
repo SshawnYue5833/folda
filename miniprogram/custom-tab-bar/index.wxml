@@ -1,0 +1,16 @@
+<view class="tab-wrap">
+  <view class="tab-capsule">
+    <view
+      wx:for="{{list}}"
+      wx:key="path"
+      class="tab-item {{selected === index ? 'on' : ''}}"
+      data-idx="{{index}}"
+      bind:tap="switchTab"
+    >
+      <view class="tab-icon-circle">
+        <image class="tab-icon" src="{{item.icon}}" />
+      </view>
+      <text class="tab-label">{{item.label}}</text>
+    </view>
+  </view>
+</view>

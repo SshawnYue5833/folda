@@ -1,0 +1,67 @@
+<view class="ed-wrap">
+  <app-header title="{{isEdit ? t.editEntry : t.newEntryTitle}}" showBack="{{true}}" subtitle="{{date}} {{time}}" />
+
+  <view class="ed-body">
+    <view class="card ed-block">
+      <text class="ed-label">{{t.titleLabel}}</text>
+      <input class="ed-title-input" placeholder="{{t.titlePlaceholder}}" value="{{title}}" bindinput="onTitle" />
+      <textarea class="ed-text-input" placeholder="{{t.textPlaceholder}}" value="{{text}}" bindinput="onText" maxlength="-1" auto-height />
+    </view>
+
+    <!-- media -->
+    <view class="card ed-block">
+      <text class="ed-label">{{t.mediaLabel}}</text>
+      <view class="ed-media-grid">
+        <view wx:for="{{photos}}" wx:key="id" class="ed-thumb-wrap">
+          <image wx:if="{{!item.missing}}" class="ed-thumb" src="{{item.path}}" mode="aspectFill" data-list="photos" data-i="{{index}}" bind:tap="previewPhoto" />
+          <view wx:else class="ed-thumb ed-missing">
+            <text>{{item.kind === 'handwriting' ? '✍' : '▣'}}</text>
+          </view>
+          <view class="ed-thumb-x" data-list="photos" data-i="{{index}}" catch:tap="removeMedia">×</view>
+        </view>
+      </view>
+      <view class="ed-add-row">
+        <view class="ed-add" bind:tap="addPhoto"><text class="ed-add-ic">▣</text><text>{{t.addPhoto}}</text></view>
+        <view class="ed-add" bind:tap="addVideo"><text class="ed-add-ic">▶</text><text>{{t.addVideo}}</text></view>
+        <view class="ed-add {{recording ? 'rec' : ''}}" bind:tap="toggleRecord">
+          <text class="ed-add-ic">{{recording ? '■' : '♪'}}</text>
+          <text>{{recording ? recordSeconds + 's' : t.recordVoice}}</text>
+        </view>
+        <view class="ed-add" bind:tap="goHandwriting"><text class="ed-add-ic">✍</text><text>{{t.handwriting}}</text></view>
+      </view>
+      <view wx:if="{{audios.length}}" class="ed-audios">
+        <view wx:for="{{audios}}" wx:key="id" class="ed-audio">
+          <text class="ed-audio-play" data-i="{{index}}" bind:tap="playAudio">{{item.playing ? '❚❚' : '▶'}}</text>
+          <text class="ed-audio-dur">♪ {{item.duration || 0}}s</text>
+          <text class="ed-audio-x" data-list="audios" data-i="{{index}}" catch:tap="removeMedia">×</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- mood -->
+    <view class="card ed-block">
+      <text class="ed-label">{{t.moodLabel}}</text>
+      <mood-selector value="{{mood}}" bind:change="onMoodChange" />
+      <view wx:if="{{showIntensity}}" class="ed-intensity">
+        <text class="ed-intensity-label">{{t.intensity}}</text>
+        <slider min="1" max="5" step="1" value="{{intensity}}" activeColor="#2167F3" block-size="20" bindchange="onIntensity" />
+      </view>
+    </view>
+
+    <!-- tags -->
+    <view class="card ed-block">
+      <text class="ed-label">{{t.tagsLabel}}</text>
+      <view class="ed-tags">
+        <view wx:for="{{tags}}" wx:key="*this" class="ed-tag">
+          <text>{{item}}</text>
+          <text class="ed-tag-x" data-i="{{index}}" catch:tap="removeTag">×</text>
+        </view>
+      </view>
+      <input class="ed-tag-input" placeholder="{{t.tagPlaceholder}}" value="{{tagInput}}" bindinput="onTagInput" bindconfirm="addTag" />
+    </view>
+
+    <button class="btn btn-primary ed-save {{saving ? 'btn-disabled' : ''}}" bind:tap="save">
+      {{isEdit ? t.save : t.saveEntry}}
+    </button>
+  </view>
+</view>

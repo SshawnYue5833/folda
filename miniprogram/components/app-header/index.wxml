@@ -1,0 +1,12 @@
+<view class="hdr {{tall ? 'hdr-tall' : ''}}" style="padding-top:{{statusBarH + 8}}px">
+  <view class="hdr-row">
+    <view wx:if="{{showBack}}" class="hdr-back" bind:tap="goBack">
+      <image class="hdr-back-icon" src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M30%2010L18%2024l12%2014%22%2F%3E%3C%2Fsvg%3E' />
+    </view>
+    <view class="hdr-texts">
+      <text wx:if="{{title}}" class="hdr-title">{{title}}</text>
+      <text wx:if="{{subtitle}}" class="hdr-sub">{{subtitle}}</text>
+    </view>
+    <slot></slot>
+  </view>
+</view>

@@ -1,0 +1,20 @@
+/* Folda design tokens — navy / blue / amber system */
+page {
+  --c-dark: #202938;
+  --c-dark-2: #2A3547;
+  --c-blue: #2167F3;
+  --c-blue-soft: #EAF1FF;
+  --c-amber: #F7BD55;
+  --c-amber-soft: #FFF4DC;
+  --c-bg: #F3F5F9;
+  --c-card: #FFFFFF;
+  --c-text: #202633;
+  --c-text-2: #858D9B;
+  --c-border: #E6E9EF;
+  --c-success: #88A77A;
+  --c-danger: #E47777;
+  --radius-card: 20rpx;
+  --radius-lg: 32rpx;
+  --shadow-card: 0 4rpx 20rpx rgba(32, 41, 56, 0.06);
+  --shadow-float: 0 8rpx 32rpx rgba(32, 41, 56, 0.16);
+}

@@ -1,0 +1,15 @@
+<view class="hw">
+  <canvas
+    id="hc"
+    class="hw-canvas card"
+    type="2d"
+    bindtouchstart="start"
+    bindtouchmove="move"
+    bindtouchend="end"
+  ></canvas>
+  <view class="hw-actions">
+    <button class="btn btn-secondary" bind:tap="undo" disabled="{{!canUndo}}">↺</button>
+    <button class="btn btn-secondary" bind:tap="clear">{{t.delete}}</button>
+    <button class="btn btn-primary" bind:tap="save">{{t.save}}</button>
+  </view>
+</view>

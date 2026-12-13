@@ -1,0 +1,117 @@
+<view class="dh" style="padding-top:{{statusBarH + 8}}px">
+  <!-- dark navy rounded header -->
+  <view class="dh-header">
+    <view class="dh-header-row">
+      <view class="dh-avatar">F</view>
+      <view class="dh-hello">
+        <text class="dh-greeting">{{greeting}}</text>
+        <text class="dh-app">{{t.appName}} · {{t.privacyNote}}</text>
+      </view>
+      <view class="dh-new" bind:tap="createEntry">
+        <text class="dh-new-plus">+</text>
+        <text class="dh-new-txt">{{t.newEntry}}</text>
+      </view>
+    </view>
+
+    <!-- calendar card floats over header bottom edge -->
+    <view class="dh-cal card">
+      <view class="dh-cal-head" bind:tap="toggleExpand">
+        <text class="dh-month">{{monthYear}}</text>
+        <text class="dh-expand">{{expanded ? '▾' : '▸'}}</text>
+        <view class="dh-cal-navs">
+          <text class="dh-nav" catch:tap="prevWeek">‹</text>
+          <text class="dh-nav-today" catch:tap="goToday">{{t.today}}</text>
+          <text class="dh-nav" catch:tap="nextWeek">›</text>
+        </view>
+      </view>
+
+      <!-- week strip -->
+      <view class="dh-week">
+        <view
+          wx:for="{{weekCells}}"
+          wx:key="date"
+          class="dh-day {{selectedDate === item.date ? 'sel' : ''}} {{item.isToday ? 'today' : ''}}"
+          data-date="{{item.date}}"
+          bind:tap="tapDay"
+        >
+          <text class="dh-day-wd">{{t.weekdays[item.weekday]}}</text>
+          <text class="dh-day-num">{{item.day}}</text>
+          <view wx:if="{{item.hasEntry}}" class="dh-dot {{selectedDate === item.date ? 'dot-sel' : ''}}"></view>
+        </view>
+      </view>
+
+      <!-- expanded month grid -->
+      <view wx:if="{{expanded}}" class="dh-month-grid">
+        <view class="dh-month-wds">
+          <text wx:for="{{t.weekdays}}" wx:key="*this" class="dh-month-wd">{{item}}</text>
+        </view>
+        <view wx:for="{{monthCells}}" wx:key="index" wx:for-item="week" class="dh-month-week">
+          <view
+            wx:for="{{week}}"
+            wx:key="date"
+            wx:for-item="cell"
+            class="dh-mcell {{selectedDate === cell.date ? 'sel' : ''}} {{cell.inMonth ? '' : 'out'}}"
+            data-date="{{cell.date}}"
+            bind:tap="tapDay"
+          >
+            <text class="dh-mnum">{{cell.day}}</text>
+            <view wx:if="{{cell.hasEntry}}" class="dh-dot {{selectedDate === cell.date ? 'dot-sel' : ''}}"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="dh-body">
+    <!-- summary cards -->
+    <view class="dh-summary">
+      <view wx:for="{{summary}}" wx:key="key" class="dh-sum card accent-{{item.accent}}">
+        <text class="dh-sum-value">{{item.value}}</text>
+        <text class="dh-sum-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <!-- day timeline -->
+    <view class="dh-timeline-head">
+      <view class="dh-date-block">
+        <text class="dh-date-full">{{selectedFull}}</text>
+        <text class="dh-date-sub">{{relative}} · {{entryCount}} {{t.entriesCount}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{entries.length === 0}}" class="dh-empty card">
+      <image class="dh-empty-icon" src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%20fill%3D%22none%22%20stroke%3D%22%23858D9B%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%2220%22%20y%3D%2216%22%20width%3D%2256%22%20height%3D%2264%22%20rx%3D%2210%22%2F%3E%3Cpath%20d%3D%22M32%2034h32M32%2046h32M32%2058h18%22%2F%3E%3C%2Fsvg%3E' />
+      <text class="dh-empty-title">{{t.noEntries}}</text>
+      <text class="dh-empty-hint">{{t.noEntriesHint}}</text>
+      <button class="btn btn-primary btn-sm" bind:tap="createEntry">{{t.writeNow}}</button>
+    </view>
+
+    <view wx:else class="dh-list">
+      <view wx:for="{{entries}}" wx:key="id" class="dh-entry card" data-id="{{item.id}}" bind:tap="openEntry">
+        <view class="dh-entry-top">
+          <text class="dh-entry-time">{{item.time}}</text>
+          <view class="dh-entry-mood" wx:if="{{item.mood}}">
+            <mood-face mood="{{item.mood}}" size="40" />
+            <text class="dh-entry-mood-label">{{item.moodLabel}}</text>
+          </view>
+          <text wx:if="{{item.favorite}}" class="dh-fav">★</text>
+          <text wx:if="{{item.hasAI}}" class="dh-ai-badge">AI</text>
+        </view>
+        <text class="dh-entry-title">{{item.title}}</text>
+        <text wx:if="{{item.preview}}" class="dh-entry-preview">{{item.preview}}</text>
+        <view class="dh-entry-media">
+          <image
+            wx:for="{{item.photos}}"
+            wx:for-item="p"
+            wx:key="id"
+            class="dh-thumb"
+            src="{{p.path}}"
+            mode="aspectFill"
+          />
+          <view wx:if="{{item.hasVideo}}" class="dh-media-chip">▶ {{t.addVideo}}</view>
+          <view wx:if="{{item.hasAudio}}" class="dh-media-chip">♪ {{t.recordVoice}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,40 @@
+.tr-body {
+  padding: 28rpx 32rpx 200rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.tr-empty {
+  padding: 80rpx;
+  text-align: center;
+  color: var(--c-text-2);
+}
+.tr-item {
+  padding: 26rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+.tr-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+.tr-item-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--c-text);
+}
+.tr-item-meta,
+.tr-item-days {
+  font-size: 22rpx;
+  color: var(--c-text-2);
+}
+.tr-item-actions {
+  display: flex;
+  gap: 14rpx;
+}
+.tr-del {
+  background: var(--c-danger);
+  color: #fff;
+}

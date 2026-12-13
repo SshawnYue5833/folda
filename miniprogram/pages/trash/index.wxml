@@ -1,0 +1,21 @@
+<view class="tr-wrap">
+  <app-header title="{{t.trashTitle}}" showBack="{{true}}" subtitle="{{t.autoPurgeHint}}" />
+
+  <view class="tr-body">
+    <view wx:if="{{!items.length}}" class="card tr-empty">
+      <text>{{t.trashEmpty}}</text>
+    </view>
+
+    <view wx:for="{{items}}" wx:key="id" class="card tr-item">
+      <view class="tr-item-main">
+        <text class="tr-item-title">{{item.title}}</text>
+        <text class="tr-item-meta">{{item.date}} · {{item.mediaCount}} {{t.mediaLabel}}</text>
+        <text class="tr-item-days">{{t.autoPurgeHint}} · {{item.daysLeft}}d</text>
+      </view>
+      <view class="tr-item-actions">
+        <button class="btn btn-secondary btn-sm" data-id="{{item.id}}" bind:tap="restore">{{t.restore}}</button>
+        <button class="btn btn-sm tr-del" data-id="{{item.id}}" bind:tap="deleteForever">{{t.deleteForever}}</button>
+      </view>
+    </view>
+  </view>
+</view>

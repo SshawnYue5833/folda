@@ -1,0 +1,50 @@
+<view class="st-wrap">
+  <app-header title="{{t.settingsTitle}}" showBack="{{true}}" />
+
+  <view class="st-body">
+    <!-- language -->
+    <view class="card st-block">
+      <text class="st-label">{{t.language}}</text>
+      <view class="st-langs">
+        <view
+          wx:for="{{langOptions}}"
+          wx:key="id"
+          class="st-lang {{locale === item.id ? 'on' : ''}}"
+          data-id="{{item.id}}"
+          bind:tap="pickLang"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- notifications -->
+    <view class="card st-block st-row">
+      <text class="st-label">{{t.notifications}}</text>
+      <switch checked="{{notifications}}" color="#2167F3" bindchange="toggleNotify" />
+    </view>
+
+    <!-- quick links -->
+    <view class="card st-menu">
+      <view class="st-item" data-url="/pages/privacy/index" bind:tap="go"><text>{{t.privacyInfo}}</text><text class="st-arrow">›</text></view>
+      <view class="st-item" data-url="/pages/storage/index" bind:tap="go"><text>{{t.storageMgmt}}</text><text class="st-arrow">›</text></view>
+    </view>
+
+    <!-- data -->
+    <view class="card st-menu">
+      <view class="st-item" bind:tap="exportData">
+        <view class="st-item-col"><text>{{t.exportData}}</text><text class="st-note">{{t.exportPlaceholder}}</text></view>
+        <text class="st-arrow">›</text>
+      </view>
+      <view class="st-item disabled">
+        <view class="st-item-col"><text>{{t.futureSync}} · {{t.comingSoon}}</text><text class="st-note">{{t.futureSyncNote}}</text></view>
+        <text class="st-arrow">›</text>
+      </view>
+      <view class="st-item disabled">
+        <view class="st-item-col"><text>{{t.futureSub}} · {{t.comingSoon}}</text><text class="st-note">{{t.futureSubNote}}</text></view>
+        <text class="st-arrow">›</text>
+      </view>
+      <view class="st-item" bind:tap="resetData"><text class="st-danger">{{t.resetData}}</text></view>
+    </view>
+
+    <text class="st-version">{{t.appName}} · {{t.version}} 2.0.0</text>
+  </view>
+</view>

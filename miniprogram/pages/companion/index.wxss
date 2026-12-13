@@ -1,0 +1,58 @@
+.cp-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.cp-scroll {
+  flex: 1;
+  min-height: 0;
+}
+.cp-msgs {
+  padding: 28rpx 32rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.cp-msg {
+  display: flex;
+}
+.cp-msg.ai {
+  justify-content: flex-start;
+}
+.cp-msg.me {
+  justify-content: flex-end;
+}
+.cp-bubble {
+  max-width: 75%;
+  padding: 20rpx 26rpx;
+  border-radius: 24rpx;
+  font-size: 27rpx;
+  line-height: 1.6;
+}
+.cp-bubble.ai {
+  background: var(--c-card);
+  color: var(--c-text);
+  border-bottom-left-radius: 6rpx;
+  box-shadow: var(--shadow-card);
+}
+.cp-bubble.me {
+  background: var(--c-blue);
+  color: #fff;
+  border-bottom-right-radius: 6rpx;
+}
+.cp-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 32rpx calc(env(safe-area-inset-bottom) + 20rpx);
+  border-top: 2rpx solid var(--c-border);
+  background: var(--c-card);
+}
+.cp-input {
+  flex: 1;
+  height: 72rpx;
+  background: var(--c-bg);
+  border-radius: 36rpx;
+  padding: 0 28rpx;
+  font-size: 27rpx;
+}

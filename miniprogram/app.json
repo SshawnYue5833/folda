@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/welcome/index",
+    "pages/diary/index",
+    "pages/editor/index",
+    "pages/detail/index",
+    "pages/wellbeing/index",
+    "pages/insights/index",
+    "pages/profile/index",
+    "pages/settings/index",
+    "pages/search/index",
+    "pages/handwriting/index",
+    "pages/companion/index",
+    "pages/privacy/index",
+    "pages/storage/index",
+    "pages/trash/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#F3F5F9",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9AA5B5",
+    "selectedColor": "#2167F3",
+    "backgroundColor": "#202938",
+    "list": [
+      { "pagePath": "pages/diary/index", "text": "Diary" },
+      { "pagePath": "pages/wellbeing/index", "text": "Wellbeing" },
+      { "pagePath": "pages/insights/index", "text": "Insights" },
+      { "pagePath": "pages/profile/index", "text": "Profile" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

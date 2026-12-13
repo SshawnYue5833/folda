@@ -1,0 +1,1 @@
+<image class="mood-face" style="width:{{size}}rpx;height:{{size}}rpx" src="{{src}}" mode="aspectFit" />

@@ -1,0 +1,21 @@
+.pv-body {
+  padding: 28rpx 32rpx 200rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+.pv-block {
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+.pv-text {
+  font-size: 27rpx;
+  color: var(--c-text);
+  line-height: 1.8;
+}
+.pv-note {
+  font-size: 22rpx;
+  color: var(--c-text-2);
+}

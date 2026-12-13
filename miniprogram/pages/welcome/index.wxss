@@ -1,0 +1,67 @@
+.wel {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60rpx 44rpx;
+  gap: 56rpx;
+}
+.wel-hero {
+  padding: 80rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+.wel-logo {
+  width: 128rpx;
+  height: 128rpx;
+  margin-bottom: 12rpx;
+}
+.wel-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--c-text);
+}
+.wel-sub {
+  font-size: 28rpx;
+  color: var(--c-text-2);
+}
+.wel-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28rpx;
+}
+.wel-start {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 32rpx;
+}
+.wel-langs {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.wel-lang {
+  font-size: 28rpx;
+  color: var(--c-text-2);
+  padding: 8rpx 20rpx;
+  border-radius: 28rpx;
+  border: 2rpx solid transparent;
+}
+.wel-lang.on {
+  color: var(--c-blue);
+  background: var(--c-blue-soft);
+  border-color: var(--c-blue);
+  font-weight: 600;
+}
+.wel-divider {
+  color: var(--c-border);
+}
+.wel-note {
+  font-size: 22rpx;
+  color: var(--c-text-2);
+  text-align: center;
+}

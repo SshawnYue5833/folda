@@ -1,0 +1,52 @@
+<view class="se-wrap">
+  <app-header title="{{t.search}}" showBack="{{true}}" />
+
+  <view class="se-body">
+    <view class="se-bar">
+      <input class="se-input card" placeholder="{{t.searchPlaceholder}}" value="{{query}}" bindinput="onQuery" confirm-type="search" />
+      <view class="se-filter-btn {{filtersActive ? 'active' : ''}}" bind:tap="togglePanel">
+        <text>{{t.filters}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{showFilterPanel}}" class="card se-panel">
+      <view class="se-filter-row">
+        <text class="se-filter-label">{{t.filterMood}}</text>
+        <view class="se-chips">
+          <text
+            wx:for="{{moodOptions}}"
+            wx:key="id"
+            class="se-chip {{filters.mood === item.id ? 'on' : ''}}"
+            data-key="mood"
+            data-value="{{item.id}}"
+            bind:tap="setFilter"
+          >{{item.label}}</text>
+        </view>
+      </view>
+      <view class="se-filter-row">
+        <text class="se-filter-label">{{t.filters}}</text>
+        <view class="se-chips">
+          <text class="se-chip {{filters.favoritesOnly ? 'on' : ''}}" data-key="favoritesOnly" data-value="true" bind:tap="setFilter">{{t.filterFavorites}}</text>
+          <text class="se-chip {{filters.hasPhoto ? 'on' : ''}}" data-key="hasPhoto" data-value="true" bind:tap="setFilter">{{t.filterPhotos}}</text>
+          <text class="se-chip {{filters.hasVideo ? 'on' : ''}}" data-key="hasVideo" data-value="true" bind:tap="setFilter">{{t.filterVideos}}</text>
+          <text class="se-chip {{filters.hasAudio ? 'on' : ''}}" data-key="hasAudio" data-value="true" bind:tap="setFilter">{{t.filterAudio}}</text>
+        </view>
+      </view>
+      <view wx:if="{{filtersActive}}" class="se-clear" bind:tap="clearFilters">{{t.clearFilters}}</view>
+    </view>
+
+    <text wx:if="{{searched}}" class="se-count">{{results.length}} {{t.entriesUnit}}</text>
+    <text wx:if="{{searched && !results.length}}" class="se-none">{{t.noResults}}</text>
+
+    <view class="se-results">
+      <view wx:for="{{results}}" wx:key="id" class="card se-result" data-id="{{item.id}}" bind:tap="open">
+        <view class="se-result-top">
+          <text class="se-result-date">{{item.date}} {{item.time}}</text>
+          <mood-face wx:if="{{item.mood}}" mood="{{item.mood}}" size="36" />
+        </view>
+        <text class="se-result-title">{{item.title}}</text>
+        <text class="se-result-preview">{{item.preview}}</text>
+      </view>
+    </view>
+  </view>
+</view>

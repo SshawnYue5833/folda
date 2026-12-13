@@ -1,0 +1,134 @@
+.wb {
+  min-height: 100vh;
+  padding-bottom: 200rpx;
+}
+.wb-header-stub {
+  height: 20rpx;
+}
+.wb-body {
+  padding: 10rpx 32rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+.wb-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--c-text);
+}
+.wb-sub {
+  font-size: 22rpx;
+  color: var(--c-text-2);
+  margin-top: -14rpx;
+}
+.wb-block {
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.wb-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wb-today-mood {
+  color: var(--c-blue);
+  font-weight: 600;
+  font-size: 26rpx;
+}
+.wb-dist-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.wb-dist-label {
+  width: 90rpx;
+  font-size: 22rpx;
+  color: var(--c-text);
+  text-align: right;
+}
+.wb-dist-bar-bg {
+  flex: 1;
+  height: 20rpx;
+  background: var(--c-bg);
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+.wb-dist-bar {
+  height: 100%;
+  background: var(--c-blue);
+  border-radius: 10rpx;
+}
+.wb-dist-count {
+  width: 40rpx;
+  font-size: 22rpx;
+  color: var(--c-text-2);
+}
+.wb-ref {
+  background: var(--c-dark);
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+.wb-ref-head {
+  color: var(--c-amber);
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.wb-ref-prompt {
+  color: #fff;
+  font-size: 30rpx;
+  line-height: 1.6;
+}
+.wb-breath {
+  align-items: center;
+}
+.wb-breath-circle {
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background: var(--c-blue-soft);
+  border: 4rpx solid var(--c-blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  transition: transform 4s ease-in-out;
+  margin-bottom: 8rpx;
+}
+.wb-breath-circle.go {
+  animation: wb-breath 14s ease-in-out infinite;
+}
+@keyframes wb-breath {
+  0% { transform: scale(1); }
+  28% { transform: scale(1.25); }
+  57% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.wb-breath-phase {
+  font-size: 28rpx;
+  color: var(--c-blue);
+  font-weight: 600;
+}
+.wb-breath-count {
+  font-size: 22rpx;
+  color: var(--c-text-2);
+}
+.wb-hist-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+.wb-hist-mood {
+  width: 110rpx;
+  font-size: 24rpx;
+  color: var(--c-text);
+}
+.wb-hist-date {
+  font-size: 22rpx;
+  color: var(--c-text-2);
+  margin-left: auto;
+}

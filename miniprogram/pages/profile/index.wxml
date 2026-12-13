@@ -1,0 +1,32 @@
+<view class="pf">
+  <view class="pf-header">
+    <view class="pf-user">
+      <view class="pf-avatar">F</view>
+      <view class="pf-info">
+        <text class="pf-name">Folda · {{t.appName}}</text>
+        <text class="pf-note">{{t.privacyNote}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="pf-body">
+    <view class="card pf-stats">
+      <view class="pf-stat"><text class="pf-stat-num">{{stats.total}}</text><text class="pf-stat-label">{{t.tabDiary}}</text></view>
+      <view class="pf-stat"><text class="pf-stat-num">{{stats.favorites}}</text><text class="pf-stat-label">{{t.favorite}}</text></view>
+      <view class="pf-stat"><text class="pf-stat-num">{{stats.withMedia}}</text><text class="pf-stat-label">{{t.photosCaptured}}</text></view>
+      <view class="pf-stat"><text class="pf-stat-numpf">{{storage}}</text><text class="pf-stat-label">{{t.storageUsed}}</text></view>
+    </view>
+
+    <view class="card pf-menu">
+      <view class="pf-item" data-url="/pages/search/index" bind:tap="go"><text>{{t.search}}</text><text class="pf-arrow">›</text></view>
+      <view class="pf-item" data-url="/pages/trash/index" bind:tap="go"><text>{{t.trashTitle}} ({{stats.deleted}})</text><text class="pf-arrow">›</text></view>
+      <view class="pf-item" data-url="/pages/settings/index" bind:tap="go"><text>{{t.settingsTitle}}</text><text class="pf-arrow">›</text></view>
+    </view>
+
+    <view class="card pf-menu">
+      <view class="pf-item" data-url="/pages/companion/index" bind:tap="go"><text>{{t.companion}}</text><text class="pf-arrow">›</text></view>
+    </view>
+
+    <button class="btn btn-secondary pf-logout" bind:tap="logout">{{t.logout}}</button>
+  </view>
+</view>

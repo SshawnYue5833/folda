@@ -1,0 +1,17 @@
+<view class="sto-wrap">
+  <app-header title="{{t.storageTitle}}" showBack="{{true}}" />
+
+  <view class="sto-body">
+    <view class="card sto-block">
+      <view class="sto-row"><text>{{t.storageMedia}}</text><text class="sto-val">{{mediaBytes}} · {{mediaCount}}</text></view>
+      <view class="sto-row"><text>{{t.storageDiary}}</text><text class="sto-val">{{diaryBytes}}</text></view>
+      <view class="sto-row"><text>{{t.storageQuota}}</text><text class="sto-val">{{quota}}</text></view>
+    </view>
+
+    <button class="btn btn-secondary" bind:tap="cleanOrphans">{{t.cleanOrphans}}</button>
+    <view class="card sto-note-block">
+      <text class="sto-note">{{t.storageNote}}</text>
+      <text class="sto-note">{{t.privacyNote}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+<view class="cp-wrap">
+  <app-header title="{{t.companion}}" showBack="{{true}}" subtitle="{{t.companionDisclaimer}}" />
+
+  <scroll-view class="cp-scroll" scroll-y scroll-into-view="{{scrollInto}}">
+    <view class="cp-msgs">
+      <view wx:for="{{msgs}}" wx:key="index" class="cp-msg {{item.role}}" id="msg-{{index}}">
+        <text class="cp-bubble {{item.role === 'ai' ? 'ai' : 'me'}}">{{item.text}}</text>
+      </view>
+      <view id="msg-bottom"></view>
+    </view>
+  </scroll-view>
+
+  <view class="cp-input-bar">
+    <input class="cp-input" placeholder="{{t.companionHint}}" value="{{input}}" bindinput="onInput" bindconfirm="send" confirm-type="send" />
+    <button class="btn btn-primary btn-sm" bind:tap="send">{{t.send}}</button>
+  </view>
+</view>

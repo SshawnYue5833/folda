@@ -1,0 +1,18 @@
+{
+  "name": "folda",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Folda — a local-first multimedia diary for WeChat Mini Program",
+  "type": "commonjs",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "miniprogram-api-typings": "^5.3.1",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "miniprogram-automator": "^0.13.0"
+  }
+}
